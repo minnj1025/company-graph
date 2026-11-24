@@ -1,0 +1,6 @@
+# 빌드에 넘기는 것은 harness 폴더뿐 (.env, data/, 저장소의 나머지는 넘기지 않는다)
+*
+!harness/
+harness/runtime/
+harness/.env
+**/__pycache__/

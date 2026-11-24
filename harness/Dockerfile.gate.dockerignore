@@ -1,0 +1,7 @@
+# 빌드에 넘기는 것은 서비스 코드(company_graph)와 harness 폴더뿐 (.env, data/ 는 넘기지 않는다)
+*
+!company_graph/
+!harness/
+harness/runtime/
+harness/.env
+**/__pycache__/

@@ -22,7 +22,8 @@ def runtime(tmp_path, monkeypatch):
         run_id = real_new_run(note, usd_cap)
         folder = runs.run_dir(run_id)
         (folder / "RECEIPT").write_text(RECEIPT)
-        (folder / "results.jsonl").write_text(json.dumps({"tool": "get_relations", "text": f'{{"rcept_no": "{RECEIPT}"}}'}) + "\n")
+        runs.gate_dir(run_id).mkdir(parents=True)
+        (runs.gate_dir(run_id) / "results.jsonl").write_text(json.dumps({"tool": "get_relations", "text": f'{{"rcept_no": "{RECEIPT}"}}'}) + "\n")
         return run_id
     monkeypatch.setattr(runs, "new_run", new_run)
     return tmp_path

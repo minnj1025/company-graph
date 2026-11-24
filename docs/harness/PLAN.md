@@ -1,6 +1,6 @@
 # 리서치 데스크: Hermes Agent 위에 여러 에이전트를 나누어 붙이기 (설계 초안)
 
-상태: 초안(2026-11-22), 11-24 고침: 하위 에이전트를 Hermes `delegate_task` 대신 **우리가 만든 관리 계층**으로 띄우기로 정했다(2-1절, 열린 질문 Q3). 요구사항은 금융보안원 AI 에이전트 보안 평가기준 17개 항목에 맞춘다([FSEC17.md](FSEC17.md)). 코드는 아직 없다.
+상태: 초안(2026-11-22), 11-24 고침: 하위 에이전트를 Hermes `delegate_task` 대신 **우리가 만든 관리 계층**으로 띄우기로 정했다(2-1절, 열린 질문 Q3). 요구사항은 금융보안원 AI 에이전트 보안 평가기준 17개 항목에 맞춘다([FSEC17.md](FSEC17.md)). 11-25: 1단계 코드(`harness/`)와 컨테이너를 만들고, v0.23.3 이미지로 [추정]을 확인했다(7절). 유료 실행은 아직 없다.
 
 표시: **[확인]** 은 공식 문서·저장소에서 읽은 것(주소를 붙인다), **[추정]** 은 문서에서 찾지 못해 짐작한 것, **[결정]** 은 이 설계가 고른 것.
 Hermes 문서 주소의 앞부분 `https://hermes-agent.nousresearch.com/docs` 는 아래에서 `H/` 로 줄인다.
@@ -27,8 +27,8 @@ Hermes 문서 주소의 앞부분 `https://hermes-agent.nousresearch.com/docs` �
   - 자식은 빈 대화에서 시작하고, 부모에게는 **마지막 결과(status, summary, exit_reason)만** 돌아간다. 전체 기록은 `cache/delegation/live/<id>/task-<n>.log` **[확인]**
   - 기본 한도: 동시에 자식 10, 깊이 1(자식이 또 자식을 못 띄움), `--oneshot` 실행에서는 자식 2(`oneshot_max_children`), 반복 250, 시간 제한 없음(`child_timeout_seconds` 로 켬) **[확인]**
 - MCP: `mcp_servers` 아래 `url`(streamable HTTP 가 기본), `headers` 에 `${VAR}` 를 쓸 수 있고 없으면 연결을 막는다. 서버마다 `tools.include` / `tools.exclude`. 기본 시간 제한 300초 **[확인]** (H/user-guide/features/mcp, H/reference/mcp-config-reference)
-  - MCP sampling(서버가 클라이언트 모델을 부르는 기능)이 기본으로 켜져 있다 **[확인]**. 끄는 키 이름은 **[추정]**, 1단계에서 확인
-  - 자식마다 MCP 도구를 줄이는 방법은 문서에서 찾지 못함 **[추정: 없다]**
+  - MCP sampling(서버가 클라이언트 모델을 부르는 기능)이 기본으로 켜져 있다 **[확인]**. 끄는 키는 서버마다 `sampling: {enabled: false}` **[확인 11-25, 이미지 소스]**
+  - 자식마다 MCP 도구를 줄이는 방법은 문서에서 찾지 못함 **[추정: 없다]** → 관리 계층으로 바꿔 자식마다 설정의 `tools.include` 로 줄인다 **[확인 11-25]**
 - 스킬: SKILL.md(agentskills.io 형식), `~/.hermes/skills/`. Agent 가 `skill_manage` 로 스스로 만들고 고치고 지운다. 대화 뒤 배경 검토도 스킬을 만든다 **[확인]** (H/user-guide/features/skills, H/user-guide/features/curator)
   - 막는 장치: `skills.write_approval: true`(쓰기를 대기 폴더에 두고 사람이 승인), `hermes curator lock`, `curator.enabled: false`, `auxiliary.background_review.enabled: false`. 만들기를 완전히 끄는 스위치는 찾지 못함 **[확인]**
   - 허브 설치(clawhub 포함)와 검사기, 격리 폴더가 있다 **[확인]**
@@ -215,7 +215,14 @@ cost_usd, hermes_version, config_hash, instructions_hash
 
 ## 7. 1단계에서 확인할 것 (문서에서 찾지 못한 것)
 
-- 자식이 부모의 MCP 연결을 그대로 쓰는지, 자식별 토큰이 기록 파일에 있는지
-- MCP sampling 을 끄는 키, Hermes 가 몰래 부르는 보조 모델 호출(제목 짓기, 압축, 위험 판정)이 있는지와 그 비용
-- 잎 자식에게 execute_code 가 남는지(문서끼리 다름). 기본 도구를 모두 끄면 상관없는지
-- `--oneshot` 에서 `oneshot_max_children` 를 설정으로 올릴 수 있는지
+11-25 이미지(v0.23.3) 안의 소스와 무료 실행으로 확인했다. 자세한 것은 [FSEC17.md](FSEC17.md) 맨 아래 절.
+
+- 자식이 부모의 MCP 연결을 그대로 쓰는지 → 관리 계층으로 바꿔 해당 없음. 자식은 따로 뜬 Hermes 이고 자기 설정의 MCP 서버에 따로 붙는다 **[확인]**
+- 자식별 토큰 → 자식마다 `--usage-file` 과 stream-json result 줄의 `tokens` **[확인]**
+- MCP sampling 을 끄는 키 → 서버마다 `sampling: {enabled: false}`, `elicitation` 도 같다 **[확인]**
+- 보조 모델 호출 → 있다(제목 짓기, 압축 등). 비용은 usage 파일의 `total_including_auxiliary` 에 더해진다 **[확인]**. 실제 금액은 유료 1문항에서 본다
+- execute_code → `platform_toolsets.cli` 에 MCP 서버 이름만 두면 모델에게 가는 도구에 없다 **[확인, 도구 목록 계산]**
+- `oneshot_max_children` → `delegate_task` 를 쓰지 않아 해당 없음
+- 기본 도구를 끄는 키는 `toolsets.disabled` 가 아니었다(없는 키). 모델 이름은 `model.default`, 반복 상한은 `agent.max_turns` 가 맞았다 **[확인]**
+- 새로 안 것: Hermes CLI 는 손님이고 게이트웨이 데몬이 일을 한다. s6 진입점 아래에서는 자식마다 새 작업 폴더를 쓸 수 없다(`profile_mismatch`) → 관리자 컨테이너를 s6 없이 띄운다 **[결정]**
+- 남은 것(유료 1문항에서): 실제 비용과 보조 호출 금액, 게이트웨이가 뜨는 데 걸리는 시간(인터넷을 끊은 무료 실행에서 약 40초), 총괄이 나누기를 실제로 하는지

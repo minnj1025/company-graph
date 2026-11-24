@@ -33,6 +33,10 @@ roles:
 
 approval: []
 
+# 100만 토큰당 달러. Hermes 의 usage 파일에 비용이 없을 때 토큰 수로 계산한다 (company_graph/news_agent.py 와 같은 값, 2026-10 기준)
+prices:
+  claude-haiku-5-5: {input: 0.10, output: 0.50, cache_read: 0.01, cache_write: 0.125}
+
 run:
   gate_calls: 60        # 한 실행에서 관문 호출 수 상한
   gate_errors: 5        # 관문 오류가 이보다 많으면 관리자가 더 배정하지 않는다

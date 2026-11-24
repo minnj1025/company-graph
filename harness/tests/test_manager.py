@@ -28,7 +28,8 @@ def new_run(mode: str = "ok", usd_cap: float = 0.10) -> str:
     folder = runs.run_dir(run_id)
     (folder / "FAKE").write_text(mode)
     (folder / "RECEIPT").write_text(RECEIPT)
-    (folder / "results.jsonl").write_text(json.dumps({"tool": "get_relations", "text": f'{{"rcept_no": "{RECEIPT}"}}'}) + "\n")
+    runs.gate_dir(run_id).mkdir(parents=True)
+    (runs.gate_dir(run_id) / "results.jsonl").write_text(json.dumps({"tool": "get_relations", "text": f'{{"rcept_no": "{RECEIPT}"}}'}) + "\n")
     return run_id
 
 
@@ -46,7 +47,11 @@ def test_child_config_is_role_scoped():
     assert "get_financials" in corpath["tools"]["include"] and "get_relations" not in corpath["tools"]["include"]
     assert "manager" not in config["mcp_servers"]   # 자식은 dispatch 를 못 가진다
     assert config["memory"] == {"memory_enabled": False, "user_profile_enabled": False}
-    assert "terminal" in config["toolsets"]["disabled"]
+    assert config["platform_toolsets"] == {"cli": ["corpath"]} and config["toolsets"] == []   # 기본 도구 없음, 관문 서버만
+    assert corpath["sampling"] == {"enabled": False} and corpath["elicitation"] == {"enabled": False}
+    assert corpath["tools"]["resources"] is False and corpath["tools"]["prompts"] is False
+    assert config["tools"] == {"tool_search": {"enabled": "off"}}
+    assert config["updates"] == {"check": False} and config["telemetry"]["shared_metrics"]["send"] is False
     assert "재무 역할" in (folder / "work" / ".hermes.md").read_text(encoding="utf-8")
 
 
@@ -68,6 +73,38 @@ def test_good_child_returns_facts_and_records_cost():
     events = [line["event"] for line in ledger.read(runs.log_path("manager"))]
     assert events == ["start", "end"]
     assert ledger.verify(runs.log_path("manager")) == []
+
+
+# ⑮: Hermes 가 비용을 모르면 토큰 수 × 등록부 단가로, 그것도 없으면 그 역할의 상한을 썼다고 센다(0 으로 세지 않는다)
+def test_cost_from_tokens_when_hermes_has_no_price():
+    run_id = new_run("nocost")
+    child(run_id)
+    assert manager.budget(run_id) == {"usd": pytest.approx(1000 * 0.10 / 1e6 + 50 * 0.50 / 1e6), "children": 1, "unknown_cost": 0}
+    end = [line for line in ledger.read(runs.log_path("manager")) if line["event"] == "end"][0]
+    assert end["cost_source"] == "tokens"
+
+
+def test_unknown_cost_counts_as_the_cap():
+    run_id = new_run("nousage")
+    result = child(run_id)
+    assert result["status"] == "failed"
+    assert manager.budget(run_id) == {"usd": pytest.approx(0.02), "children": 1, "unknown_cost": 1}
+
+
+def test_child_is_launched_with_confirmed_flags(monkeypatch):
+    seen = {}
+    real = asyncio.create_subprocess_exec
+
+    async def spy(*command, **kwargs):
+        seen["command"], seen["env"] = list(command), kwargs["env"]
+        return await real(*command, **kwargs)
+    monkeypatch.setattr(asyncio, "create_subprocess_exec", spy)
+    child(new_run("ok"))
+    command = seen["command"][2:]
+    assert command[:2] == ["--usage-file", command[1]] and command[2] == "chat"
+    assert command[command.index("--format") + 1] == "stream-json" and command[command.index("--source") + 1] == "tool"
+    assert Path(command[command.index("--query-file") + 1]).read_text(encoding="utf-8").startswith("조회 시점(as_of): 2026-11-24")
+    assert set(seen["env"]) <= set(manager.PASS_ENV) | {"HERMES_HOME", "PYTHONIOENCODING"}   # 관리자의 다른 환경 변수는 넘기지 않는다
 
 
 def test_fact_with_unknown_receipt_is_dropped():

@@ -3,9 +3,9 @@
 지금 서비스의 MCP 서버(company_graph.mcp_server)의 도구를 그대로 쓰고, 그 앞에서 다음을 한다.
 - 실행 열쇠(X-Run-Id): 실행기가 runtime/runs/<열쇠>/run.json 을 만들어 둔 실행만 받는다          (① 인터페이스 보안)
 - 역할(X-Role): roles.yaml 에 없는 도구 호출은 거절한다. 머리글은 관리자가 설정 파일에 적고 모델은 못 바꾼다 (⑥ 도구 권한 제어)
-- 멈춤 파일(runtime/STOP, 실행별 runs/<열쇠>/STOP): 있으면 모든 호출을 거절한다                    (⑯ 킬스위치)
+- 멈춤 파일(runtime/STOP, 실행별 runs/<열쇠>/STOP 과 gate/runs/<열쇠>/STOP): 있으면 모든 호출을 거절한다                    (⑯ 킬스위치)
 - 호출 수 상한(run.gate_calls)                                                                     (⑮ 자원 고갈 방지)
-- 모든 요청을 해시 사슬 기록(runtime/logs/gate.jsonl)에 남기고, 결과 원문은 runs/<열쇠>/results.jsonl 에 둔다 (⑰ 로깅·감사)
+- 모든 요청을 해시 사슬 기록(runtime/gate/gate.jsonl)에 남기고, 결과 원문은 gate/runs/<열쇠>/results.jsonl 에 둔다. 관문만 쓰는 폴더다 (⑰ 로깅·감사)
 - desk_check 도구: 답의 값과 접수번호가 이번 실행의 조회 결과에 있는지 코드로 본다                   (② 환각·오정보 대응)
 
 DB 는 환경 변수 COMPANY_GRAPH_DB_URL(로컬 DB, 읽기 전용 사용자)로 붙는다. 서비스 DB 주소는 넘기지 않는다.
@@ -31,13 +31,15 @@ def log_path():
 
 
 def _calls(run_id: str) -> int:
-    path = runs.run_dir(run_id) / "calls"
+    path = runs.gate_dir(run_id) / "calls"
     return int(path.read_text()) if path.exists() else 0
 
 
 def _count_call(run_id: str) -> int:
     n = _calls(run_id) + 1
-    (runs.run_dir(run_id) / "calls").write_text(str(n))
+    path = runs.gate_dir(run_id) / "calls"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(str(n))
     return n
 
 
@@ -133,7 +135,7 @@ async def app(scope, receive, send):
             n = runs.request_approval(run_id, name, {"role": role, "tool": name, "input": arguments})
             ledger.append(log_path(), {**record, "decision": "denied", "reason": "approval", "requests": n})
             if n > APPROVAL_LIMIT:
-                runs.stop(run_id, "approval overload")
+                runs.stop(run_id, "approval overload", by_gate=True)
                 ledger.append(log_path(), {**base, "decision": "stopped", "reason": "approval overload", "requests": n})
             return await _send_json(send, 200, _tool_error(call.get("id"), f"{name} 은(는) 사람의 승인이 필요합니다. 요청을 남겼습니다. 승인 없이 할 수 있는 조회로 답하세요."))
         cap = int(runs.roles().get("run", {}).get("gate_calls", 60))
@@ -180,7 +182,8 @@ async def app(scope, receive, send):
         except (ValueError, AttributeError):
             pass
         if text and not failed and name != "desk_check":
-            path = runs.run_dir(run_id) / "results.jsonl"
+            path = runs.gate_dir(run_id) / "results.jsonl"
+            path.parent.mkdir(parents=True, exist_ok=True)
             with path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"tool": name, "text": text}, ensure_ascii=False) + "\n")
         if name == "desk_check":

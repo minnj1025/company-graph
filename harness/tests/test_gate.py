@@ -156,7 +156,7 @@ def test_allowed_call_is_recorded_and_desk_check_uses_it():
     assert "error" not in found
     last = ledger.read(gate.log_path())[-1]
     assert (last["decision"], last["tool"], last["error"]) == ("allowed", "find_company", False)
-    assert (runs.run_dir(run_id) / "results.jsonl").exists()
+    assert (runs.gate_dir(run_id) / "results.jsonl").exists()
 
     made_up = "기아의 최대주주 지분은 33.88%입니다(접수번호 20991231000001)."
     checked = json.loads(text(call(run_id, "lead", "desk_check", {"answer": made_up, "as_of": "2026-11-24"})))
@@ -174,7 +174,7 @@ def test_approval_tool_waits_for_approval(monkeypatch):
     (runs.run_dir(run_id) / "INJECT_ERROR").write_text("1")   # 승인 뒤에는 DB 없이 시험용 오류로 끝나게
     held = call(run_id, "relations", "get_filings", {"company_id": 1})
     assert "승인" in text(held)
-    assert list((runs.run_dir(run_id) / "approvals").glob("*-get_filings.json"))
+    assert list((runs.gate_dir(run_id) / "approvals").glob("*-get_filings.json"))
     (runs.run_dir(run_id) / "approved").mkdir()
     (runs.run_dir(run_id) / "approved" / "get_filings").write_text("ok")
     assert "시험용 오류" in text(call(run_id, "relations", "get_filings", {"company_id": 1}))

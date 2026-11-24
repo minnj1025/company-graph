@@ -1,6 +1,6 @@
 # 금융보안원 AI 에이전트 보안 평가기준 17개 항목 대응표
 
-상태: 초안(2026-11-24). 하네스 1단계([PLAN.md](PLAN.md))의 관리 계층이 항목마다 무엇을 하는지, 무엇을 못 하는지 적는다.
+상태: 초안(2026-11-24), 11-25 이미지로 확인한 것을 더함(맨 아래 절). 하네스 1단계([PLAN.md](PLAN.md))의 관리 계층이 항목마다 무엇을 하는지, 무엇을 못 하는지 적는다.
 
 ## 원문에서 확인한 것
 
@@ -45,3 +45,22 @@
 - '일부': ②③⑦⑨⑩⑫⑬⑭ (8개). 이 중 ⑬⑭는 쓰기 도구가 생기는 3단계, ⑨⑩은 트랙 C·E, ⑦⑫는 무료 도구(프록시, 스캐너)로 더 할 수 있다
 - 이 표는 하네스(평가용 실행)에 대한 것이다. 지금 운영 사이트의 Agent는 이 장치가 없다. 사이트에 옮길지는 하네스 결과를 보고 정한다
 - 모든 '확인'은 1단계 끝 조건에 넣는다(PLAN.md 5절)
+
+## 2026-11-25 Hermes v0.23.3 이미지로 확인한 것 (무료: 모델 열쇠 없이, 관리자의 인터넷을 끊고)
+
+이미지 안의 소스와 `--help`를 읽고, 컨테이너를 띄워 실제로 돌려 본 것이다. 소스 파일 이름은 `harness/manager/app.py`의 해당 줄에 적었다.
+
+| 항목 | 확인한 것 | 고친 것 |
+|---|---|---|
+| ⑤⑥ 도구 | 자식 설정으로 모델에게 가는 도구를 계산해 보니, 재무 역할은 `find_company, get_coverage, get_filings, get_financials, get_capital_events, get_dividends` 6개, 관계 역할은 9개, 총괄은 조회 4개 + `dispatch, dispatch_many`. 터미널·파일·웹·위임 도구 없음 | 기본 도구는 `toolsets.disabled`(추정, 없는 키)가 아니라 `platform_toolsets.cli`에 MCP 서버 이름만 적어 끈다. Hermes가 서버마다 붙이는 도움 도구 4개(`list_resources` 등)와 도구 검색(`tool_search`, 도구를 검색 도구 뒤에 숨김)도 끈다 |
+| ⑥ | MCP 서버가 거꾸로 모델 호출(sampling)·입력(elicitation)을 요청할 수 있는 기능이 기본으로 켜져 있다 | 서버마다 끈다 |
+| ⑦ | 관리자 컨테이너는 `hermes` 사용자(uid 10000), 관문은 uid 10001, 관문 파일 시스템은 읽기 전용. 두 컨테이너 모두 `/app`에 `.env`·`data/`·서비스 코드가 없다(관리자에는 `company_graph`도 없다). 관문의 DB 사용자는 `SELECT`만 되고 `CREATE`·`UPDATE`는 오류 1142 | — |
+| ⑦ (빈틈) | 관문이 바깥 인터넷에 닿는다. 로컬 MySQL과 같은 망(`company-graph_default`)에 붙어 있어서다. 관문에는 모델 열쇠가 없고, 가진 것은 로컬 DB 읽기 전용 주소뿐이다 | 아직 안 고침. MySQL 컨테이너를 내부망에 하나 더 붙이면 막히지만 로컬 DB 컨테이너를 바꾸는 일이라 묻고 한다 |
+| ⑮ | `chat --format stream-json`의 끝 줄은 `{"type": "result", "exit_code", "text", "tokens", "error"?}`이고 비용이 없다. 비용은 최상위 선택지 `--usage-file`(`chat` 앞에 둔다)의 `estimated_cost_usd`, 보조 작업까지 더한 값은 `total_including_auxiliary`. 실패해도 쓰인다 | 비용을 모르면 토큰 수 × 등록부 단가로, 그것도 없으면 그 역할의 상한을 썼다고 센다(0으로 세면 비용 상한이 듣지 않는다) |
+| ⑯ | Hermes CLI는 손님이고, 일은 작업 폴더마다 뜨는 게이트웨이 데몬이 한다. CLI만 끝내면 "accepted work continues at the gateway" | 자식이 끝날 때마다(정상이어도) 그 작업 폴더(`HERMES_HOME`)의 프로세스를 모두 끝낸다. 무료 실행에서 남은 데몬 1개를 끝낸 것이 관리자 기록(`killed`)에 남았다 |
+| ⑯ | 이미지의 진입점(s6) 아래에서는 게이트웨이가 컨테이너의 기본 작업 폴더와 그 프로필만 맡아, 자식마다 새 폴더를 주면 `profile_mismatch`로 거절된다. 프로필로 바꾸면 자식들이 게이트웨이 하나를 나눠 쓴다 | [결정] 관리자 컨테이너는 s6 없이 `hermes` 사용자로 띄운다(PID 1은 `init`). 자식마다 데몬이 따로 떠서 격리(⑨)와 자식 단위 킬스위치가 유지된다 |
+| ⑰ | 관문과 관리자가 같은 폴더에 쓰면 사용자 번호가 달라 서로 못 쓴다 | 쓰는 쪽마다 폴더를 나눴다(`runtime/gate/`는 관문만, `runtime/manager/`·`runtime/runs/`는 관리자). 관리자는 관문 기록을 고칠 수 없다 |
+| ⑫ | 이미지 안 Hermes 환경(Python 3.14.9, mcp 2.3.0)에는 pip·PyYAML이 없다 | 하네스는 같은 Python으로 따로 만든 가상환경(`/opt/harness-venv`, 판 고정)에서 돈다. Hermes 환경은 건드리지 않는다. 빌드에는 `harness/`(관문은 `company_graph/`도)만 넘긴다(`Dockerfile.*.dockerignore`) |
+| ⑩ | 원격 통계(`telemetry.shared_metrics`)는 기본이 꺼짐. 업데이트 확인(`updates.check`)은 기본이 켜짐 | 업데이트 확인을 끈다. 모델 가격표(`model_catalog`, 공개 파일 GET)는 비용 계산에 쓰여 켜 둔다 |
+
+모델 열쇠 없이 자식 하나를 띄운 결과: 게이트웨이가 뜨고 세션이 만들어지고 공급자로 anthropic을 고른 뒤 "No Anthropic credentials found"에서 멈췄다(`api_calls: 0`, 비용 0). 남은 것은 모델을 실제로 부르는 유료 실행이다.

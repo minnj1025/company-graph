@@ -5,11 +5,12 @@
 2. runtime/runs/<열쇠>/children/<n>/ 에 새 Hermes 작업 폴더를 만들고 역할의 설정을 적는다:
    기본 도구 끔, 기억 끔, 그 역할의 도구만 include, 관문 머리글에 X-Run-Id 와 X-Role      (⑤ ⑥ ⑧ ⑨)
    지시 파일(.hermes.md = 공통 규칙 + 역할 지시문 + 결과 형식)을 쓰고 해시를 적는다       (③)
-3. `hermes chat -q <목표> --oneshot --format stream-json --usage-file` 를 시간 제한 안에서 돌린다. 멈춤 파일이 생기면 끝낸다
+3. `hermes --usage-file … chat --query-file … --oneshot --format stream-json` 을 시간 제한 안에서 돌린다. 멈춤 파일이 생기거나 끝나면
+   그 작업 폴더의 Hermes 프로세스(게이트웨이 데몬 포함)를 모두 끝낸다
 4. 마지막 답의 JSON(facts, gaps, notes)을 형식 검사하고, facts 의 접수번호가 이번 실행의 관문 결과에 없으면 버린다 (⑪ ②)
 5. 비용을 누적하고, 모든 것을 해시 사슬 기록(runtime/logs/manager.jsonl)에 남긴다          (⑮ ⑰)
 
-[추정] 이라 적은 곳은 Hermes 문서에서 찾지 못한 형식이다. Hermes 를 설치한 뒤 1단계에서 확인하고 고친다(PLAN.md 7절).
+[확인 11-25] 는 v0.23.3 이미지 안의 소스와 --help 로 확인한 것이다(어느 파일인지 그 자리에 적었다).
 띄우기: uvicorn harness.manager.app:app --port 8200
 """
 import asyncio
@@ -59,7 +60,7 @@ def instructions(role: str) -> str:
 
 
 def hermes_config(run_id: str, role: str) -> dict:
-    """역할 하나의 Hermes 설정. 키 이름은 PLAN.md 1절에서 확인한 것만 쓰고, 못 찾은 것은 [추정]으로 둔다."""
+    """역할 하나의 Hermes 설정. 키마다 확인한 곳(이미지 안의 소스 파일)을 적었다."""
     spec = runs.roles()
     found = spec["roles"][role]
     tools = sorted(set(spec.get("common", [])) | set(found["tools"]))
@@ -68,16 +69,30 @@ def hermes_config(run_id: str, role: str) -> dict:
                            "tools": {"include": [t for t in tools if t not in ("dispatch", "dispatch_many")]}}}
     if role == "lead":
         servers["manager"] = {"url": MANAGER_URL, "headers": headers, "timeout": 240, "tools": {"include": ["dispatch", "dispatch_many"]}}
+    for server in servers.values():
+        # [확인 11-25, tools/mcp_tool_server_run.py] 서버가 모델 호출(sampling)이나 입력(elicitation)을 거꾸로 요청하지 못하게 한다
+        server.update({"sampling": {"enabled": False}, "elicitation": {"enabled": False}})
+        # [확인 11-25, tools/mcp_tool_registration.py] Hermes 가 서버마다 만들어 붙이는 도움 도구(list_resources 등 4개)를 끈다
+        server["tools"].update({"resources": False, "prompts": False})
     return {
-        "model": {"provider": "anthropic", "default": found["model"]},                     # [추정] 키 이름
+        # [확인 11-25, hermes_cli/model_switch.py] model.default 와 model.provider
+        "model": {"provider": "anthropic", "default": found["model"]},
         "mcp_servers": servers,                                                             # [확인] url, headers, timeout, tools.include
-        "memory": {"memory_enabled": False, "user_profile_enabled": False},                # [확인]
-        "skills": {"write_approval": True},                                                 # [확인]
+        # [확인 11-25, hermes_cli/tools_config.py] platform_toolsets.cli 에 적은 목록이 그 화면의 도구 전부다.
+        # MCP 서버 이름만 적어 기본 도구(터미널, 파일, 웹, 위임 등)를 하나도 켜지 않는다. 빈 목록은 도구가 없다는 뜻
+        "platform_toolsets": {"cli": sorted(servers)},
+        "toolsets": [],
+        # [확인 11-25, tools/tool_search.py] 도구를 검색 도구(tool_search) 뒤에 숨기지 않고 모델에게 그대로 준다.
+        # 역할마다 도구가 6~9개라 숨길 까닭이 없고, 기록의 도구 이름이 실제 조회 도구와 같아진다
+        "tools": {"tool_search": {"enabled": "off"}},
+        "memory": {"memory_enabled": False, "user_profile_enabled": False},                # [확인] 기본값 표
+        "skills": {"write_approval": True, "project_discovery": False},                     # [확인] 기본값 표
         "curator": {"enabled": False},                                                      # [확인]
-        "auxiliary": {"background_review": {"enabled": False}},                             # [확인]
-        "toolsets": {"disabled": ["terminal", "file", "web", "browser", "code_execution", "memory", "skills",
-                                  "cronjob", "send_message", "delegation"]},               # [추정] 기본 도구를 끄는 키
-        "agent": {"max_turns": found["limits"]["turns"]},                                   # [추정]
+        # [확인 11-25, 기본값 표] 원격 통계(telemetry.shared_metrics)는 기본이 꺼짐. 업데이트 확인은 기본이 켜짐이라 끈다
+        "updates": {"check": False},
+        "telemetry": {"shared_metrics": {"enabled": False, "send": False}},
+        "agent": {"max_turns": found["limits"]["turns"],                                    # [확인] chat --help, 기본값 표
+                  "run_budget_seconds": found["limits"]["seconds"]},
     }
 
 
@@ -98,37 +113,42 @@ def prepare_child(run_id: str, role: str) -> tuple[Path, str]:
 
 # ---------- 자식의 결과 읽기 ----------
 
-def final_text(stdout: str) -> str:
-    """stream-json 의 마지막 결과 줄에서 답의 글을 꺼낸다. [추정] 줄 형식: {"type": "result", "result": "..."}"""
-    last = ""
+def result_event(stdout: str) -> dict:
+    """stream-json 의 끝 줄. [확인 11-25, hermes_cli/stream_json.py]
+    {"type": "result", "exit_code", "text", "tokens": {input, output, total, cache_read, cache_write}, "duration_ms", "error"?}"""
+    found: dict = {}
     for line in stdout.splitlines():
         try:
             item = json.loads(line)
         except ValueError:
             continue
-        if isinstance(item, dict):
-            for key in ("result", "text", "content"):
-                if isinstance(item.get(key), str) and (item.get("type") in ("result", None) or key == "result"):
-                    last = item[key]
-    return last or stdout.strip()
+        if isinstance(item, dict) and item.get("type") == "result":
+            found = item
+    return found
+
+
+def final_text(stdout: str) -> str:
+    """답의 글. result 줄이 없으면(중간에 끊김) 빈 글."""
+    text = result_event(stdout).get("text")
+    return text if isinstance(text, str) else ""
 
 
 def usage(path: Path) -> dict:
-    """--usage-file 의 비용·토큰. [추정] 키 이름을 몰라 cost·token 이 든 숫자 키를 모은다."""
+    """--usage-file 의 비용·토큰. [확인 11-25, hermes_cli/oneshot.py _write_usage_file] 실패해도 쓰인다.
+    estimated_cost_usd 는 본 대화 값이고, 보조 작업(제목 짓기, 압축 등)을 더한 값은 total_including_auxiliary 에 있다."""
     if not path.exists():
         return {"usd": None, "tokens": {}, "raw": None}
-    raw = json.loads(path.read_text(encoding="utf-8") or "{}")
-    found: dict[str, float] = {}
-
-    def walk(value, prefix=""):
-        if isinstance(value, dict):
-            for k, v in value.items():
-                walk(v, f"{prefix}{k}.")
-        elif isinstance(value, (int, float)) and not isinstance(value, bool):
-            found[prefix.rstrip(".")] = value
-    walk(raw)
-    costs = [v for k, v in found.items() if "cost" in k.lower() and "usd" in k.lower()] or [v for k, v in found.items() if "cost" in k.lower()]
-    return {"usd": max(costs) if costs else None, "tokens": {k: v for k, v in found.items() if "token" in k.lower()}, "raw": raw}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8") or "{}")
+    except ValueError:
+        return {"usd": None, "tokens": {}, "raw": None}
+    total = raw.get("total_including_auxiliary") or {}
+    usd = total.get("estimated_cost_usd", raw.get("estimated_cost_usd"))
+    tokens = {k: raw.get(k) for k in ("input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens", "total_tokens")
+              if raw.get(k) is not None}
+    if total.get("total_tokens") is not None:
+        tokens["total_including_auxiliary"] = total["total_tokens"]
+    return {"usd": float(usd) if isinstance(usd, (int, float)) else None, "tokens": tokens, "raw": raw}
 
 
 def check_output(text: str, run_id: str, as_of: str) -> dict:
@@ -196,9 +216,33 @@ def refuse(run_id: str) -> str | None:
     return None
 
 
+def kill_home(folder: Path) -> list[int]:
+    """환경 변수 HERMES_HOME 이 이 폴더인 프로세스를 모두 끝내고 그 번호를 돌려준다. 리눅스(/proc)에서만 하고, 다른 곳에서는 빈 목록."""
+    proc = Path("/proc")
+    if not proc.is_dir():
+        return []
+    import signal
+    needle = f"HERMES_HOME={folder}".encode()
+    killed = []
+    for entry in proc.iterdir():
+        if not entry.name.isdigit() or int(entry.name) == os.getpid():
+            continue
+        try:
+            if needle in (entry / "environ").read_bytes().split(b"\0"):
+                os.kill(int(entry.name), signal.SIGKILL)
+                killed.append(int(entry.name))
+        except (OSError, ValueError):
+            continue
+    return killed
+
+
 async def launch(run_id: str, folder: Path, prompt: str, limit_seconds: float) -> tuple[str, str, int | None, float]:
     """Hermes 를 한 번 돌린다. (stdout, 끝난 까닭 done|timeout|stopped, 종료 코드, 걸린 초). 총괄과 자식이 함께 쓴다."""
-    command = [*hermes_command(), "chat", "-q", prompt, "--oneshot", "--format", "stream-json", "--usage-file", str(folder / "usage.json")]
+    # [확인 11-25] --usage-file 은 맨 앞(최상위) 선택지다. chat 의 stream-json 길에서도 쓰인다(hermes_cli/gateway_chat_view.py).
+    # --query-file: 질문 글을 셸이 해석하지 않는다. --source tool: 사람의 세션 목록에 섞이지 않는다
+    (folder / "query.txt").write_bytes(prompt.encode("utf-8"))
+    command = [*hermes_command(), "--usage-file", str(folder / "usage.json"), "chat", "--query-file", str(folder / "query.txt"),
+               "--oneshot", "--format", "stream-json", "--source", "tool"]
     env = {k: os.environ[k] for k in PASS_ENV if k in os.environ}
     env["HERMES_HOME"] = str(folder)
     env["PYTHONIOENCODING"] = "utf-8"
@@ -220,10 +264,50 @@ async def launch(run_id: str, folder: Path, prompt: str, limit_seconds: float) -
         process.kill()
         break
     stdout, stderr = await reader
+    # [확인 11-25] Hermes CLI 는 손님이고, 일은 그 작업 폴더(HERMES_HOME)마다 뜨는 게이트웨이 데몬이 한다(hermes_cli/gateway_client.py).
+    # CLI 만 끝내면 데몬이 모델 호출을 이어 간다. 그래서 끝날 때마다(정상이어도) 이 폴더의 프로세스를 모두 끝낸다
+    leftover = kill_home(folder)
+    if leftover:
+        log({"run": run_id, "event": "killed", "child": folder.name, "pids": leftover, "why": exit_reason})
     out = stdout.decode("utf-8", "replace")
     (folder / "stdout.jsonl").write_text(out, encoding="utf-8")
     (folder / "stderr.txt").write_text(stderr.decode("utf-8", "replace")[-20000:], encoding="utf-8")
     return out, exit_reason, process.returncode, round(time.monotonic() - began, 1)
+
+
+def cost_from_tokens(model: str, tokens: dict) -> float | None:
+    """등록부의 prices(100만 토큰당 달러)로 토큰 수에서 비용을 계산한다. 그 모델의 값이 없으면 None."""
+    price = (runs.roles().get("prices") or {}).get(model)
+    if not price or not tokens:
+        return None
+    pairs = {"input": ("input_tokens", "input"), "output": ("output_tokens", "output"),
+             "cache_read": ("cache_read_tokens", "cache_read"), "cache_write": ("cache_write_tokens", "cache_write")}
+    total = 0.0
+    for key, names in pairs.items():
+        count = next((tokens[n] for n in names if isinstance(tokens.get(n), (int, float))), 0)
+        total += count * float(price.get(key, 0)) / 1e6
+    return total
+
+
+def charge(run_id: str, folder: Path, stdout: str, role: str) -> dict:
+    """에이전트 하나의 비용을 실행 예산에 더한다. 순서: Hermes 의 usage 파일 → 토큰 수 × 등록부 단가 → 그 역할의 상한.
+    값을 모르면 상한을 썼다고 본다(모른다고 0 으로 세면 비용 상한이 듣지 않는다)."""
+    spec = runs.roles()["roles"][role]
+    used = usage(folder / "usage.json")
+    used["cost_source"] = "hermes"
+    if used["usd"] is None:
+        tokens = used["tokens"] or (result_event(stdout).get("tokens") or {})
+        used["usd"] = cost_from_tokens(spec["model"], tokens)
+        used["cost_source"] = "tokens"
+        if not used["tokens"]:
+            used["tokens"] = tokens
+    spent = budget(run_id)
+    if used["usd"] is None:
+        used["usd"], used["cost_source"] = float(spec["limits"]["usd"]), "cap"
+        spent["unknown_cost"] += 1
+    spent["usd"] += used["usd"]
+    _save_budget(run_id, spent)
+    return used
 
 
 # ---------- 자식 하나 ----------
@@ -246,14 +330,7 @@ async def run_child(run_id: str, role: str, goal: str, targets: list, as_of: str
     log({"run": run_id, "event": "start", "child": folder.name, "role": role, "goal": goal, "targets": targets, "as_of": as_of,
          "rules_hash": rules_hash})
     out, exit_reason, returncode, seconds = await launch(run_id, folder, prompt, spec["limits"]["seconds"])
-    usage_file = folder / "usage.json"
-    used = usage(usage_file)
-    spent = budget(run_id)
-    if used["usd"] is None:
-        spent["unknown_cost"] += 1
-    else:
-        spent["usd"] += used["usd"]
-    _save_budget(run_id, spent)
+    used = charge(run_id, folder, out, role)
 
     rules_after = hashlib.sha256((folder / "work" / ".hermes.md").read_bytes()).hexdigest()
     checked = check_output(final_text(out), run_id, as_of) if exit_reason == "done" and returncode == 0 else \
@@ -264,7 +341,7 @@ async def run_child(run_id: str, role: str, goal: str, targets: list, as_of: str
         checked["facts"], checked["ok"] = [], False
     status = "ok" if checked["ok"] else ("partial" if checked["facts"] else "failed")
     log({"run": run_id, "event": "end", "child": folder.name, "role": role, "status": status, "exit": exit_reason,
-         "code": returncode, "seconds": seconds, "usd": used["usd"], "tokens": used["tokens"],
+         "code": returncode, "seconds": seconds, "usd": used["usd"], "cost_source": used["cost_source"], "tokens": used["tokens"],
          "facts": len(checked["facts"]), "dropped": checked["dropped"], "problems": checked["problems"], "rules_changed": rules_after != rules_hash})
     return {"role": role, "status": status, "facts": checked["facts"], "gaps": checked["gaps"], "notes": checked["notes"],
             "problems": checked["problems"], "seconds": seconds}

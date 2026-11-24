@@ -1,6 +1,6 @@
 # 하네스 1단계 (docs/harness/PLAN.md). 지금 서비스(화면, 운영 MCP, 매일 갱신)와 따로 돈다.
 #   docker compose -f harness/docker-compose.yml up -d --build
-#   docker compose -f harness/docker-compose.yml exec manager python -m harness.run 문항.json --out /app/harness/runtime/out --usd-cap 0.05 --first
+#   docker compose -f harness/docker-compose.yml exec manager /opt/harness-venv/bin/python -m harness.run 문항.json --out /app/harness/runtime/out --usd-cap 0.05 --first
 # 바깥(호스트)으로 여는 포트가 없다. 관문은 로컬 MySQL 에 읽기 전용 사용자(HARNESS_DB_URL)로 붙는다.
 # 넘기는 비밀은 HARNESS_DB_URL(관문)과 ANTHROPIC_API_KEY(관리자) 둘뿐이다. 서비스 DB 주소(TARGET_DB_URL)는 어디에도 넘기지 않는다.
 services:
@@ -18,13 +18,14 @@ services:
   manager:
     build: {context: .., dockerfile: harness/Dockerfile.manager}
     environment:
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}   # 비어 있으면 모델을 부르지 못한다(무료 확인). 유료 실행 때만 넘긴다
       HARNESS_RUNTIME: /app/harness/runtime
       HARNESS_GATE_URL: http://gate:8100/mcp
       HARNESS_MANAGER_URL: http://manager:8200/mcp
     volumes:
       - ./runtime:/app/harness/runtime
     networks: [harness, internet]
+    init: true                         # PID 1 이 끝낸 Hermes 프로세스를 거둔다 (Dockerfile.manager 의 [결정 11-25])
     mem_limit: 2g
     pids_limit: 256
 

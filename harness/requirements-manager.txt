@@ -1,0 +1,7 @@
+# 관리자(manager) 컨테이너의 하네스 전용 가상환경. Hermes 이미지의 Python 3.14 위에 따로 만든다(Hermes 의 환경은 건드리지 않는다)
+# 버전을 고정한다 (FSEC17 ⑫ 공급망 보안). mcp·httpx·uvicorn 은 Hermes 이미지에 든 것과 같은 판이다
+mcp==2.3.0
+PyYAML==6.0.3
+uvicorn==0.54.0
+pydantic==2.14.1
+httpx==0.28.1

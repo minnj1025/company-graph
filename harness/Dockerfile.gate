@@ -5,7 +5,7 @@ COPY harness/requirements.txt /app/harness/requirements.txt
 RUN pip install --no-cache-dir -r /app/harness/requirements.txt
 COPY company_graph /app/company_graph
 COPY harness /app/harness
-RUN useradd --uid 10001 gate && rm -rf /app/harness/runtime
+RUN useradd --uid 10001 gate && rm -rf /app/harness/runtime /app/harness/.env
 USER gate
 EXPOSE 8100
 CMD ["uvicorn", "harness.gate.app:app", "--host", "0.0.0.0", "--port", "8100"]

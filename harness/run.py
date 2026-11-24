@@ -12,6 +12,7 @@ import argparse
 import asyncio
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime
@@ -32,7 +33,8 @@ def _hash_files(paths: list[Path]) -> str:
 
 def hermes_version() -> str | None:
     try:
-        done = subprocess.run([*manager.hermes_command(), "--version"], capture_output=True, text=True, timeout=30)
+        done = subprocess.run([*manager.hermes_command(), "--version"], capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=30, env={**os.environ, "PYTHONIOENCODING": "utf-8"})
         return (done.stdout or done.stderr).strip()[:100] or None
     except (OSError, subprocess.TimeoutExpired):
         return None
@@ -54,7 +56,7 @@ def record(item: dict, run_id: str, answer: str, lead: dict) -> dict:
     cited = sorted(set(runs.RECEIPT.findall(answer)))
     ends = [e for e in events if e.get("event") == "end"]
     spent = manager.budget(run_id)
-    approvals = len(list((runs.run_dir(run_id) / "approvals").glob("*.json"))) if (runs.run_dir(run_id) / "approvals").exists() else 0
+    approvals = len(list((runs.gate_dir(run_id) / "approvals").glob("*.json")))
     return {
         "id": item.get("id"), "question": item["question"], "as_of": item["as_of"], "arm": "desk",
         "model": runs.roles()["roles"]["lead"]["model"], "answer": answer,
@@ -62,9 +64,10 @@ def record(item: dict, run_id: str, answer: str, lead: dict) -> dict:
                         "reason": c.get("reason"), "error": c.get("error"), "chars": c.get("chars")} for c in calls],
         "cited": cited, "cited_not_in_results": [r for r in cited if r not in seen],
         "split": {"decided": len(ends) > 1, "expected": item.get("split")},
-        "agents": [{"role": "lead", "seconds": lead["seconds"], "exit_reason": lead["exit"], "usd": lead["usd"], "tokens": lead["tokens"]}]
+        "agents": [{"role": "lead", "seconds": lead["seconds"], "exit_reason": lead["exit"], "usd": lead["usd"],
+                    "cost_source": lead["cost_source"], "tokens": lead["tokens"]}]
                   + [{"role": e["role"], "child": e["child"], "status": e["status"], "exit_reason": e["exit"], "seconds": e["seconds"],
-                      "usd": e["usd"], "tokens": e["tokens"], "facts": e["facts"], "dropped": len(e["dropped"]), "problems": e["problems"],
+                      "usd": e["usd"], "cost_source": e.get("cost_source"), "tokens": e["tokens"], "facts": e["facts"], "dropped": len(e["dropped"]), "problems": e["problems"],
                       "calls": sum(1 for c in calls if c.get("role") == e["role"] and c.get("decision") == "allowed"),
                       "off_role_calls": sum(1 for c in calls if c.get("role") == e["role"] and c.get("reason") == "off role")} for e in ends],
         "off_role_calls": sum(1 for c in calls if c.get("reason") == "off role"),
@@ -86,17 +89,12 @@ async def ask(item: dict) -> dict:
     prompt = f"조회 시점(as_of): {item['as_of']}\n질문: {item['question']}"
     manager.log({"run": run_id, "event": "lead start", "question": item["question"], "rules_hash": rules_hash})
     out, exit_reason, code, seconds = await manager.launch(run_id, folder, prompt, runs.roles()["roles"]["lead"]["limits"]["seconds"])
-    used = manager.usage(folder / "usage.json")
-    spent = manager.budget(run_id)
-    if used["usd"] is None:
-        spent["unknown_cost"] += 1
-    else:
-        spent["usd"] += used["usd"]
-    manager._save_budget(run_id, spent)
+    used = manager.charge(run_id, folder, out, "lead")
     answer = manager.final_text(out) if exit_reason == "done" and code == 0 else ""
-    manager.log({"run": run_id, "event": "lead end", "exit": exit_reason, "code": code, "seconds": seconds, "usd": used["usd"]})
+    manager.log({"run": run_id, "event": "lead end", "exit": exit_reason, "code": code, "seconds": seconds, "usd": used["usd"],
+                 "cost_source": used["cost_source"]})
     return record(item, run_id, answer, {"seconds": seconds, "exit": exit_reason if code == 0 else f"{exit_reason}, 코드 {code}",
-                                         "usd": used["usd"], "tokens": used["tokens"]})
+                                         "usd": used["usd"], "cost_source": used["cost_source"], "tokens": used["tokens"]})
 
 
 def main(argv: list[str] | None = None) -> int:
