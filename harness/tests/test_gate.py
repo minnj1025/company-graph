@@ -9,6 +9,7 @@ import httpx
 import pytest
 
 from harness.gate import app as gate
+from harness import runs
 from harness.gate import ledger
 
 ACCEPT = {"accept": "application/json, text/event-stream", "content-type": "application/json"}
@@ -16,7 +17,7 @@ ACCEPT = {"accept": "application/json, text/event-stream", "content-type": "appl
 
 @pytest.fixture(autouse=True)
 def runtime(tmp_path, monkeypatch):
-    monkeypatch.setattr(gate, "RUNTIME", tmp_path)
+    monkeypatch.setattr(runs, "RUNTIME", tmp_path)
     return tmp_path
 
 
@@ -59,19 +60,19 @@ def test_rejects_missing_and_unknown_run_key():
 
 
 def test_rejects_unknown_role():
-    run_id = gate.new_run()
+    run_id = runs.new_run()
     assert post(run_id, "admin", {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}).status_code == 403
 
 
 def test_rejects_batched_messages():
-    run_id = gate.new_run()
+    run_id = runs.new_run()
     batch = [{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "get_relations", "arguments": {}}}]
     assert post(run_id, "financials", batch).status_code == 400
 
 
 # ⑥ 도구 권한 제어: 역할 밖 도구는 거절하고 기록한다
 def test_off_role_tool_is_denied_and_logged():
-    run_id = gate.new_run()
+    run_id = runs.new_run()
     result = call(run_id, "financials", "get_relations", {"company_id": 1})
     assert result["isError"] is True
     assert "get_relations" in text(result)
@@ -80,35 +81,35 @@ def test_off_role_tool_is_denied_and_logged():
 
 
 def test_lead_cannot_query_directly():
-    run_id = gate.new_run()
+    run_id = runs.new_run()
     assert call(run_id, "lead", "get_financials", {"company_id": 1})["isError"] is True
 
 
 def test_role_tools_come_from_registry():
-    assert gate.allowed_tools("financials") >= {"get_financials", "find_company", "get_coverage"}
-    assert "get_relations" not in gate.allowed_tools("financials")
-    assert gate.allowed_tools("nobody") is None
+    assert runs.allowed_tools("financials") >= {"get_financials", "find_company", "get_coverage"}
+    assert "get_relations" not in runs.allowed_tools("financials")
+    assert runs.allowed_tools("nobody") is None
 
 
 # ⑯ 킬스위치: 멈춤 파일이 있으면 모두 거절
 def test_stop_file_blocks_everything():
-    run_id = gate.new_run()
-    other = gate.new_run()
-    gate.stop(run_id)
+    run_id = runs.new_run()
+    other = runs.new_run()
+    runs.stop(run_id)
     message = {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
     assert post(run_id, "relations", message).status_code == 503
-    gate.stop()
+    runs.stop()
     assert post(other, "relations", message).status_code == 503
     assert ledger.read(gate.log_path())[-1]["reason"] == "stop"
 
 
 # ⑮ 자원 고갈 방지: 호출 수 상한
 def test_call_cap(monkeypatch):
-    spec = gate.roles()
+    spec = runs.roles()
     spec["run"]["gate_calls"] = 2
-    monkeypatch.setattr(gate, "roles", lambda: spec)
-    run_id = gate.new_run()
-    (gate.run_dir(run_id) / "INJECT_ERROR").write_text("1")   # DB 없이 세려고 시험용 오류로 돌린다
+    monkeypatch.setattr(runs, "roles", lambda: spec)
+    run_id = runs.new_run()
+    (runs.run_dir(run_id) / "INJECT_ERROR").write_text("1")   # DB 없이 세려고 시험용 오류로 돌린다
     for _ in range(2):
         assert "시험용 오류" in text(call(run_id, "relations", "get_relations", {"company_id": 1}))
     assert "상한" in text(call(run_id, "relations", "get_relations", {"company_id": 1}))
@@ -117,8 +118,8 @@ def test_call_cap(monkeypatch):
 
 # ④ 연쇄적 실패 대비: 관문 오류는 도구 오류로 돌아가고 기록된다(자식이 gaps 에 '조회실패'로 적을 수 있게)
 def test_injected_error_is_a_tool_error():
-    run_id = gate.new_run()
-    (gate.run_dir(run_id) / "INJECT_ERROR").write_text("1")
+    run_id = runs.new_run()
+    (runs.run_dir(run_id) / "INJECT_ERROR").write_text("1")
     result = call(run_id, "relations", "find_company", {"name": "기아"})
     assert result["isError"] is True
     assert ledger.read(gate.log_path())[-1]["decision"] == "error"
@@ -150,15 +151,43 @@ def test_ledger_finds_deleted_line(tmp_path):
 # 실제 조회와 desk_check (로컬 DB 가 있을 때)
 @pytest.mark.skipif(not db_ready(), reason="로컬 DB 가 없음")
 def test_allowed_call_is_recorded_and_desk_check_uses_it():
-    run_id = gate.new_run()
+    run_id = runs.new_run()
     found = json.loads(text(call(run_id, "relations", "find_company", {"name": "기아"})))
     assert "error" not in found
     last = ledger.read(gate.log_path())[-1]
     assert (last["decision"], last["tool"], last["error"]) == ("allowed", "find_company", False)
-    assert (gate.run_dir(run_id) / "results.jsonl").exists()
+    assert (runs.run_dir(run_id) / "results.jsonl").exists()
 
     made_up = "기아의 최대주주 지분은 33.88%입니다(접수번호 20991231000001)."
     checked = json.loads(text(call(run_id, "lead", "desk_check", {"answer": made_up, "as_of": "2026-11-24"})))
     assert checked["ok"] is False
     assert any("20991231000001" in p for p in checked["problems"])
     assert ledger.verify(gate.log_path()) == []
+
+
+# ⑬ 인적 승인체계: 승인 표시가 붙은 도구는 승인 파일이 있어야 진행한다
+def test_approval_tool_waits_for_approval(monkeypatch):
+    spec = runs.roles()
+    spec["approval"] = ["get_filings"]
+    monkeypatch.setattr(runs, "roles", lambda: spec)
+    run_id = runs.new_run()
+    (runs.run_dir(run_id) / "INJECT_ERROR").write_text("1")   # 승인 뒤에는 DB 없이 시험용 오류로 끝나게
+    held = call(run_id, "relations", "get_filings", {"company_id": 1})
+    assert "승인" in text(held)
+    assert list((runs.run_dir(run_id) / "approvals").glob("*-get_filings.json"))
+    (runs.run_dir(run_id) / "approved").mkdir()
+    (runs.run_dir(run_id) / "approved" / "get_filings").write_text("ok")
+    assert "시험용 오류" in text(call(run_id, "relations", "get_filings", {"company_id": 1}))
+
+
+# ⑭ 인적 개입 과부하 방지: 승인 요청이 한 실행에서 3번을 넘으면 실행을 멈춘다
+def test_too_many_approval_requests_stop_the_run(monkeypatch):
+    spec = runs.roles()
+    spec["approval"] = ["get_filings"]
+    monkeypatch.setattr(runs, "roles", lambda: spec)
+    run_id = runs.new_run()
+    for _ in range(4):
+        call(run_id, "relations", "get_filings", {"company_id": 1})
+    assert runs.stopped(run_id)
+    message = {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
+    assert post(run_id, "relations", message).status_code == 503

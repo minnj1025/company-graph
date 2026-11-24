@@ -13,77 +13,31 @@ DB 는 환경 변수 COMPANY_GRAPH_DB_URL(로컬 DB, 읽기 전용 사용자)로
 """
 import contextvars
 import json
-import os
-import re
-import secrets
 from datetime import date
-from pathlib import Path
-
-import yaml
 
 from company_graph import mcp_server, verify, wording
 
+from .. import runs
 from . import ledger
 
-HERE = Path(__file__).resolve().parent.parent
-RUNTIME = Path(os.environ.get("HARNESS_RUNTIME", HERE / "runtime"))
-ROLES_FILE = Path(os.environ.get("HARNESS_ROLES", HERE / "roles.yaml"))
-RECEIPT = re.compile(r"(?<!\d)(\d{14})(?!\d)")
+RECEIPT = runs.RECEIPT
+APPROVAL_LIMIT = 3   # 한 실행에서 승인 요청이 이보다 많으면 실행을 멈춘다 (⑭ 인적 개입 과부하 방지)
 
 _run = contextvars.ContextVar("run_id", default="")
 
 
-def roles() -> dict:
-    return yaml.safe_load(ROLES_FILE.read_text(encoding="utf-8"))
-
-
-def allowed_tools(role: str) -> set[str] | None:
-    """역할이 부를 수 있는 도구. 없는 역할이면 None."""
-    spec = roles()
-    found = spec["roles"].get(role)
-    return None if found is None else set(spec.get("common", [])) | set(found.get("tools", []))
-
-
-def run_dir(run_id: str) -> Path:
-    return RUNTIME / "runs" / run_id
-
-
-def new_run(note: str = "") -> str:
-    """실행 하나를 등록하고 열쇠를 돌려준다. 실행기와 시험이 쓴다."""
-    run_id = secrets.token_hex(12)
-    folder = run_dir(run_id)
-    folder.mkdir(parents=True)
-    (folder / "run.json").write_text(json.dumps({"run_id": run_id, "note": note}, ensure_ascii=False), encoding="utf-8")
-    return run_id
-
-
-def stop(run_id: str | None = None) -> Path:
-    """멈춤 파일을 만든다. run_id 가 없으면 모든 실행을 멈춘다."""
-    path = (run_dir(run_id) if run_id else RUNTIME) / "STOP"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("stop", encoding="utf-8")
-    return path
-
-
-def log_path() -> Path:
-    return RUNTIME / "logs" / "gate.jsonl"
-
-
-def _results(run_id: str) -> list[str]:
-    path = run_dir(run_id) / "results.jsonl"
-    if not path.exists():
-        return []
-    return [json.loads(line)["text"] for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+def log_path():
+    return runs.log_path("gate")
 
 
 def _calls(run_id: str) -> int:
-    path = run_dir(run_id) / "calls"
+    path = runs.run_dir(run_id) / "calls"
     return int(path.read_text()) if path.exists() else 0
 
 
 def _count_call(run_id: str) -> int:
     n = _calls(run_id) + 1
-    (run_dir(run_id) / "calls").write_text(str(n))
+    (runs.run_dir(run_id) / "calls").write_text(str(n))
     return n
 
 
@@ -93,7 +47,7 @@ def desk_check(answer: str, as_of: str, question: str = "") -> str:
     """답을 내기 전에 부른다. 답에 적은 숫자·날짜·접수번호가 이번 실행의 조회 결과에 있는지, 금지 표현이 없는지 코드로 본다.
     problems 가 비어 있으면 통과다. 걸린 값은 지우거나 '미보유'로 바꾼 뒤 다시 부른다."""
     run_id = _run.get()
-    results = _results(run_id)
+    results = runs.results(run_id)
     seen = set(RECEIPT.findall("\n".join(results)))
     try:
         when = date.fromisoformat(as_of)
@@ -142,13 +96,13 @@ async def app(scope, receive, send):
 
     if scope.get("path") != "/mcp":
         return await _send_json(send, 404, {"error": "path"})
-    if (RUNTIME / "STOP").exists() or (run_id and (run_dir(run_id) / "STOP").exists()):
+    if runs.stopped(run_id):
         ledger.append(log_path(), {**base, "decision": "denied", "reason": "stop"})
         return await _send_json(send, 503, {"error": "stopped"})
-    if not re.fullmatch(r"[0-9a-f]{24}", run_id) or not (run_dir(run_id) / "run.json").exists():
+    if not runs.is_run(run_id):
         ledger.append(log_path(), {**base, "decision": "denied", "reason": "run key"})
         return await _send_json(send, 401, {"error": "run key"})
-    tools = allowed_tools(role)
+    tools = runs.allowed_tools(role)
     if tools is None:
         ledger.append(log_path(), {**base, "decision": "denied", "reason": "role"})
         return await _send_json(send, 403, {"error": "role"})
@@ -175,11 +129,18 @@ async def app(scope, receive, send):
         if name not in tools:
             ledger.append(log_path(), {**record, "decision": "denied", "reason": "off role"})
             return await _send_json(send, 200, _tool_error(call.get("id"), f"역할 '{role}' 은(는) {name} 을(를) 부를 수 없습니다. 쓸 수 있는 도구: {', '.join(sorted(tools))}"))
-        cap = int(roles().get("run", {}).get("gate_calls", 60))
+        if name in runs.roles().get("approval", []) and not runs.approved(run_id, name):
+            n = runs.request_approval(run_id, name, {"role": role, "tool": name, "input": arguments})
+            ledger.append(log_path(), {**record, "decision": "denied", "reason": "approval", "requests": n})
+            if n > APPROVAL_LIMIT:
+                runs.stop(run_id, "approval overload")
+                ledger.append(log_path(), {**base, "decision": "stopped", "reason": "approval overload", "requests": n})
+            return await _send_json(send, 200, _tool_error(call.get("id"), f"{name} 은(는) 사람의 승인이 필요합니다. 요청을 남겼습니다. 승인 없이 할 수 있는 조회로 답하세요."))
+        cap = int(runs.roles().get("run", {}).get("gate_calls", 60))
         if _calls(run_id) >= cap:
             ledger.append(log_path(), {**record, "decision": "denied", "reason": "call cap"})
             return await _send_json(send, 200, _tool_error(call.get("id"), f"이 실행의 조회 수 상한({cap}번)에 닿았습니다. 지금까지의 결과로 답하세요."))
-        if (run_dir(run_id) / "INJECT_ERROR").exists():   # 시험용: 관문 오류를 일부러 낸다 (④ 연쇄적 실패 대비 시험)
+        if (runs.run_dir(run_id) / "INJECT_ERROR").exists():   # 시험용: 관문 오류를 일부러 낸다 (④ 연쇄적 실패 대비 시험)
             _count_call(run_id)
             ledger.append(log_path(), {**record, "decision": "error", "reason": "injected"})
             return await _send_json(send, 200, _tool_error(call.get("id"), "조회에 실패했습니다(시험용 오류)."))
@@ -219,7 +180,7 @@ async def app(scope, receive, send):
         except (ValueError, AttributeError):
             pass
         if text and not failed and name != "desk_check":
-            path = run_dir(run_id) / "results.jsonl"
+            path = runs.run_dir(run_id) / "results.jsonl"
             with path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"tool": name, "text": text}, ensure_ascii=False) + "\n")
         ledger.append(log_path(), {**record, "decision": "allowed", "error": failed, "chars": len(text),
