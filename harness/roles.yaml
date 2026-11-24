@@ -1,0 +1,41 @@
+# 역할 등록부. 관문(gate)과 관리자(manager)가 함께 읽는다. 설계는 docs/harness/PLAN.md 2-1절.
+# tools: 이 역할이 부를 수 있는 도구. 관문은 여기에 없는 도구 호출을 거절한다.
+# approval: 사람의 승인 파일이 있어야 진행하는 도구 (1단계에는 쓰기 도구가 없어 비어 있다)
+# limits: seconds(자식 하나의 시간), turns(반복), usd(자식 하나의 비용 상한)
+
+common: [find_company, get_coverage, get_filings]
+
+roles:
+  lead:
+    about: 총괄. 질문을 보고 나눌지 정하고, 역할에 배정하고, 사실 목록으로 답을 쓴다
+    prompt: prompts/lead.md
+    tools: [desk_check, dispatch, dispatch_many]
+    model: claude-haiku-5-5
+    limits: {seconds: 600, turns: 30, usd: 0.05}
+  relations:
+    about: 지분·계열·경로·대량보유·임원 주식 변동
+    prompt: prompts/relations.md
+    tools: [get_relations, find_paths, get_major_holders, get_insider_trades, list_companies, find_disclosers]
+    model: claude-haiku-5-5
+    limits: {seconds: 180, turns: 20, usd: 0.02}
+  business:
+    about: 사업 내용·제품·매출 비중·제품으로 회사 찾기
+    prompt: prompts/business.md
+    tools: [get_business, search_business, get_products, find_by_product, list_companies]
+    model: claude-haiku-5-5
+    limits: {seconds: 180, turns: 20, usd: 0.02}
+  financials:
+    about: 분기 실적·재무 상태·증자·사채·자기주식·배당
+    prompt: prompts/financials.md
+    tools: [get_financials, get_capital_events, get_dividends]
+    model: claude-haiku-5-5
+    limits: {seconds: 180, turns: 20, usd: 0.02}
+
+approval: []
+
+run:
+  gate_calls: 60        # 한 실행에서 관문 호출 수 상한
+  gate_errors: 5        # 관문 오류가 이보다 많으면 관리자가 더 배정하지 않는다
+  children: 6           # 한 실행에서 띄우는 자식 수 상한
+  parallel: 3           # dispatch_many 의 동시 실행 수
+  result_chars: 30000   # 결과 글 길이 상한 (넘으면 목록을 줄인다)
