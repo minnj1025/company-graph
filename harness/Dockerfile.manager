@@ -1,0 +1,9 @@
+# 관리자 + 실행기: Hermes 공식 이미지 위에 하네스 코드를 얹는다. 총괄과 자식 Hermes 는 이 컨테이너 안에서 프로세스로 돈다
+# [추정] 이미지에 python 과 pip 가 있다고 본다(Hermes 는 Python). 이미지를 받은 뒤 확인한다
+FROM nousresearch/hermes-agent:v0.23.3@sha256:41468459379a943cf0a25a55589e230d244bd9f95b83cff5eca789470c892fac
+WORKDIR /app
+COPY harness/requirements.txt /app/harness/requirements.txt
+RUN pip install --no-cache-dir -r /app/harness/requirements.txt
+COPY harness /app/harness
+EXPOSE 8200
+CMD ["uvicorn", "harness.manager.app:app", "--host", "0.0.0.0", "--port", "8200"]

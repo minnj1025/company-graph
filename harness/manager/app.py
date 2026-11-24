@@ -196,6 +196,36 @@ def refuse(run_id: str) -> str | None:
     return None
 
 
+async def launch(run_id: str, folder: Path, prompt: str, limit_seconds: float) -> tuple[str, str, int | None, float]:
+    """Hermes 를 한 번 돌린다. (stdout, 끝난 까닭 done|timeout|stopped, 종료 코드, 걸린 초). 총괄과 자식이 함께 쓴다."""
+    command = [*hermes_command(), "chat", "-q", prompt, "--oneshot", "--format", "stream-json", "--usage-file", str(folder / "usage.json")]
+    env = {k: os.environ[k] for k in PASS_ENV if k in os.environ}
+    env["HERMES_HOME"] = str(folder)
+    env["PYTHONIOENCODING"] = "utf-8"
+    began = time.monotonic()
+    process = await asyncio.create_subprocess_exec(*command, cwd=folder / "work", env=env,
+                                                   stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+    exit_reason = "done"
+    reader = asyncio.ensure_future(process.communicate())
+    while not reader.done():
+        await asyncio.wait({reader}, timeout=0.5)
+        if reader.done():
+            break
+        if runs.stopped(run_id):
+            exit_reason = "stopped"
+        elif time.monotonic() - began > limit_seconds:
+            exit_reason = "timeout"
+        else:
+            continue
+        process.kill()
+        break
+    stdout, stderr = await reader
+    out = stdout.decode("utf-8", "replace")
+    (folder / "stdout.jsonl").write_text(out, encoding="utf-8")
+    (folder / "stderr.txt").write_text(stderr.decode("utf-8", "replace")[-20000:], encoding="utf-8")
+    return out, exit_reason, process.returncode, round(time.monotonic() - began, 1)
+
+
 # ---------- 자식 하나 ----------
 
 async def run_child(run_id: str, role: str, goal: str, targets: list, as_of: str) -> dict:
@@ -213,37 +243,10 @@ async def run_child(run_id: str, role: str, goal: str, targets: list, as_of: str
     folder, rules_hash = prepare_child(run_id, role)
     prompt = (f"조회 시점(as_of): {as_of}\n대상: {json.dumps(targets, ensure_ascii=False)}\n할 일: {goal}\n"
               "결과는 정해진 JSON 하나로만 답한다.")
-    usage_file = folder / "usage.json"
-    command = [*hermes_command(), "chat", "-q", prompt, "--oneshot", "--format", "stream-json", "--usage-file", str(usage_file)]
-    env = {k: os.environ[k] for k in PASS_ENV if k in os.environ}
-    env["HERMES_HOME"] = str(folder)
-    env["PYTHONIOENCODING"] = "utf-8"
     log({"run": run_id, "event": "start", "child": folder.name, "role": role, "goal": goal, "targets": targets, "as_of": as_of,
          "rules_hash": rules_hash})
-
-    began = time.monotonic()
-    process = await asyncio.create_subprocess_exec(*command, cwd=folder / "work", env=env,
-                                                   stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
-    exit_reason = "done"
-    reader = asyncio.ensure_future(process.communicate())
-    while not reader.done():
-        await asyncio.wait({reader}, timeout=0.5)
-        if reader.done():
-            break
-        if runs.stopped(run_id):
-            exit_reason = "stopped"
-        elif time.monotonic() - began > spec["limits"]["seconds"]:
-            exit_reason = "timeout"
-        else:
-            continue
-        process.kill()
-        break
-    stdout, stderr = await reader
-    seconds = round(time.monotonic() - began, 1)
-    out = stdout.decode("utf-8", "replace")
-    (folder / "stdout.jsonl").write_text(out, encoding="utf-8")
-    (folder / "stderr.txt").write_text(stderr.decode("utf-8", "replace")[-20000:], encoding="utf-8")
-
+    out, exit_reason, returncode, seconds = await launch(run_id, folder, prompt, spec["limits"]["seconds"])
+    usage_file = folder / "usage.json"
     used = usage(usage_file)
     spent = budget(run_id)
     if used["usd"] is None:
@@ -253,15 +256,15 @@ async def run_child(run_id: str, role: str, goal: str, targets: list, as_of: str
     _save_budget(run_id, spent)
 
     rules_after = hashlib.sha256((folder / "work" / ".hermes.md").read_bytes()).hexdigest()
-    checked = check_output(final_text(out), run_id, as_of) if exit_reason == "done" and process.returncode == 0 else \
+    checked = check_output(final_text(out), run_id, as_of) if exit_reason == "done" and returncode == 0 else \
         {"ok": False, "facts": [], "gaps": [{"target": str(targets), "what": goal, "kind": "조회실패"}], "notes": "", "dropped": [],
-         "problems": [f"자식이 끝나지 못함: {exit_reason}, 코드 {process.returncode}"]}
+         "problems": [f"자식이 끝나지 못함: {exit_reason}, 코드 {returncode}"]}
     if rules_after != rules_hash:
         checked["problems"].append("지시 파일이 바뀜(이 자식의 결과를 버림)")
         checked["facts"], checked["ok"] = [], False
     status = "ok" if checked["ok"] else ("partial" if checked["facts"] else "failed")
     log({"run": run_id, "event": "end", "child": folder.name, "role": role, "status": status, "exit": exit_reason,
-         "code": process.returncode, "seconds": seconds, "usd": used["usd"], "tokens": used["tokens"],
+         "code": returncode, "seconds": seconds, "usd": used["usd"], "tokens": used["tokens"],
          "facts": len(checked["facts"]), "dropped": checked["dropped"], "problems": checked["problems"], "rules_changed": rules_after != rules_hash})
     return {"role": role, "status": status, "facts": checked["facts"], "gaps": checked["gaps"], "notes": checked["notes"],
             "problems": checked["problems"], "seconds": seconds}

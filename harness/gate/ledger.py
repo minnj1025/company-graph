@@ -50,6 +50,8 @@ def verify(path: Path) -> list[int]:
     """사슬이 끊긴 줄 번호(1부터). 비어 있으면 처음부터 끝까지 맞다."""
     bad: list[int] = []
     prev = GENESIS
+    if not path.exists():
+        return bad
     for n, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not raw.strip():
             continue

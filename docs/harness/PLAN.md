@@ -132,7 +132,7 @@ Hermes 는 에이전트 하나를 돌리는 실행 엔진으로 쓰고, 여러 �
 
 ### 3-6. 보안
 
-- Docker: Hermes 공식 이미지를 **버전으로 고정**(`nousresearch/hermes-agent:0.23.3`)하고, 컨테이너에는 `harness/runtime/`(설정·기록)과 읽기 전용 `harness/skills/` 만 붙인다. **저장소 뿌리는 붙이지 않는다**(뿌리의 `.env` 에 서비스 DB 주소가 있다. 또 자식은 작업 폴더의 AGENTS.md·CLAUDE.md 류를 읽는다 **[확인]**)
+- Docker: Hermes 공식 이미지를 **버전으로 고정**(`nousresearch/hermes-agent:v0.23.3@sha256:41468459…`, 태그 앞에 v 가 붙는다. 11-24 에 v0.23.4 가 나왔지만 1단계는 v0.23.3 으로 둔다)하고, 컨테이너에는 `harness/runtime/`(설정·기록)과 읽기 전용 `harness/skills/` 만 붙인다. **저장소 뿌리는 붙이지 않는다**(뿌리의 `.env` 에 서비스 DB 주소가 있다. 또 자식은 작업 폴더의 AGENTS.md·CLAUDE.md 류를 읽는다 **[확인]**)
 - 열쇠: ANTHROPIC_API_KEY 등은 환경 변수로만 넘기고 파일에 적지 않는다. 관문은 **로컬 DB 의 읽기 전용 사용자**로 붙는다. TARGET_DB_URL(서비스 DB)은 어디에도 넘기지 않는다
 - 외부 스킬: 설치하지 않는다(`hermes skills install` 금지, 허브 검사기가 있어도). 사건 2부처럼 지시 파일 변조는 검사기가 못 잡을 수 있다고 OpenClaw 도 적었다
 - 지시 파일: 작업 폴더의 `.hermes.md`(공통 규칙)는 저장소에서 관리하고 컨테이너에는 읽기 전용. 실행 전후로 해시를 비교해 바뀌었으면 그 실행을 무효로 적는다(사건 2부의 SOUL.md·AGENTS.md 변조를 겨냥)
@@ -182,7 +182,7 @@ cost_usd, hermes_version, config_hash, instructions_hash
 ### 1단계 (1~2주, 기록 형식 확인. 품질 비교는 하지 않는다)
 
 만드는 것(모두 `harness/` 아래, 서비스 코드는 고치지 않는다)
-1. `harness/docker-compose.yml`: hermes(0.23.3 고정) + gate + manager. 로컬 MySQL 은 지금 컨테이너를 쓴다
+1. `harness/docker-compose.yml`: hermes(v0.23.3, digest 고정) + gate + manager. 로컬 MySQL 은 지금 컨테이너를 쓴다
 2. `harness/gate/`: 로컬 DB 를 읽는 MCP 서버(`company_graph.mcp_server` 의 도구를 그대로 씀) + `X-Run-Id`·`X-Role` 확인과 역할 밖 거절 + 해시 사슬 기록 + desk_check 도구 + 멈춤 파일 확인
 3. `harness/roles.yaml` + `harness/manager/`: 2-1절. dispatch·dispatch_many, 역할별 설정 폴더 만들기, 자식 결과 형식 검사, 예산 누적, 승인 대기, 중단
 4. `harness/runtime/`: 역할별 config 틀(기본 도구 끔, 기억 끔, 스킬 쓰기 승인, delegate_task 끔, 시간 제한, sampling 끔)

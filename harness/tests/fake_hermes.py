@@ -35,4 +35,6 @@ answer = {"ok": {"facts": [{"target": "기아(1)", "item": "최대주주", "valu
           "unknown": {"facts": [{"target": "기아(1)", "item": "최대주주", "value": "현대자동차", "rcept_no": "20991231000009", "as_of": "2026-11-24", "tool": "get_relations"}],
                       "gaps": [], "notes": ""}}
 text = "조회했습니다. 결과는 대체로 이렇습니다." if mode == "text" else json.dumps(answer.get(mode, answer["ok"]), ensure_ascii=False)
+if "manager" in config["mcp_servers"]:   # 총괄: 사실 목록이 아니라 답의 글을 쓴다
+    text = f"기아의 최대주주는 현대자동차입니다(접수번호 {receipt if mode != 'unknown' else '20991231000009'})."
 print(json.dumps({"type": "result", "result": text}, ensure_ascii=False), flush=True)

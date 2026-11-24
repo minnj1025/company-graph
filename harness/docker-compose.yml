@@ -1,0 +1,36 @@
+# 하네스 1단계 (docs/harness/PLAN.md). 지금 서비스(화면, 운영 MCP, 매일 갱신)와 따로 돈다.
+#   docker compose -f harness/docker-compose.yml up -d --build
+#   docker compose -f harness/docker-compose.yml exec manager python -m harness.run 문항.json --out /app/harness/runtime/out --usd-cap 0.05 --first
+# 바깥(호스트)으로 여는 포트가 없다. 관문은 로컬 MySQL 에 읽기 전용 사용자(HARNESS_DB_URL)로 붙는다.
+# 넘기는 비밀은 HARNESS_DB_URL(관문)과 ANTHROPIC_API_KEY(관리자) 둘뿐이다. 서비스 DB 주소(TARGET_DB_URL)는 어디에도 넘기지 않는다.
+services:
+  gate:
+    build: {context: .., dockerfile: harness/Dockerfile.gate}
+    environment:
+      COMPANY_GRAPH_DB_URL: ${HARNESS_DB_URL:?로컬 DB 읽기 전용 사용자 주소가 필요하다}
+      HARNESS_RUNTIME: /app/harness/runtime
+    volumes:
+      - ./runtime:/app/harness/runtime
+    networks: [harness, db]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 512m
+  manager:
+    build: {context: .., dockerfile: harness/Dockerfile.manager}
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?}
+      HARNESS_RUNTIME: /app/harness/runtime
+      HARNESS_GATE_URL: http://gate:8100/mcp
+      HARNESS_MANAGER_URL: http://manager:8200/mcp
+    volumes:
+      - ./runtime:/app/harness/runtime
+    networks: [harness, internet]
+    mem_limit: 2g
+    pids_limit: 256
+
+networks:
+  harness: {internal: true}          # 관문·관리자끼리. 바깥으로 못 나간다
+  internet: {}                       # 관리자가 모델 API 로 나가는 길 (도메인 단위로 좁히는 프록시는 3단계 후보, FSEC17 ⑦)
+  db:
+    external: true
+    name: company-graph_default      # 뿌리 docker-compose.yml 의 MySQL 이 있는 망

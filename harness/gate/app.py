@@ -183,6 +183,11 @@ async def app(scope, receive, send):
             path = runs.run_dir(run_id) / "results.jsonl"
             with path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"tool": name, "text": text}, ensure_ascii=False) + "\n")
+        if name == "desk_check":
+            try:
+                record["problems"] = json.loads(text).get("problems")
+            except ValueError:
+                pass
         ledger.append(log_path(), {**record, "decision": "allowed", "error": failed, "chars": len(text),
                                    "receipts": sorted(set(RECEIPT.findall(text)))[:200] if name != "desk_check" else []})
     else:
