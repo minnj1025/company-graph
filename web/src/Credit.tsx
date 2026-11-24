@@ -14,7 +14,8 @@ export function Credit() {
       <a href="https://www.data.go.kr" target="_blank" rel="noreferrer">
         공공데이터포털
       </a>
-      ). 공시에 적힌 사실을 정리한 것이며 투자 권유가 아닙니다.
+      ). 공시에 적힌 사실을 정리한 것이며 투자 권유가 아닙니다. Agent의 답은 생성형 AI가 씁니다.{" "}
+      <a href="/privacy.html">개인정보 처리방침</a>
     </footer>
   );
 }

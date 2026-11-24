@@ -129,7 +129,8 @@ export default function PageView({ slug }: { slug: string }) {
               <span>카드 기준 {page.shown_as_of}</span>
             </p>
             <p className="page-note">
-              Corpath Agent가 공시 DB를 조회해 쓴 답입니다. 카드의 숫자는 페이지를 열 때 DB에서 채웁니다. 공시에 적힌 사실을 정리한 것이며 투자 권유가 아닙니다.
+              생성형 AI(Corpath Agent, Claude)가 공시 DB를 조회해 쓴 글입니다. 틀릴 수 있으니 값은 출처의 공시 원문으로 확인하세요. 카드의 숫자는 페이지를 열 때 DB에서
+              채웁니다. 공시에 적힌 사실을 정리한 것이며 투자 권유가 아닙니다.
             </p>
 
             <section className={page.basis === "today" ? "page-band today" : "page-band"}>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>개인정보 처리방침 · Corpath</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch (e) {}
+    </script>
+    <style>
+      :root {
+        --bg: #0b0f16;
+        --text: #e8edf5;
+        --muted: #8d99ab;
+        --border: rgba(232, 237, 245, 0.1);
+        --accent: #7aa2ff;
+        color-scheme: dark;
+      }
+      :root[data-theme="light"] {
+        --bg: #f5f4f1;
+        --text: #1d232c;
+        --muted: #5d6673;
+        --border: rgba(29, 35, 44, 0.12);
+        --accent: #2f5fd0;
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 16px 64px;
+      }
+      h1 {
+        font-size: 24px;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 32px 0 8px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+      }
+      p,
+      li {
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 8px 6px;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="muted"><a href="/">Corpath</a></p>
+      <h1>개인정보 처리방침</h1>
+      <p class="muted">시행일 2026년 11월 24일</p>
+
+      <p>
+        Corpath는 금융감독원 전자공시시스템(DART)의 공시를 정리해 기업 관계를 보여 주는 개인 운영 사이트입니다. 회원 가입이 없고, 이름·이메일·전화번호를
+        받지 않습니다. 이 사이트가 다루는 개인정보는 아래 두 가지입니다.
+      </p>
+
+      <h2>1. 공시에 적힌 개인의 이름</h2>
+      <ul>
+        <li>
+          <b>담는 것</b> 공시에 적힌 임원, 최대주주와 특수관계인, 5% 이상 대량보유 보고자, 임원·주요주주 소유 보고자의 이름과, 그 사람의 지분율·주식 수·보고일
+        </li>
+        <li><b>출처</b> 회사와 보고자가 법에 따라 DART에 제출해 누구나 볼 수 있는 공시. 화면의 값마다 공시 원문(접수번호)을 함께 보여 줍니다</li>
+        <li><b>목적</b> 기업 사이의 지분·계열 관계와 주식 변동을 정리해 보여 주기 위해서입니다</li>
+        <li><b>보관</b> 사이트를 운영하는 동안 보관합니다</li>
+      </ul>
+
+      <h2>2. 방문자가 남기는 정보</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>언제</th>
+            <th>남기는 것</th>
+            <th>목적</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Agent에게 질문할 때</td>
+            <td>
+              질문 글, 시각, 답에 쓴 토큰 수, 접속 주소(IP)를 되돌릴 수 없게 바꾼 16자리 값. 접속 주소 자체는 저장하지 않습니다
+            </td>
+            <td>하루 질문 횟수 제한, 서비스 품질 점검</td>
+          </tr>
+          <tr>
+            <td>답을 페이지로 남길 때</td>
+            <td>페이지 제목, 질문과 답의 글, 위와 같은 16자리 값, 지우기 열쇠를 되돌릴 수 없게 바꾼 값</td>
+            <td>주소를 아는 사람이 페이지를 열 수 있게, 만든 사람만 지울 수 있게</td>
+          </tr>
+          <tr>
+            <td>브라우저 안</td>
+            <td>화면 밝기 설정, 이 브라우저에서 남긴 페이지 목록과 지우기 열쇠(localStorage). 페이지를 지울 때만 열쇠를 서버로 보냅니다</td>
+            <td>다음에 방문했을 때 설정과 목록을 기억하기</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        쿠키, 방문 분석 도구, 광고 도구는 쓰지 않습니다. 질문 기록과 남긴 페이지는 지금 보관 기간을 정해 두지 않았습니다. 지우기를 원하면 아래 연락처로
+        요청해 주세요. 남긴 페이지는 페이지의 '지우기' 버튼으로 바로 지울 수 있습니다.
+      </p>
+
+      <h2>3. 질문을 처리하는 외부 서비스</h2>
+      <p>
+        <b>질문에 개인정보를 적지 마세요.</b> 질문 글은 답을 만들기 위해 아래 서비스로 보내집니다.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>서비스</th>
+            <th>하는 일</th>
+            <th>위치</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Anthropic(Claude API)</td>
+            <td>질문을 받아 공시 DB 조회를 정하고 답을 씁니다</td>
+            <td>미국. <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noreferrer">Anthropic 개인정보 처리방침</a></td>
+          </tr>
+          <tr>
+            <td>Vercel</td>
+            <td>화면과 API 서버를 운영합니다</td>
+            <td>API 서버는 서울 리전, 화면 파일은 Vercel의 전 세계 배포망</td>
+          </tr>
+          <tr>
+            <td>Supabase</td>
+            <td>공시 DB와 위 2번의 기록을 보관합니다</td>
+            <td>AWS 서울 리전</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>4. 요청과 연락</h2>
+      <p>
+        공시에 적힌 본인 정보를 화면에서 내리거나, 질문 기록·페이지를 지우기를 원하면
+        <a href="https://github.com/minnj1025/company-graph/issues" target="_blank" rel="noreferrer">GitHub 이슈</a>로 알려 주세요. 이슈는 공개되므로 개인정보는
+        적지 말고 연락을 원한다는 것만 남겨 주시면 따로 연락드립니다. 공시 원문 자체는 DART에 남아 있으며, 원문의 정정은 공시한 회사나 보고자에게 요청해야
+        합니다.
+      </p>
+
+      <h2>5. 바뀔 때</h2>
+      <p>이 방침이 바뀌면 이 페이지의 시행일을 고치고, 바뀐 내용을 저장소의 기록에 남깁니다.</p>
+    </main>
+  </body>
+</html>

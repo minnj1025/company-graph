@@ -485,6 +485,7 @@ export function ChatLog({ chat, shown, onShow, onCompany }: LogProps) {
                   {turn.result.graph.nodes.length > 0 && turn.result !== shown && <button onClick={() => onShow(turn.result!)}>그래프에 보기</button>}
                 </span>
               </div>
+              <p className="ai-note">생성형 AI(Claude)가 공시 조회 결과로 쓴 답입니다. 틀릴 수 있으니 값은 출처의 공시 원문으로 확인하세요. 투자 판단이 아닙니다.</p>
               {turn.result.unverified_citations.length > 0 && (
                 <div className="warn">조회 결과에 없는 접수번호가 답에 있습니다: {turn.result.unverified_citations.join(", ")}</div>
               )}
