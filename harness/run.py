@@ -107,8 +107,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", required=True)
     parser.add_argument("--usd-cap", type=float, required=True)
     parser.add_argument("--first", action="store_true")
+    parser.add_argument("--skip", default="", help="돌리지 않을 문항 id, 쉼표로 (이미 돌린 문항)")
     args = parser.parse_args(argv)
     items = json.loads(Path(args.questions).read_text(encoding="utf-8"))
+    skip = {x.strip() for x in args.skip.split(",") if x.strip()}
+    items = [item for item in items if item.get("id") not in skip]
     if args.first:
         items = items[:1]
     out = Path(args.out)

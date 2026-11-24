@@ -114,6 +114,17 @@ def test_fact_with_unknown_receipt_is_dropped():
     assert end["dropped"][0]["why"] == "이번 실행의 조회 결과에 없는 접수번호"
 
 
+# 사실의 as_of 는 공시 날짜다. 조회 시점과 같거나 앞이면 받고, 뒤이거나 날짜가 아니면 버린다 (P31 실행에서 고침)
+def test_fact_dated_on_or_before_as_of_is_kept():
+    run_id = new_run()
+    def fact(day):
+        return {"target": "기아(1)", "item": "최대주주", "value": "현대자동차", "rcept_no": RECEIPT, "as_of": day, "tool": "get_relations"}
+    text = json.dumps({"facts": [fact("2026-08-14"), fact("2026-11-24"), fact(""), fact("2026-12-01"), fact("8월 14일")], "gaps": [], "notes": ""})
+    checked = manager.check_output(text, run_id, "2026-11-24")
+    assert [f["as_of"] for f in checked["facts"]] == ["2026-08-14", "2026-11-24", ""]
+    assert [d["why"] for d in checked["dropped"]] == ["as_of 가 조회 시점보다 뒤", "as_of 가 날짜 형식이 아님"]
+
+
 def test_non_json_answer_fails():
     result = child(new_run("text"))
     assert result["status"] == "failed" and "결과가 JSON 이 아님" in result["problems"]

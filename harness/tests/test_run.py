@@ -53,6 +53,12 @@ def test_first_runs_one_question(tmp_path):
     assert sorted(p.name for p in out.glob("D*.json")) == ["D01.json"]
 
 
+def test_skip_leaves_out_questions_already_run(tmp_path):
+    out = tmp_path / "out"
+    run.main([str(questions(tmp_path, 3)), "--out", str(out), "--usd-cap", "1", "--skip", "D01, D03"])
+    assert sorted(p.name for p in out.glob("D*.json")) == ["D02.json"]
+
+
 def test_total_cap_stops_remaining_questions(tmp_path):
     out = tmp_path / "out"
     run.main([str(questions(tmp_path, 3)), "--out", str(out), "--usd-cap", "0.001"])

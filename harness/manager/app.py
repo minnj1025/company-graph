@@ -18,6 +18,7 @@ import contextvars
 import hashlib
 import json
 import os
+import re
 import shlex
 import sys
 import time
@@ -36,6 +37,7 @@ PROMPTS = runs.HERE / "prompts"
 GATE_URL = os.environ.get("HARNESS_GATE_URL", "http://gate:8100/mcp")
 MANAGER_URL = os.environ.get("HARNESS_MANAGER_URL", "http://manager:8200/mcp")
 KINDS = {"공시없음", "수집안함", "조회실패"}
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 PASS_ENV = ("ANTHROPIC_API_KEY", "PATH", "SYSTEMROOT", "TEMP", "TMP", "HOME", "USERPROFILE", "LANG")   # 자식에게 넘기는 환경 변수는 이것뿐
 
 _run = contextvars.ContextVar("run_id", default="")
@@ -152,7 +154,11 @@ def usage(path: Path) -> dict:
 
 
 def check_output(text: str, run_id: str, as_of: str) -> dict:
-    """자식 결과의 형식을 보고, 이번 실행의 관문 결과에 없는 접수번호를 단 사실은 버린다."""
+    """자식 결과의 형식을 보고, 이번 실행의 관문 결과에 없는 접수번호를 단 사실은 버린다.
+
+    사실의 as_of 는 그 값이 나온 공시의 날짜다. 조회 시점보다 뒤면 버린다(그날 알 수 없던 값).
+    [고침 11-25] 처음에는 조회 시점과 같아야 한다고 봤다가, P31 실행에서 사업 역할이 접수일(2026-08-14)을 적은 맞는 비중 3개를 버렸다.
+    """
     problems: list[str] = []
     start, end = text.find("{"), text.rfind("}")
     try:
@@ -172,8 +178,10 @@ def check_output(text: str, run_id: str, as_of: str) -> dict:
             dropped.append({"fact": fact, "why": "접수번호 형식이 아님"})
         elif fact["rcept_no"] not in seen:
             dropped.append({"fact": fact, "why": "이번 실행의 조회 결과에 없는 접수번호"})
-        elif fact.get("as_of") not in (None, "", as_of):
-            dropped.append({"fact": fact, "why": "as_of 가 다름"})
+        elif fact.get("as_of") not in (None, "") and not (isinstance(fact["as_of"], str) and DATE.fullmatch(fact["as_of"])):
+            dropped.append({"fact": fact, "why": "as_of 가 날짜 형식이 아님"})
+        elif fact.get("as_of") and DATE.fullmatch(as_of or "") and fact["as_of"] > as_of:
+            dropped.append({"fact": fact, "why": "as_of 가 조회 시점보다 뒤"})
         else:
             facts.append({k: fact.get(k) for k in ("target", "item", "value", "rcept_no", "as_of", "tool")})
     gaps = [g for g in data.get("gaps") or [] if isinstance(g, dict) and g.get("kind") in KINDS]
