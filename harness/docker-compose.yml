@@ -34,4 +34,7 @@ networks:
   internet: {}                       # 관리자가 모델 API 로 나가는 길 (도메인 단위로 좁히는 프록시는 3단계 후보, FSEC17 ⑦)
   db:
     external: true
-    name: company-graph_default      # 뿌리 docker-compose.yml 의 MySQL 이 있는 망
+    name: harness-db                 # MySQL 만 붙은 내부망. 관문이 인터넷으로 못 나가게 company-graph_default 대신 쓴다 [고침 11-25]
+    # 처음 한 번: docker network create --internal --subnet 172.20.0.0/16 harness-db && docker network connect harness-db company-graph-mysql
+    #   읽기 전용 사용자는 이 망에서만 붙는다: harness_ro@'172.20.%' (SELECT ON company_graph.*)
+    # (MySQL 컨테이너를 새로 만들면 connect 를 다시 한다)
