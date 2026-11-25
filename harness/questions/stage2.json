@@ -1,0 +1,187 @@
+[
+ {
+  "id": "P39",
+  "question": "CJ제일제당 계열회사 구조랑 제품별 매출 비중, 그리고 최근 분기 실적까지 페이지 하나로 묶어 줄 수 있어?",
+  "as_of": "2026-11-20",
+  "split": true,
+  "asks": [
+   "계열회사",
+   "제품별 매출 비중",
+   "최근 분기 실적"
+  ],
+  "roles": [
+   "business",
+   "financials",
+   "relations"
+  ],
+  "two_companies": false,
+  "source": "eval/v16/questions.json (페이지 요청). 하네스에는 페이지 저장이 없어 답을 글로 받는다"
+ },
+ {
+  "id": "P03",
+  "question": "네이버와 카카오 실적 비교 페이지 만들어 줘",
+  "as_of": "2026-11-18",
+  "split": true,
+  "asks": [
+   "두 회사 실적 비교"
+  ],
+  "roles": [
+   "financials"
+  ],
+  "two_companies": true,
+  "source": "eval/v14/questions.json (페이지 요청). 하네스에는 페이지 저장이 없어 답을 글로 받는다"
+ },
+ {
+  "id": "P17",
+  "question": "삼성SDI랑 SK이노베이션 실적 나란히 놓고 비교하는 페이지 하나 만들어 줄래?",
+  "as_of": "2026-11-19",
+  "split": true,
+  "asks": [
+   "두 회사 실적 비교"
+  ],
+  "roles": [
+   "financials"
+  ],
+  "two_companies": true,
+  "source": "eval/v15/questions.json (페이지 요청). 하네스에는 페이지 저장이 없어 답을 글로 받는다"
+ },
+ {
+  "id": "P20",
+  "question": "한화에어로스페이스 유상증자 결정 내용하고 그 뒤 주주 구성이 어떤지 정리해서 남겨 줘. 페이지로",
+  "as_of": "2026-11-19",
+  "split": true,
+  "asks": [
+   "유상증자 결정",
+   "주주 구성"
+  ],
+  "roles": [
+   "financials",
+   "relations"
+  ],
+  "two_companies": false,
+  "source": "eval/v15/questions.json (페이지 요청). 하네스에는 페이지 저장이 없어 답을 글로 받는다"
+ },
+ {
+  "id": "P25",
+  "question": "HLB 전환사채나 유상증자 결정이 얼마나 있었는지, 그리고 임원들 주식 매매 내역까지 한 페이지로 정리 부탁해",
+  "as_of": "2026-11-19",
+  "split": true,
+  "asks": [
+   "증자·사채 결정",
+   "임원·주요주주 매매"
+  ],
+  "roles": [
+   "financials",
+   "relations"
+  ],
+  "two_companies": false,
+  "source": "eval/v15/questions.json (페이지 요청). 하네스에는 페이지 저장이 없어 답을 글로 받는다"
+ },
+ {
+  "id": "P14",
+  "question": "LG에너지솔루션 지분, 실적, 주주를 한 페이지로 정리해 줘",
+  "as_of": "2026-11-18",
+  "split": true,
+  "asks": [
+   "지분 구조",
+   "실적",
+   "주주"
+  ],
+  "roles": [
+   "financials",
+   "relations"
+  ],
+  "two_companies": false,
+  "source": "eval/v14/questions.json (페이지 요청). 하네스에는 페이지 저장이 없어 답을 글로 받는다"
+ },
+ {
+  "id": "P37",
+  "question": "이수페타시스 사업보고서에 나온 사업 내용 요약이랑 유상증자나 전환사채 발행 결정 있었던 거 페이지로 정리 부탁해.",
+  "as_of": "2026-11-20",
+  "split": true,
+  "asks": [
+   "사업 내용",
+   "유상증자·전환사채 결정"
+  ],
+  "roles": [
+   "business",
+   "financials"
+  ],
+  "two_companies": false,
+  "source": "eval/v16/questions.json (페이지 요청). 하네스에는 페이지 저장이 없어 답을 글로 받는다"
+ },
+ {
+  "id": "P15",
+  "question": "삼성바이오로직스 공급계약 기간과 실적을 한눈에 보는 페이지 만들어 줘",
+  "as_of": "2026-11-18",
+  "split": true,
+  "asks": [
+   "공급계약 기간",
+   "실적"
+  ],
+  "roles": [
+   "financials",
+   "relations"
+  ],
+  "two_companies": false,
+  "source": "eval/v14/questions.json (페이지 요청). 하네스에는 페이지 저장이 없어 답을 글로 받는다"
+ },
+ {
+  "id": "P26",
+  "question": "삼양식품 매출이 어디서 나오는지(제품별 비중)랑 분기 실적을 한눈에 보는 페이지 좀",
+  "as_of": "2026-11-19",
+  "split": true,
+  "asks": [
+   "매출 구성",
+   "분기 실적"
+  ],
+  "roles": [
+   "business",
+   "financials"
+  ],
+  "two_companies": false,
+  "source": "eval/v15/questions.json (페이지 요청). 하네스에는 페이지 저장이 없어 답을 글로 받는다"
+ },
+ {
+  "id": "P10",
+  "question": "현대자동차와 현대모비스가 어떻게 이어져 있는지 페이지로 만들어 줘",
+  "as_of": "2026-11-18",
+  "split": true,
+  "asks": [
+   "두 회사의 연결"
+  ],
+  "roles": [
+   "relations"
+  ],
+  "two_companies": true,
+  "source": "eval/v14/questions.json (페이지 요청). 하네스에는 페이지 저장이 없어 답을 글로 받는다"
+ },
+ {
+  "id": "T11-05",
+  "question": "경남제약의 최대주주는 누구이고 지분율은 얼마인가요? 특수관계인 지분까지 합치면 얼마가 되는지도 알려 주세요.",
+  "as_of": "2024-06-30",
+  "split": false,
+  "source": "eval/v2/gold (정답지 있음)"
+ },
+ {
+  "id": "T08-10",
+  "question": "한국비티비가 2026년 1월부터 9월까지 공시한 단일판매ㆍ공급계약의 계약상대와 계약금액을 알려주세요.",
+  "as_of": "2026-10-08",
+  "split": false,
+  "source": "eval/v2/gold (정답지 있음)"
+ },
+ {
+  "id": "T13-08",
+  "question": "아틀라스링크의 2025 사업연도 사업보고서 계열회사 현황에는 상장 계열회사와 비상장 계열회사가 각각 몇 곳으로 적혀 있습니까?",
+  "as_of": "2026-06-30",
+  "split": false,
+  "source": "eval/v2/gold (정답지 있음)"
+ },
+ {
+  "id": "T02-01",
+  "question": "선익시스템이 에스에프씨와 맺은 OLED 디스플레이 연구용 증착장비 공급계약은 2025년 12월 정정에서 계약금액이 어떻게 바뀌었고, 그 뒤 정정을 거쳐 현재 공시상 계약금액은 얼마인가요?",
+  "as_of": "2026-09-30",
+  "split": false,
+  "source": "eval/v2/gold (정답지 있음)"
+ }
+]
