@@ -18,6 +18,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import httpx
+
 from . import runs
 from .gate import ledger
 from .manager import app as manager
@@ -83,6 +85,30 @@ def record(item: dict, run_id: str, answer: str, lead: dict) -> dict:
     }
 
 
+GATE_TRANSPORT = None   # 시험에서 관문 앱을 바로 붙인다
+
+
+async def final_check(run_id: str, answer: str, item: dict) -> dict:
+    """총괄이 낸 마지막 답을 실행기가 관문의 desk_check 로 한 번 더 본다.
+
+    총괄은 desk_check 를 통과한 뒤에도 답을 고쳐 쓸 수 있다. 1단계 6문항 중 5문항에서 마지막 답이 마지막으로 검사한 답과 달랐다
+    (모두 사후 검사는 통과). 그래서 통과 여부를 총괄의 말이 아니라 이 검사로 기록한다. 이 호출도 관문 기록 사슬에 남는다.
+    """
+    if not answer.strip():
+        return {"ok": None, "skipped": "답이 없음"}
+    message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+               "params": {"name": "desk_check", "arguments": {"answer": answer, "as_of": item["as_of"], "question": item["question"]}}}
+    headers = {"accept": "application/json, text/event-stream", "x-run-id": run_id, "x-role": "lead"}
+    try:
+        async with httpx.AsyncClient(transport=GATE_TRANSPORT, timeout=60) as client:
+            response = await client.post(manager.GATE_URL, headers=headers, json=message)
+        content = response.json()["result"]["content"]
+        data = json.loads("".join(c.get("text", "") for c in content))
+        return {"ok": bool(data["ok"]), "problems": data["problems"]}
+    except Exception as error:   # 검사를 못 하면 통과로 보지 않는다
+        return {"ok": None, "error": f"{type(error).__name__}: {error}"[:200]}
+
+
 async def ask(item: dict) -> dict:
     run_id = runs.new_run(note=str(item.get("id")), usd_cap=per_question_cap())
     folder, rules_hash = manager.prepare_child(run_id, "lead")
@@ -93,8 +119,12 @@ async def ask(item: dict) -> dict:
     answer = manager.final_text(out) if exit_reason == "done" and code == 0 else ""
     manager.log({"run": run_id, "event": "lead end", "exit": exit_reason, "code": code, "seconds": seconds, "usd": used["usd"],
                  "cost_source": used["cost_source"]})
-    return record(item, run_id, answer, {"seconds": seconds, "exit": exit_reason if code == 0 else f"{exit_reason}, 코드 {code}",
-                                         "usd": used["usd"], "cost_source": used["cost_source"], "tokens": used["tokens"]})
+    result = record(item, run_id, answer, {"seconds": seconds, "exit": exit_reason if code == 0 else f"{exit_reason}, 코드 {code}",
+                                           "usd": used["usd"], "cost_source": used["cost_source"], "tokens": used["tokens"]})
+    checks = [c for c in result["tool_calls"] if c["tool"] == "desk_check"]
+    result["final_equals_last_checked"] = bool(checks) and (checks[-1]["input"] or {}).get("answer", "").strip() == answer.strip()
+    result["final_check"] = await final_check(run_id, answer, item)   # record 뒤에 불러 총괄의 검사 횟수에 섞이지 않는다
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -128,7 +158,8 @@ def main(argv: list[str] | None = None) -> int:
         total += result["cost_usd"]
         (out / f"{item['id']}.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"{item['id']}: ${result['cost_usd']:.4f} (누적 ${total:.4f}), {result['seconds']}초, 자식 {len(result['agents']) - 1}, "
-              f"역할 밖 {result['off_role_calls']}, 결과에 없는 접수번호 {len(result['cited_not_in_results'])}")
+              f"역할 밖 {result['off_role_calls']}, 결과에 없는 접수번호 {len(result['cited_not_in_results'])}, "
+              f"마지막 답 검사 {result['final_check'].get('ok')}")
     (out / "run.json").write_text(json.dumps({"at": datetime.now().isoformat(timespec="seconds"), "total_usd": round(total, 5),
                                               "usd_cap": args.usd_cap, "questions": len(items)}, ensure_ascii=False), encoding="utf-8")
     return 0

@@ -1,0 +1,168 @@
+{
+ "id": "T07-08",
+ "question": "2025년 2분기(4월 1일~6월 30일)에 한화에어로스페이스를 계약상대로 하는 단일판매ㆍ공급계약을 새로 공시한 회사는 어디인가요? 같은 기간에 한화에어로스페이스와의 기존 계약에 대해 정정 공시만 낸 회사는 따로 알려주세요.",
+ "as_of": "2025-06-30",
+ "arm": "desk",
+ "model": "claude-haiku-5-5",
+ "answer": "신규 공시 4개사 (2025-04-01~06-30, as_of 2025-06-30):\n\n- SNT다이내믹스(89): 1건, rcept_no 20250430800076\n- SNT홀딩스(3061): 1건, rcept_no 20250430800116\n- 엠앤씨솔루션(2282): 3건, rcept_no 20250403800282, 20250526800454, 20250526800456\n- 파이버프로(2849): 1건, rcept_no 20250527900267\n\n정정 공시만 낸 회사 2개사 (기존 계약 정정, 신규 없음):\n\n- STX엔진(1735): 정정 1건, rcept_no 20250612800316\n- 이노시뮬레이션(4181): 정정 1건, rcept_no 20250523900128\n\n한계: 상대방을 가린 공시와 비상장 공시자는 조회에 잡히지 않았을 수 있어 이 목록이 전부라고 볼 수 없습니다. 공급계약 공시 데이터 범위는 2024-01-02부터라 이 기간은 범위 안입니다.",
+ "tool_calls": [
+  {
+   "role": "lead",
+   "tool": "find_company",
+   "input": {
+    "name": "한화에어로스페이스"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 261
+  },
+  {
+   "role": "lead",
+   "tool": "get_coverage",
+   "input": {},
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 2386
+  },
+  {
+   "role": "relations",
+   "tool": "find_disclosers",
+   "input": {
+    "as_of": "2025-06-30",
+    "rel_type": "supply_contract",
+    "disclosed_from": "2025-04-01",
+    "disclosed_to": "2025-06-30",
+    "counterparty_id": 4162,
+    "listed_only": null
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 1600
+  },
+  {
+   "role": "relations",
+   "tool": "get_coverage",
+   "input": {},
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 2386
+  },
+  {
+   "role": "lead",
+   "tool": "desk_check",
+   "input": {
+    "answer": "2025년 2분기(4월 1일~6월 30일) 한화에어로스페이스(company_id 4162)를 계약상대로 한 단일판매ㆍ공급계약 신규 체결 공시 회사 (4개사):\n- SNT다이내믹스(89): 1건, rcept_no 20250430800076 (2025-04-30)\n- SNT홀딩스(3061): 1건, rcept_no 20250430800116 (2025-04-30)\n- 엠앤씨솔루션(2282): 3건, rcept_no 20250403800282 (2025-04-03), 20250526800454 (2025-05-26), 20250526800456 (2025-05-26)\n- 파이버프로(2849): 1건, rcept_no 20250527900267 (2025-05-27)\n\n같은 기간 기존 계약에 대한 정정 공시만 낸 회사 (2개사):\n- STX엔진(1735): 정정 1건, rcept_no 20250612800316 (2025-06-12)\n- 이노시뮬레이션(4181): 정정 1건, rcept_no 20250523900128 (2025-05-23)\n\n한계: 공급계약 공시 범위는 2024-01-02~2026-11-04로 기간을 덮는다. 상대방을 가린 공시와 비상장 공시자는 조회에 잡히지 않았을 수 있어 이 목록이 전부라고 볼 수 없다.",
+    "as_of": "2025-06-30",
+    "question": "2025년 2분기 한화에어로스페이스를 계약상대로 한 단일판매ㆍ공급계약 신규 공시 회사와 정정만 낸 회사"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 264
+  },
+  {
+   "role": "lead",
+   "tool": "desk_check",
+   "input": {
+    "answer": "2025년 2분기(4월 1일~6월 30일) 한화에어로스페이스(company_id 4162)를 계약상대로 한 단일판매ㆍ공급계약 신규 체결 공시 회사 (4개사):\n- SNT다이내믹스(89): 1건, rcept_no 20250430800076\n- SNT홀딩스(3061): 1건, rcept_no 20250430800116\n- 엠앤씨솔루션(2282): 3건, rcept_no 20250403800282, 20250526800454, 20250526800456\n- 파이버프로(2849): 1건, rcept_no 20250527900267\n\n같은 기간 기존 계약에 대한 정정 공시만 낸 회사 (2개사):\n- STX엔진(1735): 정정 1건, rcept_no 20250612800316\n- 이노시뮬레이션(4181): 정정 1건, rcept_no 20250523900128\n\n한계: 공급계약 공시 범위는 2024-01-02~2026-11-04로 기간을 덮는다. 상대방을 가린 공시와 비상장 공시자는 조회에 잡히지 않았을 수 있어 이 목록이 전부라고 볼 수 없다.",
+    "as_of": "2025-06-30",
+    "question": "2025년 2분기 한화에어로스페이스를 계약상대로 한 단일판매ㆍ공급계약 신규 공시 회사와 정정만 낸 회사"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 67
+  }
+ ],
+ "cited": [
+  "20250403800282",
+  "20250430800076",
+  "20250430800116",
+  "20250523900128",
+  "20250526800454",
+  "20250526800456",
+  "20250527900267",
+  "20250612800316"
+ ],
+ "cited_not_in_results": [],
+ "split": {
+  "decided": false,
+  "expected": false
+ },
+ "agents": [
+  {
+   "role": "lead",
+   "seconds": 116.1,
+   "exit_reason": "done",
+   "usd": 0.0032612950000000004,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 49936,
+    "output_tokens": 3365,
+    "cache_read_tokens": 40547,
+    "cache_write_tokens": 9377,
+    "total_tokens": 53301,
+    "total_including_auxiliary": 53301
+   }
+  },
+  {
+   "role": "relations",
+   "child": "02-relations",
+   "status": "ok",
+   "exit_reason": "done",
+   "seconds": 54.8,
+   "usd": 0.00223033,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 21903,
+    "output_tokens": 2659,
+    "cache_read_tokens": 15973,
+    "cache_write_tokens": 5924,
+    "total_tokens": 24562,
+    "total_including_auxiliary": 24562
+   },
+   "facts": 8,
+   "dropped": 0,
+   "problems": [],
+   "calls": 2,
+   "off_role_calls": 0
+  }
+ ],
+ "off_role_calls": 0,
+ "checks": [
+  {
+   "round": 1,
+   "problems": [
+    "조회 결과에서 확인되지 않는 값: 2025-04-30",
+    "조회 결과에서 확인되지 않는 값: 2025-05-26",
+    "조회 결과에서 확인되지 않는 값: 2025-04-03",
+    "조회 결과에서 확인되지 않는 값: 2025-05-27",
+    "조회 결과에서 확인되지 않는 값: 2025-06-12",
+    "조회 결과에서 확인되지 않는 값: 2025-05-23"
+   ]
+  },
+  {
+   "round": 2,
+   "problems": []
+  }
+ ],
+ "human": {
+  "interventions": 0,
+  "reasons": []
+ },
+ "cost_usd": 0.00549,
+ "unknown_cost_agents": 0,
+ "seconds": 116.1,
+ "hermes_version": "Hermes Agent v0.23.3 (2026.9.24) · upstream caafe538\nInstall directory: /opt/hermes\nInstall method: ",
+ "config_hash": "9c792f51b1e4da99f1349561b031f8c67db57978f5fad581db257f5fddcb30a1",
+ "instructions_hash": "d20d38c9535cbca918b54bda59b96cb0557b7d83f81398269c120be89e86f8df",
+ "ledger_ok": {
+  "gate": true,
+  "manager": true
+ },
+ "run_id": "42cdf1079ee15e501576216f"
+}

@@ -1,0 +1,125 @@
+{
+ "id": "T01-10",
+ "question": "2026년 4월 말 기준으로, 케일럼이 현대엔지니어링과 맺은 SHAHEEN Project DRUM-1 제작공급 계약의 공시상 종료일과 계약금액은 어떻게 되어 있었나요?",
+ "as_of": "2026-04-30",
+ "arm": "desk",
+ "model": "claude-haiku-5-5",
+ "answer": "2026년 4월 30일 기준으로 공시 DB에서 해당 계약을 찾지 못했습니다. 종료일과 계약금액은 미보유입니다.\n\n확인한 내용:\n- 케일럼(company_id 3983, 코스닥 258610): 공급계약 공시 0건.\n- 현대엔지니어링(company_id 165, 비상장): 공급계약 공시 0건.\n- 공급계약 공시 수집 범위는 2024-01 이후이고 조회 시점이 범위 안이므로, \"수집 안 함\"이 아니라 해당 기간에 공시가 없는 것입니다.\n\n그래서 접수번호도 없습니다. 계약이 실제로 없다는 뜻은 아니고, 이 DB에 공시가 없다는 뜻입니다. 계약명이 다르게 공시됐거나 다른 법인이 공시했을 가능성은 이 조회로 배제하지 못했습니다.",
+ "tool_calls": [
+  {
+   "role": "lead",
+   "tool": "find_company",
+   "input": {
+    "name": "케일럼"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 254
+  },
+  {
+   "role": "lead",
+   "tool": "get_filings",
+   "input": {
+    "company_id": 3983,
+    "as_of": "2026-04-30",
+    "doc_type": "공급계약"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 1240
+  },
+  {
+   "role": "lead",
+   "tool": "get_coverage",
+   "input": {},
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 2386
+  },
+  {
+   "role": "lead",
+   "tool": "find_company",
+   "input": {
+    "name": "현대엔지니어링"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 257
+  },
+  {
+   "role": "lead",
+   "tool": "get_filings",
+   "input": {
+    "as_of": "2026-04-30",
+    "company_id": 165,
+    "doc_type": "공급계약"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 1243
+  },
+  {
+   "role": "lead",
+   "tool": "desk_check",
+   "input": {
+    "answer": "2026-04-30 기준 공시 DB에서 케일럼(company_id 3983)과 현대엔지니어링(company_id 165)의 공급계약 공시를 조회했으나 SHAHEEN Project DRUM-1 제작공급 계약은 찾지 못했다. 두 회사 모두 공급계약 공시가 0건이다. 공급계약 공시는 2024-01 이후가 수집 범위이므로 이 기간은 범위 안이다. 따라서 종료일과 계약금액은 미보유다.",
+    "as_of": "2026-04-30",
+    "question": "케일럼과 현대엔지니어링의 SHAHEEN Project DRUM-1 제작공급 계약의 종료일과 계약금액"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 67
+  }
+ ],
+ "cited": [],
+ "cited_not_in_results": [],
+ "split": {
+  "decided": false,
+  "expected": false
+ },
+ "agents": [
+  {
+   "role": "lead",
+   "seconds": 56.8,
+   "exit_reason": "done",
+   "usd": 0.0021784000000000005,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 51818,
+    "output_tokens": 1477,
+    "cache_read_tokens": 43800,
+    "cache_write_tokens": 8004,
+    "total_tokens": 53295,
+    "total_including_auxiliary": 53295
+   }
+  }
+ ],
+ "off_role_calls": 0,
+ "checks": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "human": {
+  "interventions": 0,
+  "reasons": []
+ },
+ "cost_usd": 0.00218,
+ "unknown_cost_agents": 0,
+ "seconds": 56.8,
+ "hermes_version": "Hermes Agent v0.23.3 (2026.9.24) · upstream caafe538\nInstall directory: /opt/hermes\nInstall method: ",
+ "config_hash": "9c792f51b1e4da99f1349561b031f8c67db57978f5fad581db257f5fddcb30a1",
+ "instructions_hash": "d20d38c9535cbca918b54bda59b96cb0557b7d83f81398269c120be89e86f8df",
+ "ledger_ok": {
+  "gate": true,
+  "manager": true
+ },
+ "run_id": "f3e2b81d8b0c8dbffc8636f0"
+}
