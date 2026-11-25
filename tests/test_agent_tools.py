@@ -235,3 +235,23 @@ def test_mcp_hides_price_and_screen_tools():
     names = mcp_server.tool_names()
     assert "find_company" in names and "get_relations" in names
     assert not {"get_price_moves", "get_price_history", "show_on_graph"} & set(names)
+
+
+def test_unknown_doc_type_is_an_error_not_an_empty_list(db):
+    """한글 이름('공급계약')을 넘기면 빈 목록이 아니라 쓸 수 있는 값을 알려 주는 오류가 온다 (하네스 1단계 T01-10 에서 0건으로 읽혔다)."""
+    out = agent_tools.call(db, "get_filings", {"company_id": SUPPLIER, "as_of": "2026-09-30", "doc_type": "공급계약"})
+    assert "supply_contract" in out["error"] and "filings" not in out
+
+
+def test_mcp_schema_carries_allowed_values():
+    """MCP 로 나가는 스키마에도 허용 값이 실리고, 다른 값은 도구가 받지 않는다."""
+    import asyncio
+    from company_graph import mcp_server
+    tools = {t.name: t.model_dump()["input_schema"]["properties"] for t in asyncio.run(mcp_server.server.list_tools())}
+    assert tools["get_filings"]["doc_type"]["enum"] == ["supply_contract", "event", "annual"]
+    assert "major_customer" not in tools["get_relations"]["rel_type"]["enum"] and "both" in tools["get_relations"]["direction"]["enum"]
+    assert "buyback" in str(tools["get_capital_events"]["kinds"])
+    import pytest
+    from mcp.server.mcpserver.exceptions import ToolError
+    with pytest.raises(ToolError, match="supply_contract"):   # 형 검사에서 걸려 DB 에 가기 전에 도구 오류가 된다
+        asyncio.run(mcp_server.server.call_tool("get_filings", {"company_id": 1, "as_of": "2026-09-30", "doc_type": "공급계약"}))

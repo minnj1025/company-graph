@@ -11,7 +11,7 @@
 import inspect
 import json
 import os
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from urllib.parse import parse_qs
 
 from mcp.server.mcpserver import MCPServer
@@ -46,6 +46,17 @@ server = MCPServer(name="Corpath", title="Corpath — 공시 기반 기업 관�
 _TYPES = {"string": str, "integer": int, "boolean": bool, "number": float, "array": list, "object": dict}
 
 
+def _kind(prop: dict):
+    """스키마 한 칸의 파이썬 형. 허용 값(enum)이 있으면 Literal 로 옮겨, MCP 로 나가는 스키마에 그 값들이 실리고 다른 값은 오류가 된다.
+    (예전에는 enum 이 빠져 doc_type 에 '공급계약' 같은 한글 이름을 넘기면 오류 없이 빈 목록이 왔다)"""
+    if prop.get("enum"):
+        return Literal[tuple(prop["enum"])]
+    items = prop.get("items") or {}
+    if prop.get("type") == "array" and items.get("enum"):
+        return list[Literal[tuple(items["enum"])]]
+    return _TYPES.get(prop.get("type"), str)
+
+
 def _ids(value: Any, found: list[int]) -> None:
     """결과 안의 company_id 를 나온 순서대로 모은다 (그래프 링크용)."""
     if isinstance(value, dict):
@@ -76,7 +87,7 @@ def _register(spec: dict) -> None:
     required = set(schema.get("required", []))
     params = []
     for key, prop in schema.get("properties", {}).items():
-        kind = _TYPES.get(prop.get("type"), str)
+        kind = _kind(prop)
         described = Annotated[kind if key in required else kind | None, Field(description=prop.get("description", ""))]
         params.append(inspect.Parameter(key, inspect.Parameter.KEYWORD_ONLY, annotation=described,
                                         default=inspect.Parameter.empty if key in required else None))

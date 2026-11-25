@@ -53,6 +53,7 @@ FAMILY_TEXT = f"제품군 목록 — {_FAMILY_LIST}"
 SLIM = {"find_by_product": (("(1) families: 아래 제품군 목록에서", "(1) families: 제품군 목록(read_skill 로 topic-search 를 읽으면 함께 온다)에서"),
                             (" " + FAMILY_TEXT, ""))}
 _AS_OF = {"type": "string", "description": "조회 시점 (YYYY-MM-DD). 이 날짜까지 공시된 것만 본다. 질문에 시점이 없으면 오늘 날짜"}
+FILING_TYPES = ("supply_contract", "event", "annual")   # get_filings 의 doc_type
 _COMPANY = {"type": "integer", "description": "find_company 가 돌려준 company_id"}
 COMPOSITE_TOOLS = ("compare_reports", "holder_changes")   # 자주 나오는 비교 절차를 묶은 도구. 환경 변수 ASK_COMPOSITE=1 일 때만 준다
 SCREEN_TOOL = "show_on_graph"   # 조회가 아니라 화면을 움직이는 도구. 환경 변수 ASK_SCREEN_TOOL=0 이면 Agent에게 주지 않는다
@@ -127,7 +128,7 @@ TOOLS = [
                     "정정 전에는 값이 무엇이었는지 확인할 때 쓴다.",
      "input_schema": {"type": "object", "properties": {
          "company_id": _COMPANY, "as_of": _AS_OF,
-         "doc_type": {"type": "string", "enum": ["supply_contract", "event", "annual"]},
+         "doc_type": {"type": "string", "enum": list(FILING_TYPES)},
          "filed_from": {"type": "string"}, "filed_to": {"type": "string"}},
          "required": ["company_id", "as_of", "doc_type"]}},
     {"name": "list_companies",
@@ -545,6 +546,8 @@ def holder_changes(db, company_id, earlier, later) -> dict:
 
 def get_filings(db, company_id, as_of, doc_type: str, filed_from=None, filed_to=None) -> dict:
     company, when = _company(db, company_id), _date(as_of, "as_of", required=True)
+    if doc_type not in FILING_TYPES:   # 모르는 종류를 빈 목록으로 돌려주면 '공시 0건'으로 읽힌다
+        raise ToolError(f"doc_type={doc_type!r} 은 없습니다. {', '.join(FILING_TYPES)} 중 하나입니다")
     start, end = _date(filed_from, "filed_from"), _date(filed_to, "filed_to")
     docs = db.scalars(select(Document).where(Document.company_id == company.company_id, Document.doc_type == doc_type,
                                              Document.rcept_dt <= when).order_by(Document.rcept_no)).all()
