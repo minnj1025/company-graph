@@ -68,6 +68,8 @@ def unsupported(answer: str, results: list[str], as_of: date | None = None, ques
     """답에 있지만 조회 결과에서 확인되지 않는 값. 지분율(%), 쉼표가 든 큰 수, 조·억·만 단위 금액, 날짜, 접수번호를 본다."""
     body = "\n".join([*results, question])   # 질문에 나온 숫자(조건으로 준 기준값, 기간)는 답이 되받아 적어도 된다
     known, known_dates = _numbers(body), _dates(body)
+    # 접수번호 앞 8자리는 접수일이다(20250430000123 → 2025-04-30). 조회 결과에 날짜가 접수번호 안에만 있어도 아는 날짜로 본다
+    known_dates |= {f"{y}-{m}-{d}" for y, m, d in re.findall(r"(?<!\d)(20\d{2})(\d{2})(\d{2})\d{6}(?!\d)", body)}
     if as_of:
         known_dates.add(as_of.isoformat())
     flagged: list[str] = []
