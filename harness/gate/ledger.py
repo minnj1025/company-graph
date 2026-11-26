@@ -24,8 +24,9 @@ def _last_hash(path: Path) -> str:
         f.seek(0, 2)
         size = f.tell()
         f.seek(max(0, size - 65536))
-        tail = f.read().decode("utf-8").strip().splitlines()
-    return json.loads(tail[-1])["hash"] if tail else GENESIS
+        # 바이트로 나눈 뒤 마지막 줄만 푼다. 64KB 앞에서 자른 자리가 한글 글자 가운데일 수 있어, 통째로 풀면 UnicodeDecodeError 가 난다 [고침 11-26]
+        tail = [line for line in f.read().split(b"\n") if line.strip()]
+    return json.loads(tail[-1].decode("utf-8"))["hash"] if tail else GENESIS
 
 
 def append(path: Path, record: dict) -> dict:

@@ -148,6 +148,17 @@ def test_ledger_finds_deleted_line(tmp_path):
     assert ledger.verify(path) == [2]
 
 
+def test_ledger_keeps_chaining_past_64kb_of_korean(tmp_path):
+    # 2단계 P39 에서 기록이 64KB 를 넘자 끝 64KB 의 첫 바이트가 한글 글자 가운데에 걸려 관문이 500 을 냈다
+    path = tmp_path / "log.jsonl"
+    for n in range(40):
+        ledger.append(path, {"n": n, "note": "한글 기록 " * 200})
+    assert path.stat().st_size > 65536
+    for shift in range(3):   # 자르는 자리가 3바이트 글자의 어느 바이트에 걸리든
+        ledger.append(path, {"n": 100 + shift, "note": "가" * (shift + 1)})
+    assert ledger.verify(path) == []
+
+
 # 실제 조회와 desk_check (로컬 DB 가 있을 때)
 @pytest.mark.skipif(not db_ready(), reason="로컬 DB 가 없음")
 def test_allowed_call_is_recorded_and_desk_check_uses_it():
