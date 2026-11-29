@@ -776,7 +776,9 @@ def _history(body: Ask) -> list[tuple[str, str]]:
 
 
 def _visitor(request: Request) -> str:
-    address = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "")).split(",")[0].strip()
+    # Vercel 이 바깥 서버로 넘길 때 방문자 IP 는 x-vercel-forwarded-for 에 있다. 그 사이의 Tailscale Funnel 이 x-forwarded-for 를 Vercel 의 IP 로 바꿔 쓴다
+    address = (request.headers.get("x-vercel-forwarded-for") or request.headers.get("x-forwarded-for")
+               or (request.client.host if request.client else "")).split(",")[0].strip()
     return hashlib.sha256((address + os.environ.get("ASK_SALT", "company-graph")).encode()).hexdigest()[:16]
 
 

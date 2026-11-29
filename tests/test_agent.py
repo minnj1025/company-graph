@@ -38,3 +38,18 @@ def test_tool_call_then_answer_and_citation_check(db, monkeypatch):
     sent = client.requests[1]["messages"]
     assert sent[0]["content"].startswith("조회 시점: 2026-06-30") and sent[2]["content"][0]["tool_use_id"] == "t1"
     assert sent[2]["content"][0]["is_error"] is False
+
+
+def test_visitor_prefers_vercel_header_over_funnel_forwarded_for():
+    # Vercel → Tailscale Funnel → 서버. Funnel 이 x-forwarded-for 를 Vercel 의 IP 로 바꿔 쓰므로 방문자는 x-vercel-forwarded-for 로 가린다
+    from starlette.requests import Request
+    from company_graph import api
+
+    def visitor(headers: dict) -> str:
+        scope = {"type": "http", "headers": [(k.encode(), v.encode()) for k, v in headers.items()], "client": ("127.0.0.1", 1)}
+        return api._visitor(Request(scope))
+
+    a = visitor({"x-vercel-forwarded-for": "203.0.113.5", "x-forwarded-for": "3.36.0.1"})
+    b = visitor({"x-vercel-forwarded-for": "198.51.100.7", "x-forwarded-for": "3.36.0.1"})
+    assert a != b
+    assert a == visitor({"x-forwarded-for": "203.0.113.5, 3.36.0.1"})   # Vercel 에서 바로 돌 때와 같은 방문자 이름
