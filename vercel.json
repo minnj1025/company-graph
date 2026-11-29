@@ -5,7 +5,5 @@
   "buildCommand": "npm --prefix web run build",
   "outputDirectory": "web/dist",
   "regions": ["icn1"],
-  "functions": { "api/index.py": { "maxDuration": 120 } },
-  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }],
-  "crons": [{ "path": "/api/health", "schedule": "0 3 * * *" }]
+  "rewrites": [{ "source": "/api/(.*)", "destination": "https://minjunserver-z790-aorus-elite-x-wifi7.tail22bf69.ts.net:8443/api/$1" }]
 }

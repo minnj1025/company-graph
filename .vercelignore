@@ -15,3 +15,8 @@ DESIGN.md
 requirements-dev.txt
 docker-compose.yml
 __pycache__
+# API 는 민준서버에서 돈다(vercel.json 의 rewrites). Vercel 에 파이썬 함수를 만들지 않는다
+api
+company_graph
+harness
+requirements.txt
