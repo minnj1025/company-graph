@@ -1,0 +1,866 @@
+{
+ "question": "삼성SDI랑 SK이노베이션 실적 나란히 놓고 비교하는 페이지 하나 만들어 줄래?",
+ "as_of": "2026-11-19",
+ "model": "claude-haiku-5-5",
+ "answer": "화면에 두 회사의 실적 비교 카드를 띄워 두었습니다. 이 DB로는 별도 페이지를 만들 수 없어서, 비교 내용은 아래에 정리합니다. 모든 수치는 연결 재무제표 기준입니다.\n\n**2026년 3분기(3개월, 2026-11-16 접수) 기준**\n- **삼성SDI**: 매출 4조 6,856억 원(전년 같은 분기 대비 52.56%), 영업이익 4,078억 원(적자 전환에서 흑자 전환), 영업이익률 8.7%, 순이익 6,480억 원. 근거 접수번호 20261116002248.\n- **SK이노베이션**: 매출 28조 7,738억 원(39.73%), 영업이익 3조 7,043억 원(532.52%), 영업이익률 12.87%, 순이익 2조 6,413억 원. 근거 접수번호 20261116000957.\n\n**2026년 누적(1~3분기)**\n- **삼성SDI**: 매출 12조 2,189억 원, 영업이익 4,560억 원, 순이익 1조 1,757억 원 (20261116002248).\n- **SK이노베이션**: 매출 82조 2,220억 원, 영업이익 9조 3,537억 원, 순이익 3조 6,108억 원 (20261116000957).\n\n**재무 상태(2026-09-30 기말)**\n- **삼성SDI**: 부채비율 66.53%, 유동비율 119.74%. 같은 시장(유가증권) 중앙값은 부채비율 96.43%, 유동비율 135.37%입니다.\n- **SK이노베이션**: 부채비율 170.13%, 유동비율 115.61%. 부채비율은 같은 시장 중앙값보다 높고, 유동비율은 중앙값보다 낮습니다.\n\n**참고**\n- 2025년 연간은 두 회사 모두 순손실이었습니다. 삼성SDI는 영업손실 1조 7,224억 원, 순손실 5,849억 원이고, SK이노베이션은 영업이익 4,487억 원, 순손실 5조 4,364억 원입니다 (삼성SDI 20260310002954, SK이노베이션 20260316000827).\n- 이 DB는 현금흐름, EPS, 배당, 사업부문별 실적, 실적 전망을 모으지 않습니다. 업황이나 증권사 의견도 이 DB에 없습니다.",
+ "followups": [
+  "삼성SDI 최근 분기 실적 추이 보여 줘",
+  "SK이노베이션 최근 분기 실적 추이 보여 줘",
+  "SK이노베이션 주요 제품과 매출 비중은?"
+ ],
+ "stop_reason": "end_turn",
+ "tool_calls": [
+  {
+   "tool": "read_skill",
+   "input": {
+    "names": [
+     "financials"
+    ]
+   },
+   "error": null,
+   "total": null,
+   "chars": 641
+  },
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "삼성SDI"
+   },
+   "error": null,
+   "total": null,
+   "chars": 193
+  },
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "SK이노베이션"
+   },
+   "error": null,
+   "total": null,
+   "chars": 195
+  },
+  {
+   "tool": "get_financials",
+   "input": {
+    "company_id": 3217,
+    "as_of": "2026-11-19"
+   },
+   "error": null,
+   "total": null,
+   "chars": 5821
+  },
+  {
+   "tool": "get_financials",
+   "input": {
+    "company_id": 2722,
+    "as_of": "2026-11-19"
+   },
+   "error": null,
+   "total": null,
+   "chars": 6175
+  },
+  {
+   "tool": "show_on_graph",
+   "input": {
+    "highlight": [
+     3217,
+     2722
+    ],
+    "views": [
+     {
+      "kind": "compare",
+      "company_id": 3217,
+      "other_company_id": 2722,
+      "as_of": "2026-11-19"
+     }
+    ]
+   },
+   "error": null,
+   "total": null,
+   "chars": 532
+  }
+ ],
+ "cited": [
+  "20260310002954",
+  "20260316000827",
+  "20261116000957",
+  "20261116002248"
+ ],
+ "cited_not_in_results": [],
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 2388,
+  "cache_read_input_tokens": 56868,
+  "cache_creation_input_tokens": 8965
+ },
+ "seconds": 24.4,
+ "wording": {
+  "flagged": [],
+  "retried": false,
+  "left": []
+ },
+ "id": "P17",
+ "arm": "A",
+ "split_expected": true,
+ "cost_usd": 0.002884,
+ "results": [
+  {
+   "tool": "read_skill",
+   "input": {
+    "names": [
+     "financials"
+    ]
+   },
+   "result": {
+    "skills": [
+     {
+      "name": "financials",
+      "rules": "실적과 재무를 묻는 질문 (\"○○ 2분기 영업이익\", \"작년 매출\", \"실적 추이\", \"부채비율\", \"A와 B 실적 비교\")\n- get_financials 를 씁니다. 금액은 결과에 \"89조 4,924억 원\"처럼 적혀 있으니 그대로 옮기고, 원 단위로 풀어 쓰지 않습니다.\n- 기간을 정확히 적습니다. quarters 는 그 석 달 값이고, \"상반기\", \"3분기 누적\"을 물으면 years 의 누적 값을 씁니다. 4분기 값은 연간에서 뺀 계산 값이라고 밝힙니다.\n- 답에 연결인지 별도인지 적습니다. 기본은 연결이고, 질문이 별도(개별, 본사만)를 물으면 basis=OFS 로 다시 부릅니다. 지주회사는 둘이 크게 다를 수 있습니다.\n- 아직 접수되지 않은 보고서(예: 분기가 끝나고 45일이 지나지 않은 분기)의 실적은 \"아직 공시되지 않았다\"고 답하고 다른 기간 값으로 대신하지 않습니다. 현금흐름, EPS, 배당, PER·PBR, 사업부문별 실적, 실적 전망은 이 DB에 없다고 답합니다.\n- 증감은 결과의 yoy_pct(같은 보고서가 적은 전년 같은 기간 대비)를 그대로 씁니다. 직접 나눠 계산하지 않습니다."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "삼성SDI"
+   },
+   "result": {
+    "candidates": [
+     {
+      "company_id": 3217,
+      "name": "삼성SDI",
+      "stock_code": "006400",
+      "market": "유가증권",
+      "group": "삼성"
+     }
+    ],
+    "note": "group 은 공정위 2026년 5월 지정 대규모기업집단 이름입니다. group 이 null 이면 지정 집단 소속이 아닙니다"
+   }
+  },
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "SK이노베이션"
+   },
+   "result": {
+    "candidates": [
+     {
+      "company_id": 2722,
+      "name": "SK이노베이션",
+      "stock_code": "096770",
+      "market": "유가증권",
+      "group": "SK"
+     }
+    ],
+    "note": "group 은 공정위 2026년 5월 지정 대규모기업집단 이름입니다. group 이 null 이면 지정 집단 소속이 아닙니다"
+   }
+  },
+  {
+   "tool": "get_financials",
+   "input": {
+    "company_id": 3217,
+    "as_of": "2026-11-19"
+   },
+   "result": {
+    "company": {
+     "company_id": 3217,
+     "name": "삼성SDI",
+     "stock_code": "006400",
+     "market": "유가증권",
+     "group": "삼성"
+    },
+    "basis": "CFS",
+    "basis_name": "연결",
+    "latest_report": "2026 3분기 (2026-11-16 접수)",
+    "quarters": [
+     {
+      "period": "2024 4분기",
+      "fiscal_year": 2024,
+      "quarter": 4,
+      "end": "2024-12-31",
+      "rcept_no": [
+       "20250311001275"
+      ],
+      "not_computed": "2024년 1~3분기 값을 다음 해 보고서가 다시 작성해서(사업 분할, 회계 변경 등) 연간에서 빼는 방식으로 4분기를 계산하지 않았습니다"
+     },
+     {
+      "period": "2025 1분기",
+      "fiscal_year": 2025,
+      "quarter": 1,
+      "end": "2025-03-31",
+      "rcept_no": [
+       "20250430000991"
+      ],
+      "revenue": "3조 1,768억 원",
+      "revenue_yoy_pct": -34.04,
+      "revenue_last_year_restated": "4조 8,162억 원",
+      "operating_income": "-4,341억 원",
+      "operating_income_yoy": "적자 전환",
+      "operating_income_last_year_restated": "2,491억 원",
+      "net_income": "-2,160억 원",
+      "net_income_yoy": "적자 전환",
+      "last_year_restated_note": "*_last_year_restated 는 2024년 1분기의 값을 이 줄(2025년 1분기)의 보고서가 다시 작성한 것이다. 이 줄의 yoy 는 그 값과 견줬다. 2025년 1분기 자신의 값이 아니다. 목록에 따로 있는 2024년 1분기 줄(그해 보고서의 값)과 다르다",
+      "operating_margin_pct": -13.66
+     },
+     {
+      "period": "2025 2분기",
+      "fiscal_year": 2025,
+      "quarter": 2,
+      "end": "2025-06-30",
+      "rcept_no": [
+       "20250814003107"
+      ],
+      "revenue": "3조 1,794억 원",
+      "revenue_yoy_pct": -22.19,
+      "revenue_last_year_restated": "4조 859억 원",
+      "operating_income": "-3,978억 원",
+      "operating_income_yoy": "적자 전환",
+      "operating_income_last_year_restated": "2,410억 원",
+      "net_income": "-1,667억 원",
+      "net_income_yoy": "적자 전환",
+      "last_year_restated_note": "*_last_year_restated 는 2024년 2분기의 값을 이 줄(2025년 2분기)의 보고서가 다시 작성한 것이다. 이 줄의 yoy 는 그 값과 견줬다. 2025년 2분기 자신의 값이 아니다. 목록에 따로 있는 2024년 2분기 줄(그해 보고서의 값)과 다르다",
+      "operating_margin_pct": -12.51
+     },
+     {
+      "period": "2025 3분기",
+      "fiscal_year": 2025,
+      "quarter": 3,
+      "end": "2025-09-30",
+      "rcept_no": [
+       "20251114002598"
+      ],
+      "revenue": "3조 518억 원",
+      "revenue_yoy_pct": -22.46,
+      "operating_income": "-5,913억 원",
+      "operating_income_yoy": "적자 전환",
+      "net_income": "56.6억 원",
+      "net_income_yoy_pct": -97.54,
+      "operating_margin_pct": -19.37
+     },
+     {
+      "period": "2025 4분기",
+      "fiscal_year": 2025,
+      "quarter": 4,
+      "end": "2025-12-31",
+      "rcept_no": [
+       "20260310002954"
+      ],
+      "not_computed": "2025년 1~3분기 값을 다음 해 보고서가 다시 작성해서(사업 분할, 회계 변경 등) 연간에서 빼는 방식으로 4분기를 계산하지 않았습니다"
+     },
+     {
+      "period": "2026 1분기",
+      "fiscal_year": 2026,
+      "quarter": 1,
+      "end": "2026-03-31",
+      "rcept_no": [
+       "20260515002408"
+      ],
+      "revenue": "3조 5,764억 원",
+      "revenue_yoy_pct": 12.58,
+      "operating_income": "-1,556억 원",
+      "operating_income_yoy": "적자 지속",
+      "net_income": "561억 원",
+      "net_income_yoy": "흑자 전환",
+      "operating_margin_pct": -4.35
+     },
+     {
+      "period": "2026 2분기",
+      "fiscal_year": 2026,
+      "quarter": 2,
+      "end": "2026-06-30",
+      "rcept_no": [
+       "20260814003578"
+      ],
+      "revenue": "3조 7,688억 원",
+      "revenue_yoy_pct": 18.54,
+      "operating_income": "2,038억 원",
+      "operating_income_yoy": "흑자 전환",
+      "net_income": "4,716억 원",
+      "net_income_yoy": "흑자 전환",
+      "operating_margin_pct": 5.41
+     },
+     {
+      "period": "2026 3분기",
+      "fiscal_year": 2026,
+      "quarter": 3,
+      "end": "2026-09-30",
+      "rcept_no": [
+       "20261116002248"
+      ],
+      "revenue": "4조 6,856억 원",
+      "revenue_yoy_pct": 52.56,
+      "operating_income": "4,078억 원",
+      "operating_income_yoy": "흑자 전환",
+      "net_income": "6,480억 원",
+      "net_income_yoy_pct": 11339.77,
+      "operating_margin_pct": 8.7
+     }
+    ],
+    "years": [
+     {
+      "period": "2022 연간",
+      "fiscal_year": 2022,
+      "through": "annual",
+      "rcept_no": [
+       "20230313000726"
+      ],
+      "revenue": "20조 1,241억 원",
+      "revenue_yoy_pct": 48.48,
+      "operating_income": "1조 8,080억 원",
+      "operating_income_yoy_pct": 69.36,
+      "net_income": "2조 394억 원",
+      "net_income_yoy_pct": 63.1,
+      "operating_margin_pct": 8.98,
+      "net_margin_pct": 10.13
+     },
+     {
+      "period": "2023 연간",
+      "fiscal_year": 2023,
+      "through": "annual",
+      "rcept_no": [
+       "20240312000853"
+      ],
+      "revenue": "22조 7,083억 원",
+      "revenue_yoy_pct": 12.84,
+      "operating_income": "1조 6,334억 원",
+      "operating_income_yoy_pct": -9.66,
+      "net_income": "2조 660억 원",
+      "net_income_yoy_pct": 1.31,
+      "operating_margin_pct": 7.19,
+      "net_margin_pct": 9.1
+     },
+     {
+      "period": "2024 연간",
+      "fiscal_year": 2024,
+      "through": "annual",
+      "rcept_no": [
+       "20250311001275"
+      ],
+      "revenue": "16조 5,922억 원",
+      "revenue_yoy_pct": -22.6,
+      "operating_income": "3,633억 원",
+      "operating_income_yoy_pct": -76.49,
+      "net_income": "5,755억 원",
+      "net_income_yoy_pct": -72.14,
+      "operating_margin_pct": 2.19,
+      "net_margin_pct": 3.47
+     },
+     {
+      "period": "2025 연간",
+      "fiscal_year": 2025,
+      "through": "annual",
+      "rcept_no": [
+       "20260310002954"
+      ],
+      "revenue": "13조 2,667억 원",
+      "revenue_yoy_pct": -20.04,
+      "operating_income": "-1조 7,224억 원",
+      "operating_income_yoy": "적자 전환",
+      "net_income": "-5,849억 원",
+      "net_income_yoy": "적자 전환",
+      "operating_margin_pct": -12.98,
+      "net_margin_pct": -4.41
+     },
+     {
+      "period": "2026 3분기 누적",
+      "fiscal_year": 2026,
+      "through": "q3",
+      "rcept_no": [
+       "20261116002248"
+      ],
+      "revenue": "12조 2,189억 원",
+      "revenue_yoy_pct": 27.24,
+      "operating_income": "4,560억 원",
+      "operating_income_yoy": "흑자 전환",
+      "net_income": "1조 1,757억 원",
+      "net_income_yoy": "흑자 전환",
+      "operating_margin_pct": 3.73,
+      "net_margin_pct": 9.62
+     }
+    ],
+    "balance": {
+     "latest": {
+      "date": "2026-09-30",
+      "rcept_no": [
+       "20261116002248"
+      ],
+      "total_assets": "41조 5,068억 원",
+      "total_liabilities": "16조 5,816억 원",
+      "total_equity": "24조 9,252억 원",
+      "current_assets": "11조 2,238억 원",
+      "current_liabilities": "9조 3,734억 원",
+      "debt_ratio_pct": 66.53,
+      "current_ratio_pct": 119.74
+     },
+     "previous_year_end": {
+      "date": "2025-12-31",
+      "rcept_no": [
+       "20260310002954"
+      ],
+      "total_assets": "42조 2,553억 원",
+      "total_liabilities": "18조 6,852억 원",
+      "total_equity": "23조 5,701억 원",
+      "current_assets": "8조 7,399억 원",
+      "current_liabilities": "9조 7,948억 원",
+      "debt_ratio_pct": 79.28,
+      "current_ratio_pct": 89.23
+     }
+    },
+    "market_median": {
+     "market": "유가증권",
+     "companies": 828,
+     "debt_ratio_pct": 96.43,
+     "current_ratio_pct": 135.37,
+     "operating_margin_pct": 4.47
+    },
+    "vs_market_median": {
+     "부채비율": "66.53% — 같은 시장 중앙값 96.43%보다 낮음",
+     "유동비율": "119.74% — 같은 시장 중앙값 135.37%보다 낮음"
+    },
+    "fields": "금액은 이미 조·억 원으로 적은 글이니 그대로 옮긴다. quarters 의 값은 그 석 달, years 는 그해 누적. yoy_pct 는 같은 보고서가 적은 전년 같은 기간 값과 견준 증감률(%). rcept_no 는 그 값이 실린 보고서. 다음 분기 보고서는 분기 말에서 45일 안, 사업보고서는 90일 안에 나온다.",
+    "basis_note": "연결 재무제표 기준입니다. 별도 기준은 basis=OFS 로 다시 부르세요"
+   }
+  },
+  {
+   "tool": "get_financials",
+   "input": {
+    "company_id": 2722,
+    "as_of": "2026-11-19"
+   },
+   "result": {
+    "company": {
+     "company_id": 2722,
+     "name": "SK이노베이션",
+     "stock_code": "096770",
+     "market": "유가증권",
+     "group": "SK"
+    },
+    "basis": "CFS",
+    "basis_name": "연결",
+    "latest_report": "2026 3분기 (2026-11-16 접수)",
+    "quarters": [
+     {
+      "period": "2024 4분기",
+      "fiscal_year": 2024,
+      "quarter": 4,
+      "end": "2024-12-31",
+      "rcept_no": [
+       "20250318000862",
+       "20241114001571"
+      ],
+      "computed": "4분기는 공시되지 않아 사업보고서의 연간 값에서 3분기보고서의 누적 값을 뺐습니다",
+      "revenue": "19조 4,057억 원",
+      "revenue_yoy_pct": -0.63,
+      "operating_income": "1,599억 원",
+      "operating_income_yoy_pct": 120.23,
+      "net_income": "-1조 470억 원",
+      "net_income_yoy": "적자 지속",
+      "operating_margin_pct": 0.82
+     },
+     {
+      "period": "2025 1분기",
+      "fiscal_year": 2025,
+      "quarter": 1,
+      "end": "2025-03-31",
+      "rcept_no": [
+       "20250514001177"
+      ],
+      "revenue": "21조 1,466억 원",
+      "revenue_yoy_pct": 12.15,
+      "operating_income": "-446억 원",
+      "operating_income_yoy": "적자 전환",
+      "net_income": "-1,256억 원",
+      "net_income_yoy": "적자 지속",
+      "operating_margin_pct": -0.21
+     },
+     {
+      "period": "2025 2분기",
+      "fiscal_year": 2025,
+      "quarter": 2,
+      "end": "2025-06-30",
+      "rcept_no": [
+       "20250814004447"
+      ],
+      "revenue": "19조 3,066억 원",
+      "revenue_yoy_pct": 2.7,
+      "operating_income": "-4,176억 원",
+      "operating_income_yoy": "적자 지속",
+      "net_income": "-1조 322억 원",
+      "net_income_yoy": "적자 지속",
+      "operating_margin_pct": -2.16
+     },
+     {
+      "period": "2025 3분기",
+      "fiscal_year": 2025,
+      "quarter": 3,
+      "end": "2025-09-30",
+      "rcept_no": [
+       "20251114002766"
+      ],
+      "revenue": "20조 5,332억 원",
+      "revenue_yoy_pct": 16.29,
+      "operating_income": "5,735억 원",
+      "operating_income_yoy": "흑자 전환",
+      "net_income": "-943억 원",
+      "net_income_yoy": "적자 지속",
+      "operating_margin_pct": 2.79
+     },
+     {
+      "period": "2025 4분기",
+      "fiscal_year": 2025,
+      "quarter": 4,
+      "end": "2025-12-31",
+      "rcept_no": [
+       "20260316000827"
+      ],
+      "not_computed": "2025년 1~3분기 값을 다음 해 보고서가 다시 작성해서(사업 분할, 회계 변경 등) 연간에서 빼는 방식으로 4분기를 계산하지 않았습니다"
+     },
+     {
+      "period": "2026 1분기",
+      "fiscal_year": 2026,
+      "quarter": 1,
+      "end": "2026-03-31",
+      "rcept_no": [
+       "20260515001455"
+      ],
+      "revenue": "24조 2,121억 원",
+      "revenue_yoy_pct": 15.15,
+      "operating_income": "2조 1,622억 원",
+      "operating_income_yoy": "흑자 전환",
+      "operating_income_last_year_restated": "-307억 원",
+      "net_income": "8,961억 원",
+      "net_income_yoy": "흑자 전환",
+      "last_year_restated_note": "*_last_year_restated 는 2025년 1분기의 값을 이 줄(2026년 1분기)의 보고서가 다시 작성한 것이다. 이 줄의 yoy 는 그 값과 견줬다. 2026년 1분기 자신의 값이 아니다. 목록에 따로 있는 2025년 1분기 줄(그해 보고서의 값)과 다르다",
+      "operating_margin_pct": 8.93
+     },
+     {
+      "period": "2026 2분기",
+      "fiscal_year": 2026,
+      "quarter": 2,
+      "end": "2026-06-30",
+      "rcept_no": [
+       "20260814002500"
+      ],
+      "revenue": "29조 1,572억 원",
+      "revenue_yoy_pct": 49.88,
+      "operating_income": "3조 4,873억 원",
+      "operating_income_yoy": "흑자 전환",
+      "operating_income_last_year_restated": "-4,016억 원",
+      "net_income": "735억 원",
+      "net_income_yoy": "흑자 전환",
+      "last_year_restated_note": "*_last_year_restated 는 2025년 2분기의 값을 이 줄(2026년 2분기)의 보고서가 다시 작성한 것이다. 이 줄의 yoy 는 그 값과 견줬다. 2026년 2분기 자신의 값이 아니다. 목록에 따로 있는 2025년 2분기 줄(그해 보고서의 값)과 다르다",
+      "operating_margin_pct": 11.96
+     },
+     {
+      "period": "2026 3분기",
+      "fiscal_year": 2026,
+      "quarter": 3,
+      "end": "2026-09-30",
+      "rcept_no": [
+       "20261116000957"
+      ],
+      "revenue": "28조 7,738억 원",
+      "revenue_yoy_pct": 39.73,
+      "operating_income": "3조 7,043억 원",
+      "operating_income_yoy_pct": 532.52,
+      "operating_income_last_year_restated": "5,856억 원",
+      "net_income": "2조 6,413억 원",
+      "net_income_yoy": "흑자 전환",
+      "last_year_restated_note": "*_last_year_restated 는 2025년 3분기의 값을 이 줄(2026년 3분기)의 보고서가 다시 작성한 것이다. 이 줄의 yoy 는 그 값과 견줬다. 2026년 3분기 자신의 값이 아니다. 목록에 따로 있는 2025년 3분기 줄(그해 보고서의 값)과 다르다",
+      "operating_margin_pct": 12.87
+     }
+    ],
+    "years": [
+     {
+      "period": "2022 연간",
+      "fiscal_year": 2022,
+      "through": "annual",
+      "rcept_no": [
+       "20230322000906"
+      ],
+      "revenue": "78조 569억 원",
+      "revenue_yoy_pct": 66.6,
+      "operating_income": "3조 9,173억 원",
+      "operating_income_yoy_pct": 124.92,
+      "net_income": "1조 8,952억 원",
+      "net_income_yoy_pct": 287.95,
+      "operating_margin_pct": 5.02,
+      "net_margin_pct": 2.43
+     },
+     {
+      "period": "2023 연간",
+      "fiscal_year": 2023,
+      "through": "annual",
+      "rcept_no": [
+       "20240320000950"
+      ],
+      "revenue": "77조 2,885억 원",
+      "revenue_yoy_pct": -0.98,
+      "operating_income": "1조 9,039억 원",
+      "operating_income_yoy_pct": -51.4,
+      "net_income": "5,549억 원",
+      "net_income_yoy_pct": -70.72,
+      "operating_margin_pct": 2.46,
+      "net_margin_pct": 0.72
+     },
+     {
+      "period": "2024 연간",
+      "fiscal_year": 2024,
+      "through": "annual",
+      "rcept_no": [
+       "20250318000862"
+      ],
+      "revenue": "74조 7,170억 원",
+      "revenue_yoy_pct": -3.33,
+      "operating_income": "3,155억 원",
+      "operating_income_yoy_pct": -83.43,
+      "net_income": "-2조 3,725억 원",
+      "net_income_yoy": "적자 전환",
+      "operating_margin_pct": 0.42,
+      "net_margin_pct": -3.18
+     },
+     {
+      "period": "2025 연간",
+      "fiscal_year": 2025,
+      "through": "annual",
+      "rcept_no": [
+       "20260316000827"
+      ],
+      "revenue": "80조 2,960억 원",
+      "revenue_yoy_pct": 8.11,
+      "operating_income": "4,487억 원",
+      "operating_income_yoy_pct": 26.14,
+      "net_income": "-5조 4,364억 원",
+      "net_income_yoy": "적자 지속",
+      "operating_margin_pct": 0.56,
+      "net_margin_pct": -6.77
+     },
+     {
+      "period": "2026 3분기 누적",
+      "fiscal_year": 2026,
+      "through": "q3",
+      "rcept_no": [
+       "20261116000957"
+      ],
+      "revenue": "82조 2,220억 원",
+      "revenue_yoy_pct": 34.26,
+      "operating_income": "9조 3,537억 원",
+      "operating_income_yoy_pct": 6000.56,
+      "net_income": "3조 6,108억 원",
+      "net_income_yoy": "흑자 전환",
+      "operating_margin_pct": 11.38,
+      "net_margin_pct": 4.39
+     }
+    ],
+    "balance": {
+     "latest": {
+      "date": "2026-09-30",
+      "rcept_no": [
+       "20261116000957"
+      ],
+      "total_assets": "99조 4,985억 원",
+      "total_liabilities": "62조 6,654억 원",
+      "total_equity": "36조 8,331억 원",
+      "current_assets": "40조 8,969억 원",
+      "current_liabilities": "35조 3,750억 원",
+      "debt_ratio_pct": 170.13,
+      "current_ratio_pct": 115.61
+     },
+     "previous_year_end": {
+      "date": "2025-12-31",
+      "rcept_no": [
+       "20260316000827"
+      ],
+      "total_assets": "105조 6,085억 원",
+      "total_liabilities": "69조 2,170억 원",
+      "total_equity": "36조 3,915억 원",
+      "current_assets": "42조 7,953억 원",
+      "current_liabilities": "41조 571억 원",
+      "debt_ratio_pct": 190.2,
+      "current_ratio_pct": 104.23
+     }
+    },
+    "market_median": {
+     "market": "유가증권",
+     "companies": 828,
+     "debt_ratio_pct": 96.43,
+     "current_ratio_pct": 135.37,
+     "operating_margin_pct": 4.47
+    },
+    "vs_market_median": {
+     "부채비율": "170.13% — 같은 시장 중앙값 96.43%보다 높음",
+     "유동비율": "115.61% — 같은 시장 중앙값 135.37%보다 낮음"
+    },
+    "fields": "금액은 이미 조·억 원으로 적은 글이니 그대로 옮긴다. quarters 의 값은 그 석 달, years 는 그해 누적. yoy_pct 는 같은 보고서가 적은 전년 같은 기간 값과 견준 증감률(%). rcept_no 는 그 값이 실린 보고서. 다음 분기 보고서는 분기 말에서 45일 안, 사업보고서는 90일 안에 나온다.",
+    "basis_note": "연결 재무제표 기준입니다. 별도 기준은 basis=OFS 로 다시 부르세요"
+   }
+  },
+  {
+   "tool": "show_on_graph",
+   "input": {
+    "highlight": [
+     3217,
+     2722
+    ],
+    "views": [
+     {
+      "kind": "compare",
+      "company_id": 3217,
+      "other_company_id": 2722,
+      "as_of": "2026-11-19"
+     }
+    ]
+   },
+   "result": {
+    "shown": true,
+    "highlight": [
+     {
+      "company_id": 3217,
+      "name": "삼성SDI",
+      "stock_code": "006400",
+      "market": "유가증권",
+      "group": "삼성"
+     },
+     {
+      "company_id": 2722,
+      "name": "SK이노베이션",
+      "stock_code": "096770",
+      "market": "유가증권",
+      "group": "SK"
+     }
+    ],
+    "also": 0,
+    "note": "화면에 표시했습니다. 이어서 답을 쓰세요. 화면에 표시했다는 말은 답에 적지 않아도 됩니다. 카드에 나온 값을 답에서 다시 표로 늘어놓지 말고 요점과 해석만 적으세요",
+    "views": [
+     {
+      "shown": "삼성SDI ↔ SK이노베이션 실적 비교",
+      "summary": "삼성SDI 매출 4조 6,856억 원, 영업이익률 8.7%; SK이노베이션 매출 28조 7,738억 원, 영업이익률 12.87%",
+      "notes": [
+       "2026 3분기 석 달 값입니다. 부채비율은 각 회사의 가장 최근 기말 값입니다."
+      ]
+     }
+    ],
+    "_views": [
+     {
+      "kind": "compare",
+      "title": "삼성SDI ↔ SK이노베이션 실적 비교",
+      "company": {
+       "id": 3217,
+       "name": "삼성SDI"
+      },
+      "as_of": "2026-11-19",
+      "period": "2026 3분기",
+      "rows": [
+       {
+        "id": 3217,
+        "name": "삼성SDI",
+        "basis": "연결",
+        "unit": "억원",
+        "revenue": 46855.9,
+        "operating_income": 4077.8,
+        "net_income": 6479.8,
+        "operating_margin_pct": 8.7,
+        "revenue_yoy_pct": 52.56,
+        "operating_income_yoy_pct": null,
+        "debt_ratio_pct": 66.53,
+        "balance_date": "2026-09-30",
+        "trend": [
+         {
+          "period": "2025 3분기",
+          "revenue": 30518.2,
+          "operating_income": -5912.9
+         },
+         {
+          "period": "2026 1분기",
+          "revenue": 35763.5,
+          "operating_income": -1555.8
+         },
+         {
+          "period": "2026 2분기",
+          "revenue": 37688.1,
+          "operating_income": 2037.7
+         },
+         {
+          "period": "2026 3분기",
+          "revenue": 46855.9,
+          "operating_income": 4077.8
+         }
+        ]
+       },
+       {
+        "id": 2722,
+        "name": "SK이노베이션",
+        "basis": "연결",
+        "unit": "억원",
+        "revenue": 287738.1,
+        "operating_income": 37042.6,
+        "net_income": 26412.6,
+        "operating_margin_pct": 12.87,
+        "revenue_yoy_pct": 39.73,
+        "operating_income_yoy_pct": 532.52,
+        "debt_ratio_pct": 170.13,
+        "balance_date": "2026-09-30",
+        "trend": [
+         {
+          "period": "2025 3분기",
+          "revenue": 205332.2,
+          "operating_income": 5734.7
+         },
+         {
+          "period": "2026 1분기",
+          "revenue": 242120.6,
+          "operating_income": 21621.7
+         },
+         {
+          "period": "2026 2분기",
+          "revenue": 291572.1,
+          "operating_income": 34873.0
+         },
+         {
+          "period": "2026 3분기",
+          "revenue": 287738.1,
+          "operating_income": 37042.6
+         }
+        ]
+       }
+      ],
+      "to": {
+       "id": 2722,
+       "name": "SK이노베이션"
+      },
+      "sources": [
+       "20250311001275",
+       "20250430000991",
+       "20250814003107",
+       "20251114002598",
+       "20260310002954",
+       "20260515002408",
+       "20260814003578",
+       "20261116002248",
+       "20250318000862",
+       "20241114001571",
+       "20250514001177",
+       "20250814004447",
+       "20251114002766",
+       "20260316000827",
+       "20260515001455",
+       "20260814002500",
+       "20261116000957"
+      ],
+      "notes": [
+       "2026 3분기 석 달 값입니다. 부채비율은 각 회사의 가장 최근 기말 값입니다."
+      ],
+      "summary": "삼성SDI 매출 4조 6,856억 원, 영업이익률 8.7%; SK이노베이션 매출 28조 7,738억 원, 영업이익률 12.87%",
+      "spec": {
+       "as_of": "2026-11-19",
+       "company_id": 3217,
+       "kind": "compare",
+       "other_company_id": 2722
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

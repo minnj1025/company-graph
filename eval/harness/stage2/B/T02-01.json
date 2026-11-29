@@ -1,0 +1,132 @@
+{
+ "id": "T02-01",
+ "question": "선익시스템이 에스에프씨와 맺은 OLED 디스플레이 연구용 증착장비 공급계약은 2025년 12월 정정에서 계약금액이 어떻게 바뀌었고, 그 뒤 정정을 거쳐 현재 공시상 계약금액은 얼마인가요?",
+ "as_of": "2026-09-30",
+ "arm": "desk",
+ "model": "claude-haiku-5-5",
+ "answer": "2025년 12월 정정에서 계약금액은 7,180,000,000원에서 6,462,000,000원으로 줄었습니다. 현재 공시상 계약금액은 다시 7,180,000,000원입니다. (기준 시점 2026-09-30)\n\n대상 계약은 선익시스템(171090)과 에스에프씨 주식회사의 'OLED 디스플레이 연구용 증착장비' 공급계약입니다. 최초 공시는 접수번호 20250403900091(2025-04-03, 자율공시)입니다.\n\n1. 2025년 12월 정정: 접수번호 20251230900604 (2025-12-30, 정정 대상 20251127900455)\n- 확정 계약금액 7,180,000,000원 → 6,462,000,000원, 매출액 대비 6.36% → 5.72%\n- 정정 사유는 \"계약 금액 변경\"입니다. 공시 본문은 공시 기준 강화에 따라 최초 금액에서 공시일 현재 미수령 잔금 718,000,000원을 제외해 산정했다고 적었습니다.\n\n2. 현재 공시상 금액: 접수번호 20260623900180 (2026-06-23, 정정 대상 20251230900604)\n- 6,462,000,000원 → 7,180,000,000원으로 되돌아갔습니다. 매출액 대비는 5.72% → 6.36%입니다.\n- 정정 사유는 \"계약이행 완료에 따른 정정\"이고, 본문은 대금 100% 수취 완료를 적었습니다.\n- 이 정정이 최신본입니다. 2026-09-30까지 후속 정정은 없습니다. 계약기간 종료일은 2025-12-09입니다.\n\n두 정정 사이의 이유(미수령 잔금 제외 후 전액 반영)는 공시 문구를 그대로 옮긴 것이고, 그 이상의 해석은 하지 않았습니다.",
+ "tool_calls": [
+  {
+   "role": "lead",
+   "tool": "find_company",
+   "input": {
+    "name": "선익시스템"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 256
+  },
+  {
+   "role": "lead",
+   "tool": "get_filings",
+   "input": {
+    "company_id": 1439,
+    "as_of": "2026-09-30",
+    "doc_type": "supply_contract"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 8047
+  },
+  {
+   "role": "lead",
+   "tool": "get_filings",
+   "input": {
+    "as_of": "2026-09-30",
+    "company_id": 1439,
+    "doc_type": "supply_contract",
+    "filed_from": "2025-02-20",
+    "filed_to": "2026-09-30"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 9431
+  },
+  {
+   "role": "lead",
+   "tool": "get_filings",
+   "input": {
+    "as_of": "2026-09-30",
+    "company_id": 1439,
+    "doc_type": "supply_contract",
+    "filed_from": "2025-05-29",
+    "filed_to": "2026-09-30"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 27644
+  },
+  {
+   "role": "lead",
+   "tool": "desk_check",
+   "input": {
+    "answer": "선익시스템(171090)과 에스에프씨 주식회사의 'OLED 디스플레이 연구용 증착장비' 공급계약 (최초 공시 접수번호 20250403900091, 2025-04-03, 자율공시).\n\n2025년 12월 정정: 접수번호 20251230900604 (2025-12-30, 정정 대상 20251127900455). 확정 계약금액 7,180,000,000원 → 6,462,000,000원 (매출액 대비 6.36% → 5.72%). 정정 사유는 '계약 금액 변경'이며, 공시 본문은 공시 기준 강화에 따라 최초 계약금액 KRW7,180,000,000에서 공시일 현재 미수령 잔금 KRW718,000,000를 제외해 산정했다고 적었다.\n\n현재 공시상 계약금액: 7,180,000,000원. 접수번호 20260623900180 (2026-06-23, 정정 대상 20251230900604)이 6,462,000,000원 → 7,180,000,000원으로 되돌렸다. 정정 사유는 '계약이행 완료에 따른 정정'이고, 본문은 대금 100% 수취 완료를 적었다. 이 정정이 최신본이며(as_of 2026-09-30 기준 후속 정정 없음), 계약기간 종료일은 2025-12-09다.",
+    "as_of": "2026-09-30",
+    "question": "선익시스템이 에스에프씨와 맺은 OLED 디스플레이 연구용 증착장비 공급계약의 2025년 12월 정정에서 계약금액 변화와 현재 공시상 계약금액"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 68
+  }
+ ],
+ "cited": [
+  "20250403900091",
+  "20251127900455",
+  "20251230900604",
+  "20260623900180"
+ ],
+ "cited_not_in_results": [],
+ "split": {
+  "decided": false,
+  "expected": false
+ },
+ "agents": [
+  {
+   "role": "lead",
+   "seconds": 59.6,
+   "exit_reason": "done",
+   "usd": 0.007106390000000001,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 125395,
+    "output_tokens": 3001,
+    "cache_read_tokens": 87549,
+    "cache_write_tokens": 37832,
+    "total_tokens": 128396,
+    "total_including_auxiliary": 128396
+   }
+  }
+ ],
+ "off_role_calls": 0,
+ "checks": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "human": {
+  "interventions": 0,
+  "reasons": []
+ },
+ "cost_usd": 0.00711,
+ "unknown_cost_agents": 0,
+ "seconds": 59.6,
+ "hermes_version": "Hermes Agent v0.23.3 (2026.9.24) · upstream caafe538\nInstall directory: /opt/hermes\nInstall method: ",
+ "config_hash": "9c792f51b1e4da99f1349561b031f8c67db57978f5fad581db257f5fddcb30a1",
+ "instructions_hash": "d54f81536d0bd7795981ba472869aba72099700f2157371289b2854f65bacb5d",
+ "ledger_ok": {
+  "gate": true,
+  "manager": true
+ },
+ "run_id": "40e19560c4b5a5a048fe7e28",
+ "final_equals_last_checked": false,
+ "final_check": {
+  "ok": true,
+  "problems": []
+ }
+}

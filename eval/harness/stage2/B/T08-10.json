@@ -1,0 +1,108 @@
+{
+ "id": "T08-10",
+ "question": "한국비티비가 2026년 1월부터 9월까지 공시한 단일판매ㆍ공급계약의 계약상대와 계약금액을 알려주세요.",
+ "as_of": "2026-10-08",
+ "arm": "desk",
+ "model": "claude-haiku-5-5",
+ "answer": "한국비티비(코스닥, 219750)는 2026년 1월 1일부터 9월 30일까지 접수된 단일판매·공급계약 체결 공시가 없습니다. 그래서 계약상대와 계약금액도 없습니다.\n\n이 기간은 공급계약 수집 범위(2024년 1월 이후) 안에 있으므로, 공시가 없다고 확인된 것입니다. 다만 이 DB에 없다고 해서 실제로 계약이 없었다는 뜻은 아닙니다. 공시 DB에 건별 공시로 들어오지 않은 계약은 빠질 수 있습니다.",
+ "tool_calls": [
+  {
+   "role": "lead",
+   "tool": "find_company",
+   "input": {
+    "name": "한국비티비"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 256
+  },
+  {
+   "role": "lead",
+   "tool": "get_filings",
+   "input": {
+    "company_id": 3517,
+    "as_of": "2026-10-08",
+    "doc_type": "supply_contract",
+    "filed_from": "2026-01-01",
+    "filed_to": "2026-09-30"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 1242
+  },
+  {
+   "role": "lead",
+   "tool": "get_coverage",
+   "input": {},
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 2386
+  },
+  {
+   "role": "lead",
+   "tool": "desk_check",
+   "input": {
+    "answer": "한국비티비(company_id 3517, 종목코드 219750, 코스닥)는 2026년 1월 1일부터 9월 30일까지 접수된 단일판매·공급계약 체결 공시가 없습니다(공시없음). 이 기간은 공급계약 수집 범위(2024-01 이후) 안에 있습니다. 계약상대와 계약금액은 해당 없음.",
+    "as_of": "2026-10-08",
+    "question": "한국비티비 2026년 1~9월 단일판매·공급계약 계약상대와 계약금액"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 67
+  }
+ ],
+ "cited": [],
+ "cited_not_in_results": [],
+ "split": {
+  "decided": false,
+  "expected": false
+ },
+ "agents": [
+  {
+   "role": "lead",
+   "seconds": 50.9,
+   "exit_reason": "done",
+   "usd": 0.0016175599999999999,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 39068,
+    "output_tokens": 998,
+    "cache_read_tokens": 32736,
+    "cache_write_tokens": 6320,
+    "total_tokens": 40066,
+    "total_including_auxiliary": 40066
+   }
+  }
+ ],
+ "off_role_calls": 0,
+ "checks": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "human": {
+  "interventions": 0,
+  "reasons": []
+ },
+ "cost_usd": 0.00162,
+ "unknown_cost_agents": 0,
+ "seconds": 50.9,
+ "hermes_version": "Hermes Agent v0.23.3 (2026.9.24) · upstream caafe538\nInstall directory: /opt/hermes\nInstall method: ",
+ "config_hash": "9c792f51b1e4da99f1349561b031f8c67db57978f5fad581db257f5fddcb30a1",
+ "instructions_hash": "d54f81536d0bd7795981ba472869aba72099700f2157371289b2854f65bacb5d",
+ "ledger_ok": {
+  "gate": true,
+  "manager": true
+ },
+ "run_id": "3cbd0361b90c9b416ac1f0db",
+ "final_equals_last_checked": false,
+ "final_check": {
+  "ok": true,
+  "problems": []
+ }
+}

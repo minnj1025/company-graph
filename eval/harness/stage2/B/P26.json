@@ -1,0 +1,220 @@
+{
+ "id": "P26",
+ "question": "삼양식품 매출이 어디서 나오는지(제품별 비중)랑 분기 실적을 한눈에 보는 페이지 좀",
+ "as_of": "2026-11-19",
+ "arm": "desk",
+ "model": "claude-haiku-5-5",
+ "answer": "삼양식품(003230) 매출 구성과 분기 실적입니다. 조회 시점은 2026-11-19, 연결 기준이고 금액 단위는 억 원입니다. 이 도구로는 페이지 파일을 만들어 저장할 수 없어서 내용을 글로 정리했습니다.\n\n[사업부문별 매출, 2026년 상반기 누계]\n(rcept_no 20260814003053)\n\n면스낵(봉지면, 용기면, 스낵류 등): 1조3,449억 원, 90.6%\n소스·조미소재(용기소스, 벌크소스, 소재원료 등): 534억 원, 3.6%\n용역서비스(물류, 후레이크 선별 등): 403억 원, 2.7%\n냉동(만두류, 떡갈비류, 커틀릿류 등): 338억 원, 2.3%\n기타(임대 등): 44억 원, 0.3%\n기타(부식 등): 42억 원, 0.3%\n축산·관광: 22억 원, 0.1%\n뉴트리션: 15억 원, 0.1%\n합계: 1조4,847억 원, 100%\n\n[분기 실적]\n(매출 / 영업이익 / 순이익, 억 원)\n\n2024 4Q: 4,788 / 877 / 757 (rcept_no 20250318001186, 연간에서 3분기 누적을 뺀 계산값)\n2025 1Q: 5,290 / 1,340 / 990 (20250515001959)\n2025 2Q: 5,531 / 1,201 / 841 (20250814003075)\n2025 3Q: 6,320 / 1,309 / 1,100 (20251114002147)\n2025 4Q: 6,377 / 1,392 / 956 (20260318001082, 연간에서 3분기 누적을 뺀 계산값)\n2026 1Q: 7,144 / 1,771 / 1,445 (20260513000571)\n2026 2Q: 7,703 / 1,762 / 1,375 (20260814003053)\n2026 3Q: 7,918 / 1,962 / 892 (20261116001082)\n\n[확인 못 한 것]\n2024년 1~3분기 분기별 값은 조회되지 않았습니다.\n2025년 사업보고서의 제품별 표는 읽지 못해서 매출 비중은 2026년 반기보고서 기준입니다. 면스낵 안의 봉지면·용기면 금액은 따로 없습니다.\n당기순이익이 지배주주와 비지배주주에 어떻게 나뉘는지는 확인하지 못했습니다. 2026년 3분기 순이익(892억)이 영업이익(1,962억)보다 크게 낮은데, 이유는 조회 결과에 없어서 알 수 없습니다.",
+ "tool_calls": [
+  {
+   "role": "lead",
+   "tool": "find_company",
+   "input": {
+    "name": "삼양식품"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 256
+  },
+  {
+   "role": "business",
+   "tool": "get_products",
+   "input": {
+    "company_id": 3832,
+    "as_of": "2026-11-19"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 1860
+  },
+  {
+   "role": "business",
+   "tool": "get_business",
+   "input": {
+    "company_id": 3832,
+    "as_of": "2026-11-19",
+    "sections": [
+     1,
+     2
+    ]
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 3639
+  },
+  {
+   "role": "financials",
+   "tool": "find_company",
+   "input": {
+    "name": "삼양식품"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 256
+  },
+  {
+   "role": "financials",
+   "tool": "get_financials",
+   "input": {
+    "company_id": 3832,
+    "as_of": "2026-11-19",
+    "basis": "CFS"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 5587
+  },
+  {
+   "role": "financials",
+   "tool": "get_coverage",
+   "input": {},
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 2386
+  },
+  {
+   "role": "business",
+   "tool": "get_filings",
+   "input": {
+    "company_id": 3832,
+    "as_of": "2026-11-19",
+    "doc_type": "annual"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 1987
+  },
+  {
+   "role": "lead",
+   "tool": "desk_check",
+   "input": {
+    "answer": "삼양식품(003230, company_id 3832) 매출 구성과 분기 실적 정리. 금액 단위 억 원, 연결 기준.\n\n[사업부문별 매출, 2026년 상반기 누계 (rcept_no 20260814003053)]\n면스낵(봉지면, 용기면, 스낵류 등) 1,344,886백만원 90.6%\n소스·조미소재(용기소스, 벌크소스, 소재원료 등) 53,381백만원 3.6%\n용역서비스(물류, 후레이크 선별 등) 40,279백만원 2.7%\n냉동(만두류, 떡갈비류, 커틀릿류 등) 33,807백만원 2.3%\n기타(임대 등) 4,399백만원 0.3%\n기타(부식 등) 4,243백만원 0.3%\n축산·관광 2,239백만원 0.1%\n뉴트리션 1,481백만원 0.1%\n합계 1,484,715백만원 100%\n\n[분기 실적 (연결)]\n2024 4Q: 매출 4,788 / 영업이익 877 / 순이익 757 (rcept_no 20250318001186, 연간에서 3분기 누적을 뺀 계산값)\n2025 1Q: 5,290 / 1,340 / 990 (20250515001959)\n2025 2Q: 5,531 / 1,201 / 841 (20250814003075)\n2025 3Q: 6,320 / 1,309 / 1,100 (20251114002147)\n2025 4Q: 6,377 / 1,392 / 956 (20260318001082, 연간에서 3분기 누적을 뺀 계산값)\n2026 1Q: 7,144 / 1,771 / 1,445 (20260513000571)\n2026 2Q: 7,703 / 1,762 / 1,375 (20260814003053)\n2026 3Q: 7,918 / 1,962 / 892 (20261116001082)\n\n[미보유]\n2024년 1~3분기 분기별 값은 조회되지 않았다.\n2025년 12월 사업보고서의 제품별·사업부문별 표는 읽지 못해, 매출 비중은 2026년 반기보고서 기준이다. 면스낵 안의 봉지면·용기면 별도 금액은 없다.\n당기순이익의 지배·비지배 귀속 구분은 확인하지 못했다.",
+    "as_of": "2026-11-19",
+    "question": "삼양식품 제품별 비중과 분기 실적"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 68
+  }
+ ],
+ "cited": [
+  "20250318001186",
+  "20250515001959",
+  "20250814003075",
+  "20251114002147",
+  "20260318001082",
+  "20260513000571",
+  "20260814003053",
+  "20261116001082"
+ ],
+ "cited_not_in_results": [],
+ "split": {
+  "decided": true,
+  "expected": true
+ },
+ "agents": [
+  {
+   "role": "lead",
+   "seconds": 126.8,
+   "exit_reason": "done",
+   "usd": 0.003485775,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 38400,
+    "output_tokens": 3781,
+    "cache_read_tokens": 27865,
+    "cache_write_tokens": 10525,
+    "total_tokens": 42181,
+    "total_including_auxiliary": 42181
+   }
+  },
+  {
+   "role": "business",
+   "child": "02-business",
+   "status": "ok",
+   "exit_reason": "done",
+   "seconds": 58.6,
+   "usd": 0.002662795,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 41429,
+    "output_tokens": 2458,
+    "cache_read_tokens": 32562,
+    "cache_write_tokens": 8859,
+    "total_tokens": 43887,
+    "total_including_auxiliary": 43887
+   },
+   "facts": 9,
+   "dropped": 0,
+   "problems": [],
+   "calls": 3,
+   "off_role_calls": 0
+  },
+  {
+   "role": "financials",
+   "child": "03-financials",
+   "status": "ok",
+   "exit_reason": "done",
+   "seconds": 65.7,
+   "usd": 0.0032775699999999996,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 20654,
+    "output_tokens": 4180,
+    "cache_read_tokens": 12122,
+    "cache_write_tokens": 8526,
+    "total_tokens": 24834,
+    "total_including_auxiliary": 24834
+   },
+   "facts": 24,
+   "dropped": 0,
+   "problems": [],
+   "calls": 3,
+   "off_role_calls": 0
+  }
+ ],
+ "off_role_calls": 0,
+ "checks": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "human": {
+  "interventions": 0,
+  "reasons": []
+ },
+ "cost_usd": 0.00943,
+ "unknown_cost_agents": 0,
+ "seconds": 126.8,
+ "hermes_version": "Hermes Agent v0.23.3 (2026.9.24) · upstream caafe538\nInstall directory: /opt/hermes\nInstall method: ",
+ "config_hash": "9c792f51b1e4da99f1349561b031f8c67db57978f5fad581db257f5fddcb30a1",
+ "instructions_hash": "d54f81536d0bd7795981ba472869aba72099700f2157371289b2854f65bacb5d",
+ "ledger_ok": {
+  "gate": true,
+  "manager": true
+ },
+ "run_id": "9142215617df0a2acc882436",
+ "final_equals_last_checked": false,
+ "final_check": {
+  "ok": false,
+  "problems": [
+   "조회 결과에서 확인되지 않는 값: 1조3,449억",
+   "조회 결과에서 확인되지 않는 값: 534억",
+   "조회 결과에서 확인되지 않는 값: 403억",
+   "조회 결과에서 확인되지 않는 값: 338억",
+   "조회 결과에서 확인되지 않는 값: 44억",
+   "조회 결과에서 확인되지 않는 값: 42억",
+   "조회 결과에서 확인되지 않는 값: 22억",
+   "조회 결과에서 확인되지 않는 값: 15억"
+  ]
+ }
+}

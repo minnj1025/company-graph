@@ -1,0 +1,1143 @@
+{
+ "question": "네이버와 카카오 실적 비교 페이지 만들어 줘",
+ "as_of": "2026-11-18",
+ "model": "claude-haiku-5-5",
+ "answer": "NAVER와 카카오의 2026년 3분기 실적과 2026년 9월 말 재무 상태를 나란히 정리했습니다. 연결 재무제표 기준이며, 별도의 비교 페이지는 만들 수 없어서 아래 표와 화면의 비교 카드로 대신합니다. 이 DB는 실적의 원인이나 전망을 담지 않으므로 아래는 수치 사실만 적습니다.\n\n**2026년 3분기 (3개월)**\n\n| 기업 | 매출 (전년 同期 대비) | 영업이익 (전년 대비) | 영업이익률 | 순이익 (전년 대비) | 근거 접수번호 |\n|---|---|---|---|---|---|\n| NAVER | 3조 4,724억 원 (10.65%) | 4,513억 원 (-20.91%) | 13.0% | 4,024억 원 (-45.22%) | 20261113001140 |\n| 카카오 | 2조 868억 원 (6.35%) | 2,403억 원 (7.37%) | 11.51% | 1,777억 원 (-7.87%) | 20261113001344 |\n\n**2026년 1~3분기 누적**\n\n| 기업 | 매출 (전년 대비) | 영업이익 (전년 대비) | 영업이익률 | 순이익 (전년 대비) | 근거 접수번호 |\n|---|---|---|---|---|---|\n| NAVER | 10조 1,022억 원 (14.28%) | 1조 5,134억 원 (-5.27%) | 14.98% | 1조 3,978억 원 (-15.58%) | 20261113001140 |\n| 카카오 | 6조 1,273억 원 (8.88%) | 7,287억 원 (31.28%) | 11.89% | 4,225억 원 (-25.22%) | 20261113001344 |\n\n**재무 상태 (2026년 9월 말)**\n\n| 기업 | 부채비율 | 유동비율 | 근거 접수번호 |\n|---|---|---|---|\n| NAVER | 43.74% | 147.18% | 20261113001140 |\n| 카카오 | 77.31% | 157.59% | 20261113001344 |\n\n같은 시장(유가증권) 상장사 828곳의 중앙값은 부채비율 96.43%, 유동비율 135.37%, 영업이익률 4.47%입니다.\n\n참고할 점은 다음과 같습니다.\n- 카카오의 2026년 분기 증감률은 같은 보고서가 다시 작성한 2025년 값과 견준 것입니다. 2025년 분기 원값과는 다를 수 있습니다.\n- 카카오의 2025년 4분기 값은 공시 방식이 달라 계산되지 않았습니다. 이 DB에서는 확인할 수 없습니다.\n- 현금흐름, EPS, 배당, 사업부문별 실적, 실적 전망은 이 DB에 없습니다.",
+ "followups": [
+  "NAVER와 카카오의 주요 제품과 매출 비중은 어떻게 다른가요?",
+  "NAVER와 카카오의 최근 석 달 주가 수익률은 어땠나요?",
+  "NAVER와 카카오의 최근 3년 연간 실적 추이를 비교해 주세요."
+ ],
+ "stop_reason": "end_turn",
+ "tool_calls": [
+  {
+   "tool": "read_skill",
+   "input": {
+    "names": [
+     "financials"
+    ]
+   },
+   "error": null,
+   "total": null,
+   "chars": 641
+  },
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "네이버"
+   },
+   "error": null,
+   "total": null,
+   "chars": 194
+  },
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "카카오"
+   },
+   "error": null,
+   "total": null,
+   "chars": 192
+  },
+  {
+   "tool": "get_financials",
+   "input": {
+    "company_id": 1841,
+    "as_of": "2026-11-18"
+   },
+   "error": null,
+   "total": null,
+   "chars": 5667
+  },
+  {
+   "tool": "get_financials",
+   "input": {
+    "company_id": 2254,
+    "as_of": "2026-11-18"
+   },
+   "error": null,
+   "total": null,
+   "chars": 6227
+  },
+  {
+   "tool": "show_on_graph",
+   "input": {
+    "highlight": [
+     1841,
+     2254
+    ],
+    "views": [
+     {
+      "kind": "compare",
+      "company_id": 1841,
+      "other_company_id": 2254,
+      "as_of": "2026-11-18"
+     },
+     {
+      "kind": "financials",
+      "company_id": 1841,
+      "as_of": "2026-11-18"
+     }
+    ]
+   },
+   "error": null,
+   "total": null,
+   "chars": 715
+  }
+ ],
+ "cited": [
+  "20261113001140",
+  "20261113001344"
+ ],
+ "cited_not_in_results": [],
+ "usage": {
+  "input_tokens": 8,
+  "output_tokens": 2524,
+  "cache_read_input_tokens": 38279,
+  "cache_creation_input_tokens": 27314
+ },
+ "seconds": 27.7,
+ "wording": {
+  "flagged": [],
+  "retried": false,
+  "left": []
+ },
+ "id": "P03",
+ "arm": "A",
+ "split_expected": true,
+ "cost_usd": 0.00506,
+ "results": [
+  {
+   "tool": "read_skill",
+   "input": {
+    "names": [
+     "financials"
+    ]
+   },
+   "result": {
+    "skills": [
+     {
+      "name": "financials",
+      "rules": "실적과 재무를 묻는 질문 (\"○○ 2분기 영업이익\", \"작년 매출\", \"실적 추이\", \"부채비율\", \"A와 B 실적 비교\")\n- get_financials 를 씁니다. 금액은 결과에 \"89조 4,924억 원\"처럼 적혀 있으니 그대로 옮기고, 원 단위로 풀어 쓰지 않습니다.\n- 기간을 정확히 적습니다. quarters 는 그 석 달 값이고, \"상반기\", \"3분기 누적\"을 물으면 years 의 누적 값을 씁니다. 4분기 값은 연간에서 뺀 계산 값이라고 밝힙니다.\n- 답에 연결인지 별도인지 적습니다. 기본은 연결이고, 질문이 별도(개별, 본사만)를 물으면 basis=OFS 로 다시 부릅니다. 지주회사는 둘이 크게 다를 수 있습니다.\n- 아직 접수되지 않은 보고서(예: 분기가 끝나고 45일이 지나지 않은 분기)의 실적은 \"아직 공시되지 않았다\"고 답하고 다른 기간 값으로 대신하지 않습니다. 현금흐름, EPS, 배당, PER·PBR, 사업부문별 실적, 실적 전망은 이 DB에 없다고 답합니다.\n- 증감은 결과의 yoy_pct(같은 보고서가 적은 전년 같은 기간 대비)를 그대로 씁니다. 직접 나눠 계산하지 않습니다."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "네이버"
+   },
+   "result": {
+    "candidates": [
+     {
+      "company_id": 1841,
+      "name": "NAVER",
+      "stock_code": "035420",
+      "market": "유가증권",
+      "group": "네이버"
+     }
+    ],
+    "note": "group 은 공정위 2026년 5월 지정 대규모기업집단 이름입니다. group 이 null 이면 지정 집단 소속이 아닙니다"
+   }
+  },
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "카카오"
+   },
+   "result": {
+    "candidates": [
+     {
+      "company_id": 2254,
+      "name": "카카오",
+      "stock_code": "035720",
+      "market": "유가증권",
+      "group": "카카오"
+     }
+    ],
+    "note": "group 은 공정위 2026년 5월 지정 대규모기업집단 이름입니다. group 이 null 이면 지정 집단 소속이 아닙니다"
+   }
+  },
+  {
+   "tool": "get_financials",
+   "input": {
+    "company_id": 1841,
+    "as_of": "2026-11-18"
+   },
+   "result": {
+    "company": {
+     "company_id": 1841,
+     "name": "NAVER",
+     "stock_code": "035420",
+     "market": "유가증권",
+     "group": "네이버"
+    },
+    "basis": "CFS",
+    "basis_name": "연결",
+    "latest_report": "2026 3분기 (2026-11-13 접수)",
+    "quarters": [
+     {
+      "period": "2024 4분기",
+      "fiscal_year": 2024,
+      "quarter": 4,
+      "end": "2024-12-31",
+      "rcept_no": [
+       "20250318000645",
+       "20241114001252"
+      ],
+      "computed": "4분기는 공시되지 않아 사업보고서의 연간 값에서 3분기보고서의 누적 값을 뺐습니다",
+      "revenue": "2조 8,856억 원",
+      "revenue_yoy_pct": 13.74,
+      "operating_income": "5,420억 원",
+      "operating_income_yoy_pct": 33.67,
+      "net_income": "5,140억 원",
+      "net_income_yoy_pct": 72.24,
+      "operating_margin_pct": 18.78
+     },
+     {
+      "period": "2025 1분기",
+      "fiscal_year": 2025,
+      "quarter": 1,
+      "end": "2025-03-31",
+      "rcept_no": [
+       "20250515001302"
+      ],
+      "revenue": "2조 7,868억 원",
+      "revenue_yoy_pct": 10.32,
+      "operating_income": "5,053억 원",
+      "operating_income_yoy_pct": 15.03,
+      "net_income": "4,237억 원",
+      "net_income_yoy_pct": -23.77,
+      "operating_margin_pct": 18.13
+     },
+     {
+      "period": "2025 2분기",
+      "fiscal_year": 2025,
+      "quarter": 2,
+      "end": "2025-06-30",
+      "rcept_no": [
+       "20250814002281"
+      ],
+      "revenue": "2조 9,151억 원",
+      "revenue_yoy_pct": 11.67,
+      "operating_income": "5,216억 원",
+      "operating_income_yoy_pct": 10.34,
+      "net_income": "4,974억 원",
+      "net_income_yoy_pct": 49.78,
+      "operating_margin_pct": 17.89
+     },
+     {
+      "period": "2025 3분기",
+      "fiscal_year": 2025,
+      "quarter": 3,
+      "end": "2025-09-30",
+      "rcept_no": [
+       "20251114001436"
+      ],
+      "revenue": "3조 1,380억 원",
+      "revenue_yoy_pct": 15.56,
+      "operating_income": "5,706억 원",
+      "operating_income_yoy_pct": 8.64,
+      "net_income": "7,347억 원",
+      "net_income_yoy_pct": 38.61,
+      "operating_margin_pct": 18.18
+     },
+     {
+      "period": "2025 4분기",
+      "fiscal_year": 2025,
+      "quarter": 4,
+      "end": "2025-12-31",
+      "rcept_no": [
+       "20260313001021",
+       "20251114001436"
+      ],
+      "computed": "4분기는 공시되지 않아 사업보고서의 연간 값에서 3분기보고서의 누적 값을 뺐습니다",
+      "revenue": "3조 1,951억 원",
+      "revenue_yoy_pct": 10.72,
+      "operating_income": "6,106억 원",
+      "operating_income_yoy_pct": 12.66,
+      "net_income": "1,630억 원",
+      "net_income_yoy_pct": -68.29,
+      "operating_margin_pct": 19.11
+     },
+     {
+      "period": "2026 1분기",
+      "fiscal_year": 2026,
+      "quarter": 1,
+      "end": "2026-03-31",
+      "rcept_no": [
+       "20260515001511"
+      ],
+      "revenue": "3조 2,411억 원",
+      "revenue_yoy_pct": 16.3,
+      "operating_income": "5,418억 원",
+      "operating_income_yoy_pct": 7.21,
+      "net_income": "2,910억 원",
+      "net_income_yoy_pct": -31.31,
+      "operating_margin_pct": 16.72
+     },
+     {
+      "period": "2026 2분기",
+      "fiscal_year": 2026,
+      "quarter": 2,
+      "end": "2026-06-30",
+      "rcept_no": [
+       "20260814002266"
+      ],
+      "revenue": "3조 3,888억 원",
+      "revenue_yoy_pct": 16.25,
+      "operating_income": "5,203억 원",
+      "operating_income_yoy_pct": -0.24,
+      "net_income": "7,043억 원",
+      "net_income_yoy_pct": 41.6,
+      "operating_margin_pct": 15.35
+     },
+     {
+      "period": "2026 3분기",
+      "fiscal_year": 2026,
+      "quarter": 3,
+      "end": "2026-09-30",
+      "rcept_no": [
+       "20261113001140"
+      ],
+      "revenue": "3조 4,724억 원",
+      "revenue_yoy_pct": 10.65,
+      "operating_income": "4,513억 원",
+      "operating_income_yoy_pct": -20.91,
+      "net_income": "4,024억 원",
+      "net_income_yoy_pct": -45.22,
+      "operating_margin_pct": 13.0
+     }
+    ],
+    "years": [
+     {
+      "period": "2022 연간",
+      "fiscal_year": 2022,
+      "through": "annual",
+      "rcept_no": [
+       "20230314001049"
+      ],
+      "revenue": "8조 2,201억 원",
+      "revenue_yoy_pct": 20.57,
+      "operating_income": "1조 3,047억 원",
+      "operating_income_yoy_pct": -1.57,
+      "net_income": "6,732억 원",
+      "net_income_yoy_pct": -95.91,
+      "operating_margin_pct": 15.87,
+      "net_margin_pct": 8.19
+     },
+     {
+      "period": "2023 연간",
+      "fiscal_year": 2023,
+      "through": "annual",
+      "rcept_no": [
+       "20240318000844"
+      ],
+      "revenue": "9조 6,706억 원",
+      "revenue_yoy_pct": 17.65,
+      "operating_income": "1조 4,888억 원",
+      "operating_income_yoy_pct": 14.12,
+      "net_income": "9,850억 원",
+      "net_income_yoy_pct": 46.32,
+      "operating_margin_pct": 15.4,
+      "net_margin_pct": 10.19
+     },
+     {
+      "period": "2024 연간",
+      "fiscal_year": 2024,
+      "through": "annual",
+      "rcept_no": [
+       "20250318000645"
+      ],
+      "revenue": "10조 7,377억 원",
+      "revenue_yoy_pct": 11.03,
+      "operating_income": "1조 9,793억 원",
+      "operating_income_yoy_pct": 32.94,
+      "net_income": "1조 9,320억 원",
+      "net_income_yoy_pct": 96.14,
+      "operating_margin_pct": 18.43,
+      "net_margin_pct": 17.99
+     },
+     {
+      "period": "2025 연간",
+      "fiscal_year": 2025,
+      "through": "annual",
+      "rcept_no": [
+       "20260313001021"
+      ],
+      "revenue": "12조 350억 원",
+      "revenue_yoy_pct": 12.08,
+      "operating_income": "2조 2,081억 원",
+      "operating_income_yoy_pct": 11.56,
+      "net_income": "1조 8,188억 원",
+      "net_income_yoy_pct": -5.86,
+      "operating_margin_pct": 18.35,
+      "net_margin_pct": 15.11
+     },
+     {
+      "period": "2026 3분기 누적",
+      "fiscal_year": 2026,
+      "through": "q3",
+      "rcept_no": [
+       "20261113001140"
+      ],
+      "revenue": "10조 1,022억 원",
+      "revenue_yoy_pct": 14.28,
+      "operating_income": "1조 5,134억 원",
+      "operating_income_yoy_pct": -5.27,
+      "net_income": "1조 3,978억 원",
+      "net_income_yoy_pct": -15.58,
+      "operating_margin_pct": 14.98,
+      "net_margin_pct": 13.84
+     }
+    ],
+    "balance": {
+     "latest": {
+      "date": "2026-09-30",
+      "rcept_no": [
+       "20261113001140"
+      ],
+      "total_assets": "41조 7,145억 원",
+      "total_liabilities": "12조 6,940억 원",
+      "total_equity": "29조 206억 원",
+      "current_assets": "10조 3,593억 원",
+      "current_liabilities": "7조 387억 원",
+      "debt_ratio_pct": 43.74,
+      "current_ratio_pct": 147.18
+     },
+     "previous_year_end": {
+      "date": "2025-12-31",
+      "rcept_no": [
+       "20260313001021"
+      ],
+      "total_assets": "41조 845억 원",
+      "total_liabilities": "12조 1,315억 원",
+      "total_equity": "28조 9,530억 원",
+      "current_assets": "10조 9,285억 원",
+      "current_liabilities": "8조 189억 원",
+      "debt_ratio_pct": 41.9,
+      "current_ratio_pct": 136.28
+     }
+    },
+    "market_median": {
+     "market": "유가증권",
+     "companies": 828,
+     "debt_ratio_pct": 96.43,
+     "current_ratio_pct": 135.37,
+     "operating_margin_pct": 4.47
+    },
+    "vs_market_median": {
+     "부채비율": "43.74% — 같은 시장 중앙값 96.43%보다 낮음",
+     "유동비율": "147.18% — 같은 시장 중앙값 135.37%보다 높음"
+    },
+    "fields": "금액은 이미 조·억 원으로 적은 글이니 그대로 옮긴다. quarters 의 값은 그 석 달, years 는 그해 누적. yoy_pct 는 같은 보고서가 적은 전년 같은 기간 값과 견준 증감률(%). rcept_no 는 그 값이 실린 보고서. 다음 분기 보고서는 분기 말에서 45일 안, 사업보고서는 90일 안에 나온다.",
+    "basis_note": "연결 재무제표 기준입니다. 별도 기준은 basis=OFS 로 다시 부르세요"
+   }
+  },
+  {
+   "tool": "get_financials",
+   "input": {
+    "company_id": 2254,
+    "as_of": "2026-11-18"
+   },
+   "result": {
+    "company": {
+     "company_id": 2254,
+     "name": "카카오",
+     "stock_code": "035720",
+     "market": "유가증권",
+     "group": "카카오"
+    },
+    "basis": "CFS",
+    "basis_name": "연결",
+    "latest_report": "2026 3분기 (2026-11-13 접수)",
+    "quarters": [
+     {
+      "period": "2024 4분기",
+      "fiscal_year": 2024,
+      "quarter": 4,
+      "end": "2024-12-31",
+      "rcept_no": [
+       "20250324000901",
+       "20241226000456"
+      ],
+      "computed": "4분기는 공시되지 않아 사업보고서의 연간 값에서 3분기보고서의 누적 값을 뺐습니다",
+      "revenue": "1조 9,570억 원",
+      "revenue_yoy_pct": -2.07,
+      "operating_income": "754억 원",
+      "operating_income_yoy_pct": -53.11,
+      "net_income": "-3,952억 원",
+      "net_income_yoy": "적자 지속",
+      "operating_margin_pct": 3.85
+     },
+     {
+      "period": "2025 1분기",
+      "fiscal_year": 2025,
+      "quarter": 1,
+      "end": "2025-03-31",
+      "rcept_no": [
+       "20250514001239"
+      ],
+      "revenue": "1조 8,637억 원",
+      "revenue_yoy_pct": -6.27,
+      "operating_income": "1,054억 원",
+      "operating_income_yoy_pct": -12.38,
+      "net_income": "2,003억 원",
+      "net_income_yoy_pct": 196.03,
+      "operating_margin_pct": 5.66
+     },
+     {
+      "period": "2025 2분기",
+      "fiscal_year": 2025,
+      "quarter": 2,
+      "end": "2025-06-30",
+      "rcept_no": [
+       "20250814003953"
+      ],
+      "revenue": "2조 283억 원",
+      "revenue_yoy_pct": 1.17,
+      "operating_income": "1,859억 원",
+      "operating_income_yoy_pct": 38.79,
+      "net_income": "1,718억 원",
+      "net_income_yoy_pct": 97.15,
+      "operating_margin_pct": 9.17
+     },
+     {
+      "period": "2025 3분기",
+      "fiscal_year": 2025,
+      "quarter": 3,
+      "end": "2025-09-30",
+      "rcept_no": [
+       "20251114002572"
+      ],
+      "revenue": "2조 866억 원",
+      "revenue_yoy_pct": 8.6,
+      "operating_income": "2,080억 원",
+      "operating_income_yoy_pct": 59.39,
+      "net_income": "1,929억 원",
+      "net_income_yoy_pct": 145.64,
+      "operating_margin_pct": 9.97
+     },
+     {
+      "period": "2025 4분기",
+      "fiscal_year": 2025,
+      "quarter": 4,
+      "end": "2025-12-31",
+      "rcept_no": [
+       "20260318001423"
+      ],
+      "not_computed": "2025년 1~3분기 값을 다음 해 보고서가 다시 작성해서(사업 분할, 회계 변경 등) 연간에서 빼는 방식으로 4분기를 계산하지 않았습니다"
+     },
+     {
+      "period": "2026 1분기",
+      "fiscal_year": 2026,
+      "quarter": 1,
+      "end": "2026-03-31",
+      "rcept_no": [
+       "20260515001802"
+      ],
+      "revenue": "1조 9,421억 원",
+      "revenue_yoy_pct": 11.11,
+      "revenue_last_year_restated": "1조 7,479억 원",
+      "operating_income": "2,114억 원",
+      "operating_income_yoy_pct": 65.97,
+      "operating_income_last_year_restated": "1,274억 원",
+      "net_income": "2,268억 원",
+      "net_income_yoy_pct": 13.23,
+      "last_year_restated_note": "*_last_year_restated 는 2025년 1분기의 값을 이 줄(2026년 1분기)의 보고서가 다시 작성한 것이다. 이 줄의 yoy 는 그 값과 견줬다. 2026년 1분기 자신의 값이 아니다. 목록에 따로 있는 2025년 1분기 줄(그해 보고서의 값)과 다르다",
+      "operating_margin_pct": 10.89
+     },
+     {
+      "period": "2026 2분기",
+      "fiscal_year": 2026,
+      "quarter": 2,
+      "end": "2026-06-30",
+      "rcept_no": [
+       "20260819000055"
+      ],
+      "revenue": "2조 985억 원",
+      "revenue_yoy_pct": 9.44,
+      "revenue_last_year_restated": "1조 9,175억 원",
+      "operating_income": "2,770억 원",
+      "operating_income_yoy_pct": 35.86,
+      "operating_income_last_year_restated": "2,039억 원",
+      "net_income": "180억 원",
+      "net_income_yoy_pct": -89.54,
+      "last_year_restated_note": "*_last_year_restated 는 2025년 2분기의 값을 이 줄(2026년 2분기)의 보고서가 다시 작성한 것이다. 이 줄의 yoy 는 그 값과 견줬다. 2026년 2분기 자신의 값이 아니다. 목록에 따로 있는 2025년 2분기 줄(그해 보고서의 값)과 다르다",
+      "operating_margin_pct": 13.2
+     },
+     {
+      "period": "2026 3분기",
+      "fiscal_year": 2026,
+      "quarter": 3,
+      "end": "2026-09-30",
+      "rcept_no": [
+       "20261113001344"
+      ],
+      "revenue": "2조 868억 원",
+      "revenue_yoy_pct": 6.35,
+      "revenue_last_year_restated": "1조 9,622억 원",
+      "operating_income": "2,403억 원",
+      "operating_income_yoy_pct": 7.37,
+      "operating_income_last_year_restated": "2,238억 원",
+      "net_income": "1,777억 원",
+      "net_income_yoy_pct": -7.87,
+      "last_year_restated_note": "*_last_year_restated 는 2025년 3분기의 값을 이 줄(2026년 3분기)의 보고서가 다시 작성한 것이다. 이 줄의 yoy 는 그 값과 견줬다. 2026년 3분기 자신의 값이 아니다. 목록에 따로 있는 2025년 3분기 줄(그해 보고서의 값)과 다르다",
+      "operating_margin_pct": 11.51
+     }
+    ],
+    "years": [
+     {
+      "period": "2022 연간",
+      "fiscal_year": 2022,
+      "through": "annual",
+      "rcept_no": [
+       "20240320000393"
+      ],
+      "revenue": null,
+      "operating_income": "5,694억 원",
+      "operating_income_yoy_pct": -3.15,
+      "net_income": "1조 670억 원",
+      "net_income_yoy_pct": -34.96,
+      "operating_margin_pct": null,
+      "net_margin_pct": null
+     },
+     {
+      "period": "2023 연간",
+      "fiscal_year": 2023,
+      "through": "annual",
+      "rcept_no": [
+       "20240418000375"
+      ],
+      "revenue": "7조 5,570억 원",
+      "revenue_yoy_pct": 11.15,
+      "operating_income": "4,609억 원",
+      "operating_income_yoy_pct": -19.06,
+      "net_income": "-1조 8,167억 원",
+      "net_income_yoy": "적자 전환",
+      "operating_margin_pct": 6.1,
+      "net_margin_pct": -24.04
+     },
+     {
+      "period": "2024 연간",
+      "fiscal_year": 2024,
+      "through": "annual",
+      "rcept_no": [
+       "20250324000901"
+      ],
+      "revenue": "7조 8,717억 원",
+      "revenue_yoy_pct": 4.16,
+      "operating_income": "4,602억 원",
+      "operating_income_yoy_pct": -0.14,
+      "net_income": "-1,619억 원",
+      "net_income_yoy": "적자 지속",
+      "operating_margin_pct": 5.85,
+      "net_margin_pct": -2.06
+     },
+     {
+      "period": "2025 연간",
+      "fiscal_year": 2025,
+      "through": "annual",
+      "rcept_no": [
+       "20260318001423"
+      ],
+      "revenue": "8조 992억 원",
+      "revenue_yoy_pct": 2.99,
+      "operating_income": "7,320억 원",
+      "operating_income_yoy_pct": 47.8,
+      "net_income": "5,180억 원",
+      "net_income_yoy": "흑자 전환",
+      "operating_margin_pct": 9.04,
+      "net_margin_pct": 6.4
+     },
+     {
+      "period": "2026 3분기 누적",
+      "fiscal_year": 2026,
+      "through": "q3",
+      "rcept_no": [
+       "20261113001344"
+      ],
+      "revenue": "6조 1,273억 원",
+      "revenue_yoy_pct": 8.88,
+      "operating_income": "7,287억 원",
+      "operating_income_yoy_pct": 31.28,
+      "net_income": "4,225억 원",
+      "net_income_yoy_pct": -25.22,
+      "operating_margin_pct": 11.89,
+      "net_margin_pct": 6.9
+     }
+    ],
+    "balance": {
+     "latest": {
+      "date": "2026-09-30",
+      "rcept_no": [
+       "20261113001344"
+      ],
+      "total_assets": "26조 5,916억 원",
+      "total_liabilities": "11조 5,941억 원",
+      "total_equity": "14조 9,975억 원",
+      "current_assets": "14조 4,555억 원",
+      "current_liabilities": "9조 1,730억 원",
+      "debt_ratio_pct": 77.31,
+      "current_ratio_pct": 157.59
+     },
+     "previous_year_end": {
+      "date": "2025-12-31",
+      "rcept_no": [
+       "20260318001423"
+      ],
+      "total_assets": "27조 7,835억 원",
+      "total_liabilities": "12조 5,586억 원",
+      "total_equity": "15조 2,249억 원",
+      "current_assets": "12조 3,742억 원",
+      "current_liabilities": "8조 7,798억 원",
+      "debt_ratio_pct": 82.49,
+      "current_ratio_pct": 140.94
+     }
+    },
+    "market_median": {
+     "market": "유가증권",
+     "companies": 828,
+     "debt_ratio_pct": 96.43,
+     "current_ratio_pct": 135.37,
+     "operating_margin_pct": 4.47
+    },
+    "vs_market_median": {
+     "부채비율": "77.31% — 같은 시장 중앙값 96.43%보다 낮음",
+     "유동비율": "157.59% — 같은 시장 중앙값 135.37%보다 높음"
+    },
+    "fields": "금액은 이미 조·억 원으로 적은 글이니 그대로 옮긴다. quarters 의 값은 그 석 달, years 는 그해 누적. yoy_pct 는 같은 보고서가 적은 전년 같은 기간 값과 견준 증감률(%). rcept_no 는 그 값이 실린 보고서. 다음 분기 보고서는 분기 말에서 45일 안, 사업보고서는 90일 안에 나온다.",
+    "basis_note": "연결 재무제표 기준입니다. 별도 기준은 basis=OFS 로 다시 부르세요"
+   }
+  },
+  {
+   "tool": "show_on_graph",
+   "input": {
+    "highlight": [
+     1841,
+     2254
+    ],
+    "views": [
+     {
+      "kind": "compare",
+      "company_id": 1841,
+      "other_company_id": 2254,
+      "as_of": "2026-11-18"
+     },
+     {
+      "kind": "financials",
+      "company_id": 1841,
+      "as_of": "2026-11-18"
+     }
+    ]
+   },
+   "result": {
+    "shown": true,
+    "highlight": [
+     {
+      "company_id": 1841,
+      "name": "NAVER",
+      "stock_code": "035420",
+      "market": "유가증권",
+      "group": "네이버"
+     },
+     {
+      "company_id": 2254,
+      "name": "카카오",
+      "stock_code": "035720",
+      "market": "유가증권",
+      "group": "카카오"
+     }
+    ],
+    "also": 0,
+    "note": "화면에 표시했습니다. 이어서 답을 쓰세요. 화면에 표시했다는 말은 답에 적지 않아도 됩니다. 카드에 나온 값을 답에서 다시 표로 늘어놓지 말고 요점과 해석만 적으세요",
+    "views": [
+     {
+      "shown": "NAVER ↔ 카카오 실적 비교",
+      "summary": "NAVER 매출 3조 4,724억 원, 영업이익률 13.0%; 카카오 매출 2조 868억 원, 영업이익률 11.51%",
+      "notes": [
+       "2026 3분기 석 달 값입니다. 부채비율은 각 회사의 가장 최근 기말 값입니다."
+      ]
+     },
+     {
+      "shown": "NAVER 실적 추이",
+      "summary": "2026 3분기 매출 3조 4,724억 원, 영업이익 4,513억 원, 영업이익 전년 동기 대비 -20.9%",
+      "notes": [
+       "연결 재무제표 기준, 금액 단위 억원. 정기보고서의 주요계정입니다.",
+       "4분기는 공시되지 않아 연간 값에서 3분기 누적을 빼서 계산했습니다."
+      ]
+     }
+    ],
+    "_views": [
+     {
+      "kind": "compare",
+      "title": "NAVER ↔ 카카오 실적 비교",
+      "company": {
+       "id": 1841,
+       "name": "NAVER"
+      },
+      "as_of": "2026-11-18",
+      "period": "2026 3분기",
+      "rows": [
+       {
+        "id": 1841,
+        "name": "NAVER",
+        "basis": "연결",
+        "unit": "억원",
+        "revenue": 34723.6,
+        "operating_income": 4513.1,
+        "net_income": 4024.5,
+        "operating_margin_pct": 13.0,
+        "revenue_yoy_pct": 10.65,
+        "operating_income_yoy_pct": -20.91,
+        "debt_ratio_pct": 43.74,
+        "balance_date": "2026-09-30",
+        "trend": [
+         {
+          "period": "2025 4분기",
+          "revenue": 31950.8,
+          "operating_income": 6106.4
+         },
+         {
+          "period": "2026 1분기",
+          "revenue": 32410.6,
+          "operating_income": 5417.6
+         },
+         {
+          "period": "2026 2분기",
+          "revenue": 33887.6,
+          "operating_income": 5203.1
+         },
+         {
+          "period": "2026 3분기",
+          "revenue": 34723.6,
+          "operating_income": 4513.1
+         }
+        ]
+       },
+       {
+        "id": 2254,
+        "name": "카카오",
+        "basis": "연결",
+        "unit": "억원",
+        "revenue": 20867.6,
+        "operating_income": 2402.8,
+        "net_income": 1776.8,
+        "operating_margin_pct": 11.51,
+        "revenue_yoy_pct": 6.35,
+        "operating_income_yoy_pct": 7.37,
+        "debt_ratio_pct": 77.31,
+        "balance_date": "2026-09-30",
+        "trend": [
+         {
+          "period": "2025 3분기",
+          "revenue": 20865.8,
+          "operating_income": 2080.5
+         },
+         {
+          "period": "2026 1분기",
+          "revenue": 19420.8,
+          "operating_income": 2114.0
+         },
+         {
+          "period": "2026 2분기",
+          "revenue": 20984.6,
+          "operating_income": 2770.2
+         },
+         {
+          "period": "2026 3분기",
+          "revenue": 20867.6,
+          "operating_income": 2402.8
+         }
+        ]
+       }
+      ],
+      "to": {
+       "id": 2254,
+       "name": "카카오"
+      },
+      "sources": [
+       "20250318000645",
+       "20241114001252",
+       "20250515001302",
+       "20250814002281",
+       "20251114001436",
+       "20260313001021",
+       "20260515001511",
+       "20260814002266",
+       "20261113001140",
+       "20250324000901",
+       "20241226000456",
+       "20250514001239",
+       "20250814003953",
+       "20251114002572",
+       "20260318001423",
+       "20260515001802",
+       "20260819000055",
+       "20261113001344"
+      ],
+      "notes": [
+       "2026 3분기 석 달 값입니다. 부채비율은 각 회사의 가장 최근 기말 값입니다."
+      ],
+      "summary": "NAVER 매출 3조 4,724억 원, 영업이익률 13.0%; 카카오 매출 2조 868억 원, 영업이익률 11.51%",
+      "spec": {
+       "as_of": "2026-11-18",
+       "company_id": 1841,
+       "kind": "compare",
+       "other_company_id": 2254
+      }
+     },
+     {
+      "kind": "financials",
+      "title": "NAVER 실적 추이",
+      "company": {
+       "id": 1841,
+       "name": "NAVER"
+      },
+      "as_of": "2026-11-18",
+      "unit": "억원",
+      "basis": "연결",
+      "quarters": [
+       {
+        "period": "2024 4분기",
+        "fiscal_year": 2024,
+        "quarter": 4,
+        "end": "2024-12-31",
+        "rcept_no": [
+         "20250318000645",
+         "20241114001252"
+        ],
+        "computed": "4분기는 공시되지 않아 사업보고서의 연간 값에서 3분기보고서의 누적 값을 뺐습니다",
+        "revenue": 28856.2,
+        "revenue_yoy_pct": 13.74,
+        "operating_income": 5420.2,
+        "operating_income_yoy_pct": 33.67,
+        "net_income": 5140.4,
+        "net_income_yoy_pct": 72.24,
+        "operating_margin_pct": 18.78
+       },
+       {
+        "period": "2025 1분기",
+        "fiscal_year": 2025,
+        "quarter": 1,
+        "end": "2025-03-31",
+        "rcept_no": [
+         "20250515001302"
+        ],
+        "revenue": 27867.8,
+        "revenue_yoy_pct": 10.32,
+        "operating_income": 5053.0,
+        "operating_income_yoy_pct": 15.03,
+        "net_income": 4236.6,
+        "net_income_yoy_pct": -23.77,
+        "operating_margin_pct": 18.13
+       },
+       {
+        "period": "2025 2분기",
+        "fiscal_year": 2025,
+        "quarter": 2,
+        "end": "2025-06-30",
+        "rcept_no": [
+         "20250814002281"
+        ],
+        "revenue": 29150.9,
+        "revenue_yoy_pct": 11.67,
+        "operating_income": 5215.5,
+        "operating_income_yoy_pct": 10.34,
+        "net_income": 4973.6,
+        "net_income_yoy_pct": 49.78,
+        "operating_margin_pct": 17.89
+       },
+       {
+        "period": "2025 3분기",
+        "fiscal_year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "rcept_no": [
+         "20251114001436"
+        ],
+        "revenue": 31380.5,
+        "revenue_yoy_pct": 15.56,
+        "operating_income": 5706.5,
+        "operating_income_yoy_pct": 8.64,
+        "net_income": 7347.2,
+        "net_income_yoy_pct": 38.61,
+        "operating_margin_pct": 18.18
+       },
+       {
+        "period": "2025 4분기",
+        "fiscal_year": 2025,
+        "quarter": 4,
+        "end": "2025-12-31",
+        "rcept_no": [
+         "20260313001021",
+         "20251114001436"
+        ],
+        "computed": "4분기는 공시되지 않아 사업보고서의 연간 값에서 3분기보고서의 누적 값을 뺐습니다",
+        "revenue": 31950.8,
+        "revenue_yoy_pct": 10.72,
+        "operating_income": 6106.4,
+        "operating_income_yoy_pct": 12.66,
+        "net_income": 1630.0,
+        "net_income_yoy_pct": -68.29,
+        "operating_margin_pct": 19.11
+       },
+       {
+        "period": "2026 1분기",
+        "fiscal_year": 2026,
+        "quarter": 1,
+        "end": "2026-03-31",
+        "rcept_no": [
+         "20260515001511"
+        ],
+        "revenue": 32410.6,
+        "revenue_yoy_pct": 16.3,
+        "operating_income": 5417.6,
+        "operating_income_yoy_pct": 7.21,
+        "net_income": 2910.2,
+        "net_income_yoy_pct": -31.31,
+        "operating_margin_pct": 16.72
+       },
+       {
+        "period": "2026 2분기",
+        "fiscal_year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "rcept_no": [
+         "20260814002266"
+        ],
+        "revenue": 33887.6,
+        "revenue_yoy_pct": 16.25,
+        "operating_income": 5203.1,
+        "operating_income_yoy_pct": -0.24,
+        "net_income": 7042.7,
+        "net_income_yoy_pct": 41.6,
+        "operating_margin_pct": 15.35
+       },
+       {
+        "period": "2026 3분기",
+        "fiscal_year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "rcept_no": [
+         "20261113001140"
+        ],
+        "revenue": 34723.6,
+        "revenue_yoy_pct": 10.65,
+        "operating_income": 4513.1,
+        "operating_income_yoy_pct": -20.91,
+        "net_income": 4024.5,
+        "net_income_yoy_pct": -45.22,
+        "operating_margin_pct": 13.0
+       }
+      ],
+      "years": [
+       {
+        "period": "2022 연간",
+        "fiscal_year": 2022,
+        "through": "annual",
+        "rcept_no": [
+         "20230314001049"
+        ],
+        "revenue": 82200.8,
+        "revenue_yoy_pct": 20.57,
+        "operating_income": 13046.6,
+        "operating_income_yoy_pct": -1.57,
+        "net_income": 6731.8,
+        "net_income_yoy_pct": -95.91,
+        "operating_margin_pct": 15.87,
+        "net_margin_pct": 8.19
+       },
+       {
+        "period": "2023 연간",
+        "fiscal_year": 2023,
+        "through": "annual",
+        "rcept_no": [
+         "20240318000844"
+        ],
+        "revenue": 96706.4,
+        "revenue_yoy_pct": 17.65,
+        "operating_income": 14888.2,
+        "operating_income_yoy_pct": 14.12,
+        "net_income": 9850.2,
+        "net_income_yoy_pct": 46.32,
+        "operating_margin_pct": 15.4,
+        "net_margin_pct": 10.19
+       },
+       {
+        "period": "2024 연간",
+        "fiscal_year": 2024,
+        "through": "annual",
+        "rcept_no": [
+         "20250318000645"
+        ],
+        "revenue": 107377.2,
+        "revenue_yoy_pct": 11.03,
+        "operating_income": 19792.6,
+        "operating_income_yoy_pct": 32.94,
+        "net_income": 19319.8,
+        "net_income_yoy_pct": 96.14,
+        "operating_margin_pct": 18.43,
+        "net_margin_pct": 17.99
+       },
+       {
+        "period": "2025 연간",
+        "fiscal_year": 2025,
+        "through": "annual",
+        "rcept_no": [
+         "20260313001021"
+        ],
+        "revenue": 120350.1,
+        "revenue_yoy_pct": 12.08,
+        "operating_income": 22081.4,
+        "operating_income_yoy_pct": 11.56,
+        "net_income": 18187.5,
+        "net_income_yoy_pct": -5.86,
+        "operating_margin_pct": 18.35,
+        "net_margin_pct": 15.11
+       },
+       {
+        "period": "2026 3분기 누적",
+        "fiscal_year": 2026,
+        "through": "q3",
+        "rcept_no": [
+         "20261113001140"
+        ],
+        "revenue": 101021.8,
+        "revenue_yoy_pct": 14.28,
+        "operating_income": 15133.7,
+        "operating_income_yoy_pct": -5.27,
+        "net_income": 13977.5,
+        "net_income_yoy_pct": -15.58,
+        "operating_margin_pct": 14.98,
+        "net_margin_pct": 13.84
+       }
+      ],
+      "sources": [
+       "20250318000645",
+       "20241114001252",
+       "20250515001302",
+       "20250814002281",
+       "20251114001436",
+       "20260313001021",
+       "20260515001511",
+       "20260814002266",
+       "20261113001140"
+      ],
+      "notes": [
+       "연결 재무제표 기준, 금액 단위 억원. 정기보고서의 주요계정입니다.",
+       "4분기는 공시되지 않아 연간 값에서 3분기 누적을 빼서 계산했습니다."
+      ],
+      "summary": "2026 3분기 매출 3조 4,724억 원, 영업이익 4,513억 원, 영업이익 전년 동기 대비 -20.9%",
+      "spec": {
+       "as_of": "2026-11-18",
+       "company_id": 1841,
+       "kind": "financials"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

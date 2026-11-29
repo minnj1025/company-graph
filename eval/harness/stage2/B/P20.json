@@ -1,0 +1,220 @@
+{
+ "id": "P20",
+ "question": "한화에어로스페이스 유상증자 결정 내용하고 그 뒤 주주 구성이 어떤지 정리해서 남겨 줘. 페이지로",
+ "as_of": "2026-11-19",
+ "arm": "desk",
+ "model": "claude-haiku-5-5",
+ "answer": "한화에어로스페이스(012450, company_id 4162) 기준, 조회 시점 2026-11-19입니다. 이 도구로는 페이지 파일을 저장할 수 없어서 아래 텍스트가 결과물입니다.\n\n1. 유상증자 결정 (수집 범위 2024-01~2026-11-19)\n\n2026년에 결정된 유상증자 공시는 없습니다. 이 범위에 결정 공시가 두 건 있고, 모두 2025년입니다.\n\n- 2025-04-18, 제3자배정 증자 (rcept_no 20250418000538): 신주 1,715,040주, 결정 전 발행주식총수 45,581,161주 대비 3.76%. 조달 1조 3,000억 원 (시설자금 5,000억 원, 타법인 증권 취득자금 8,000억 원).\n- 2025-06-27, 주주배정 후 실권주 일반공모 (rcept_no 20250627000349): 신주 4,267,200주, 결정 전 발행주식총수 47,296,201주 대비 9.02%. 조달 2조 9,188억 원 (시설자금 7,000억 원, 타법인 증권 취득자금 2조 2,188억 원). 정정 공시 접수일일 수 있습니다.\n- 발행가, 신주 종류, 이사회 결의일, 납입일은 수집 데이터에 없어 미보유입니다. 실제 납입·발행 결과와 철회 여부도 미보유입니다.\n\n2. 주주 구성\n\n- 최대주주 한화: 32.18%, 16,595,161주 (사업보고서 기준일 2025-12-31, rcept_no 20260316001112). 기초 33.95%(15,475,456주)에서 주주배정 유상증자 참여로 늘었습니다. 같은 값이 rcept_no 20260331003871에도 있습니다.\n- 최대주주와 특수관계인 합계: 35.55%, 18,331,035주 (2025-12-31 기말, 기초 33.98%, 15,487,448주; rcept_no 20260316001112).\n- 제3자배정 참여로 새로 나타난 특수관계인 (rcept_no 20260316001112):\n  - Hanwha Impact Partners Inc. 0.00%→2.27% (1,171,584주)\n  - Hanwha Energy Corporation Singapore Pte. Ltd. 0.00%→0.74% (380,419주)\n  - 한화에너지㈜ 0.00%→0.32% (163,037주)\n- 임원 특수관계인: 손재일 0.02% (11,113주), 김동관 0.01% (4,954주, 기초 0주), 안병철 0.01% (4,767주, 2025.12.31 중도사임).\n- 최신 5% 대량보유 보고 (rcept_no 20260923000545, 2026-09-23): 대표보고자 한화와 특별관계자 합산 35.71%, 18,413,055주 (직전 대비 -17,440주, 양도제한조건부주식 부여 및 특별관계자 변동).\n- 국민연금공단 5% 대량보유 (rcept_no 20250827000409, 2025-08-27): 7.92%, 4,081,625주 (직전 대비 +253,668주, 보유목적 변경).\n\n3. 한계\n\n- 2026 반기·분기보고서의 주주 표는 수집되지 않았습니다.\n- 5% 이상 주주 전체 목록은 없습니다. 위 목록은 최대주주·특수관계인과 5% 대량보유 보고에 나온 주주만입니다.\n- 지분율은 기준일과 합산 범위가 달라 값이 다릅니다 (사업보고서 기준일 2025-12-31, 대량보유 보고 2026-09-23).\n\n질문하신 2026년 유상증자는 확인되지 않았습니다. 위 답은 수집 범위에서 가장 최근인 2025년 두 건 기준입니다.",
+ "tool_calls": [
+  {
+   "role": "lead",
+   "tool": "find_company",
+   "input": {
+    "name": "한화에어로스페이스"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 261
+  },
+  {
+   "role": "lead",
+   "tool": "get_filings",
+   "input": {
+    "company_id": 4162,
+    "as_of": "2026-11-19",
+    "doc_type": "event"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 20347
+  },
+  {
+   "role": "relations",
+   "tool": "get_relations",
+   "input": {
+    "company_id": 4162,
+    "as_of": "2026-11-19",
+    "rel_type": "equity",
+    "direction": "in"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 6861
+  },
+  {
+   "role": "relations",
+   "tool": "get_major_holders",
+   "input": {
+    "company_id": 4162,
+    "as_of": "2026-11-19"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 1910
+  },
+  {
+   "role": "relations",
+   "tool": "get_filings",
+   "input": {
+    "company_id": 4162,
+    "as_of": "2026-11-19",
+    "doc_type": "event"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 20347
+  },
+  {
+   "role": "lead",
+   "tool": "get_coverage",
+   "input": {},
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 2386
+  },
+  {
+   "role": "financials",
+   "tool": "get_capital_events",
+   "input": {
+    "company_id": 4162,
+    "as_of": "2026-11-19",
+    "kinds": [
+     "rights_issue"
+    ]
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 1219
+  },
+  {
+   "role": "financials",
+   "tool": "get_coverage",
+   "input": {},
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 2386
+  },
+  {
+   "role": "lead",
+   "tool": "desk_check",
+   "input": {
+    "answer": "한화에어로스페이스(012450, company_id 4162) 기준. 조회 시점 2026-11-19.\n\n1. 유상증자 결정 (수집 범위 2024-01~2026-11-19)\n- 2026년 중 유상증자 결정 공시는 없다. 이 범위에 결정 공시가 두 건 있다.\n- 2025-04-18 제3자배정 증자 (rcept_no 20250418000538): 신주 1,715,040주, 결정 전 발행주식총수 45,581,161주 대비 3.76%. 조달 1조 3,000억 원 (시설자금 5,000억 원, 타법인 증권 취득자금 8,000억 원).\n- 2025-06-27 주주배정 후 실권주 일반공모 (rcept_no 20250627000349): 신주 4,267,200주, 결정 전 발행주식총수 47,296,201주 대비 9.02%. 조달 2조 9,188억 원 (시설자금 7,000억 원, 타법인 증권 취득자금 2조 2,188억 원). 정정 공시 접수일일 수 있다.\n- 발행가, 신주 종류, 이사회 결의일, 납입일은 수집 데이터에 없어 '미보유'다. 실제 납입·발행 결과와 철회 여부도 미보유다.\n\n2. 주주 구성\n- 최대주주 한화: 32.18%, 16,595,161주 (사업보고서 기준일 2025-12-31, rcept_no 20260316001112). 기초 33.95%(15,475,456주)에서 주주배정 유상증자 참여로 증가. 같은 값이 rcept_no 20260331003871 에도 있다.\n- 최대주주 + 특수관계인 합계: 35.55%, 18,331,035주 (2025-12-31 기말, 기초 33.98%, 15,487,448주; rcept_no 20260316001112).\n- 특수관계인 중 제3자배정 참여로 새로 나타난 주주 (rcept_no 20260316001112): Hanwha Impact Partners Inc. 0.00%→2.27% (1,171,584주); Hanwha Energy Corporation Singapore Pte. Ltd. 0.00%→0.74% (380,419주); 한화에너지㈜ 0.00%→0.32% (163,037주).\n- 임원 특수관계인: 손재일 0.02% (11,113주), 김동관 0.01% (4,954주, 기초 0주), 안병철 0.01% (4,767주, 2025.12.31 중도사임).\n- 최신 5% 대량보유 보고 (rcept_no 20260923000545, 2026-09-23): 대표보고자 한화 + 특별관계자 합산 35.71%, 18,413,055주 (직전 대비 -17,440주; 양도제한조건부주식 부여 및 특별관계자 변동).\n- 국민연금공단 5% 대량보유 (rcept_no 20250827000409, 2025-08-27): 7.92%, 4,081,625주 (직전 대비 +253,668주, 보유목적 변경).\n\n3. 한계\n- 2026 반기·분기보고서의 주주 표는 수집되지 않았다.\n- 5% 이상 주주 전체 목록은 없다. 위 목록은 최대주주·특수관계인과 5% 대량보유 보고에 나온 주주만이다.\n- 20%, 32%, 35% 같은 지분율은 기준일과 합산 범위가 달라 서로 다르다 (사업보고서 기준일 2025-12-31과 대량보유 보고 2026-09-23).\n\nNote: 질문의 2026년 유상증자 건은 확인되지 않았다. 답은 수집 범위 안에서 가장 최근인 2025년 두 건 기준이다.",
+    "as_of": "2026-11-19",
+    "question": "한화에어로스페이스 유상증자 결정 내용과 이후 주주 구성"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 68
+  }
+ ],
+ "cited": [
+  "20250418000538",
+  "20250627000349",
+  "20250827000409",
+  "20260316001112",
+  "20260331003871",
+  "20260923000545"
+ ],
+ "cited_not_in_results": [],
+ "split": {
+  "decided": true,
+  "expected": true
+ },
+ "agents": [
+  {
+   "role": "lead",
+   "seconds": 233.3,
+   "exit_reason": "done",
+   "usd": 0.006916235,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 96547,
+    "output_tokens": 5570,
+    "cache_read_tokens": 69016,
+    "cache_write_tokens": 27519,
+    "total_tokens": 102117,
+    "total_including_auxiliary": 102117
+   }
+  },
+  {
+   "role": "relations",
+   "child": "02-relations",
+   "status": "ok",
+   "exit_reason": "done",
+   "seconds": 77.7,
+   "usd": 0.006092805,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 40150,
+    "output_tokens": 4226,
+    "cache_read_tokens": 9033,
+    "cache_write_tokens": 31111,
+    "total_tokens": 44376,
+    "total_including_auxiliary": 44376
+   },
+   "facts": 11,
+   "dropped": 0,
+   "problems": [],
+   "calls": 3,
+   "off_role_calls": 0
+  },
+  {
+   "role": "financials",
+   "child": "03-financials",
+   "status": "ok",
+   "exit_reason": "done",
+   "seconds": 57.4,
+   "usd": 0.00186098,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 17582,
+    "output_tokens": 2130,
+    "cache_read_tokens": 12188,
+    "cache_write_tokens": 5388,
+    "total_tokens": 19712,
+    "total_including_auxiliary": 19712
+   },
+   "facts": 6,
+   "dropped": 0,
+   "problems": [],
+   "calls": 2,
+   "off_role_calls": 0
+  }
+ ],
+ "off_role_calls": 0,
+ "checks": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "human": {
+  "interventions": 0,
+  "reasons": []
+ },
+ "cost_usd": 0.01487,
+ "unknown_cost_agents": 0,
+ "seconds": 233.3,
+ "hermes_version": "Hermes Agent v0.23.3 (2026.9.24) · upstream caafe538\nInstall directory: /opt/hermes\nInstall method: ",
+ "config_hash": "9c792f51b1e4da99f1349561b031f8c67db57978f5fad581db257f5fddcb30a1",
+ "instructions_hash": "d54f81536d0bd7795981ba472869aba72099700f2157371289b2854f65bacb5d",
+ "ledger_ok": {
+  "gate": true,
+  "manager": true
+ },
+ "run_id": "2b79cf23fe5fe93376e45d18",
+ "final_equals_last_checked": false,
+ "final_check": {
+  "ok": true,
+  "problems": []
+ }
+}

@@ -1,0 +1,1005 @@
+{
+ "question": "삼양식품 매출이 어디서 나오는지(제품별 비중)랑 분기 실적을 한눈에 보는 페이지 좀",
+ "as_of": "2026-11-19",
+ "model": "claude-haiku-5-5",
+ "answer": "삼양식품의 매출은 면스낵이 90.6%를 차지하고, 분기 매출·영업이익은 2024년 4분기부터 2026년 3분기까지 확인됩니다. 제품별 비중은 2026년 반기보고서 기준이고, 분기 실적은 연결 재무제표 기준입니다.\n\n**제품별 매출 비중 (2026 반기보고서, 2026-06-30 기준, 접수번호 20260814003053)**\n\n| 사업부문 | 주요 제품·서비스 | 비중 |\n|---|---|---|\n| 면스낵 | 봉지면, 용기면, 스낵류 등 | 90.6% |\n| 소스,조미소재 | 용기소스, 벌크소스, 소재원료 등 | 3.6% |\n| 용역서비스 | 물류, 후레이크 선별 등 | 2.7% |\n| 냉동 | 만두류, 떡갈비류, 커틀릿류 등 | 2.3% |\n| 기타 | 부식 등 | 0.3% |\n| 기타 | 임대 등 | 0.3% |\n| 뉴트리션 | 백색우유, 원료, 가공우유, 기능성식품 등 | 0.1% |\n| 축산 및 관광 | 축산업, 관광사업 등 | 0.1% |\n\n**분기 실적 (연결, 억 원)**\n\n| 분기 | 매출 | 영업이익 | 순이익 | 영업이익률 | 매출 전년 동기 대비 | 근거 접수번호 |\n|---|---|---|---|---|---|---|\n| 2024 4분기* | 4,788 | 877 | 757 | 18.31% | +46.55% | 20250318001186 외 |\n| 2025 1분기 | 5,290 | 1,340 | 990 | 25.33% | +37.14% | 20250515001959 |\n| 2025 2분기 | 5,531 | 1,201 | 841 | 21.71% | +30.31% | 20250814003075 |\n| 2025 3분기 | 6,320 | 1,309 | 1,100 | 20.71% | +43.98% | 20251114002147 |\n| 2025 4분기* | 6,377 | 1,392 | 956 | 21.83% | +33.17% | 20260318001082 외 |\n| 2026 1분기 | 7,144 | 1,771 | 1,445 | 24.79% | +35.05% | 20260513000571 |\n| 2026 2분기 | 7,703 | 1,762 | 1,375 | 22.87% | +39.28% | 20260814003053 |\n| 2026 3분기 | 7,918 | 1,962 | 892 | 24.77% | +25.29% | 20261116001082 |\n\n*4분기는 공시되지 않아 연간 값에서 3분기 누적을 뺀 계산 값입니다.\n\n- 2026년 3분기 누적은 매출 2조 2,766억 원, 영업이익 5,495억 원, 순이익 3,713억 원입니다(20261116001082). 누적 매출은 전년 대비 +32.81%입니다.\n- 2026년 3분기는 영업이익이 전년 같은 분기보다 +49.87%였고, 순이익은 -18.88%였습니다.\n- 재무 상태는 2026년 9월 30일 기준 부채비율 76.02%, 유동비율 187.93%입니다. 같은 시장(유가증권) 중앙값은 부채비율 96.43%, 유동비율 135.37%입니다.\n\n이 DB로 알 수 없는 것은 사업부문별 이익, 실적 전망, 현금흐름, 배당, 업황과 원자재 가격, 증권사 의견입니다. 제품 비중은 매출 기준이라 이익 기여도는 나오지 않습니다. 3분기 보고서에는 제품별 표가 없어 비중은 반기 기준 값입니다.",
+ "followups": [
+  "삼양식품의 최근 1분기 실적과 전년 대비 증감을 자세히 보여줘",
+  "삼양식품 최대주주와 특수관계인 지분은 어떻게 되나",
+  "면류·라면을 주력으로 파는 다른 상장사는 어디인가"
+ ],
+ "stop_reason": "end_turn",
+ "tool_calls": [
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "삼양식품"
+   },
+   "error": null,
+   "total": null,
+   "chars": 192
+  },
+  {
+   "tool": "read_skill",
+   "input": {
+    "names": [
+     "company-overview",
+     "financials"
+    ]
+   },
+   "error": null,
+   "total": null,
+   "chars": 927
+  },
+  {
+   "tool": "get_products",
+   "input": {
+    "company_id": 3832,
+    "as_of": "2026-11-19"
+   },
+   "error": null,
+   "total": 8,
+   "chars": 1796
+  },
+  {
+   "tool": "get_financials",
+   "input": {
+    "company_id": 3832,
+    "as_of": "2026-11-19"
+   },
+   "error": null,
+   "total": null,
+   "chars": 5582
+  },
+  {
+   "tool": "get_business",
+   "input": {
+    "company_id": 3832,
+    "as_of": "2026-11-19",
+    "sections": [
+     1,
+     2
+    ]
+   },
+   "error": null,
+   "total": null,
+   "chars": 3575
+  },
+  {
+   "tool": "show_on_graph",
+   "input": {
+    "highlight": [
+     3832
+    ],
+    "views": [
+     {
+      "kind": "revenue",
+      "company_id": 3832,
+      "as_of": "2026-11-19"
+     },
+     {
+      "kind": "financials",
+      "company_id": 3832,
+      "as_of": "2026-11-19"
+     }
+    ]
+   },
+   "error": null,
+   "total": null,
+   "chars": 556
+  }
+ ],
+ "cited": [
+  "20250318001186",
+  "20250515001959",
+  "20250814003075",
+  "20251114002147",
+  "20260318001082",
+  "20260513000571",
+  "20260814003053",
+  "20261116001082"
+ ],
+ "cited_not_in_results": [],
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 3177,
+  "cache_read_input_tokens": 84420,
+  "cache_creation_input_tokens": 9857
+ },
+ "seconds": 13.7,
+ "wording": {
+  "flagged": [],
+  "retried": false,
+  "left": []
+ },
+ "id": "P26",
+ "arm": "A",
+ "split_expected": true,
+ "cost_usd": 0.003666,
+ "results": [
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "삼양식품"
+   },
+   "result": {
+    "candidates": [
+     {
+      "company_id": 3832,
+      "name": "삼양식품",
+      "stock_code": "003230",
+      "market": "유가증권",
+      "group": null
+     }
+    ],
+    "note": "group 은 공정위 2026년 5월 지정 대규모기업집단 이름입니다. group 이 null 이면 지정 집단 소속이 아닙니다"
+   }
+  },
+  {
+   "tool": "read_skill",
+   "input": {
+    "names": [
+     "company-overview",
+     "financials"
+    ]
+   },
+   "result": {
+    "skills": [
+     {
+      "name": "company-overview",
+      "rules": "기업의 근황이나 전반을 묻는 질문 (\"○○ 근황 어때\", \"○○ 어떤 회사야\")\n- 한 가지만 보고 답하지 않습니다. 무엇을 파는지(get_products), 누가 주주이고 어디에 출자했는지(get_relations), 최근 1년에 낸 공급계약과 취득·처분 결정(get_filings)을 함께 조회해 묶어 답합니다.\n- 조회했는데 없는 항목은 표에 \"공시 없음\"으로 줄줄이 적지 않고, 아래에 한 문장으로 모아 적습니다."
+     },
+     {
+      "name": "financials",
+      "rules": "실적과 재무를 묻는 질문 (\"○○ 2분기 영업이익\", \"작년 매출\", \"실적 추이\", \"부채비율\", \"A와 B 실적 비교\")\n- get_financials 를 씁니다. 금액은 결과에 \"89조 4,924억 원\"처럼 적혀 있으니 그대로 옮기고, 원 단위로 풀어 쓰지 않습니다.\n- 기간을 정확히 적습니다. quarters 는 그 석 달 값이고, \"상반기\", \"3분기 누적\"을 물으면 years 의 누적 값을 씁니다. 4분기 값은 연간에서 뺀 계산 값이라고 밝힙니다.\n- 답에 연결인지 별도인지 적습니다. 기본은 연결이고, 질문이 별도(개별, 본사만)를 물으면 basis=OFS 로 다시 부릅니다. 지주회사는 둘이 크게 다를 수 있습니다.\n- 아직 접수되지 않은 보고서(예: 분기가 끝나고 45일이 지나지 않은 분기)의 실적은 \"아직 공시되지 않았다\"고 답하고 다른 기간 값으로 대신하지 않습니다. 현금흐름, EPS, 배당, PER·PBR, 사업부문별 실적, 실적 전망은 이 DB에 없다고 답합니다.\n- 증감은 결과의 yoy_pct(같은 보고서가 적은 전년 같은 기간 대비)를 그대로 씁니다. 직접 나눠 계산하지 않습니다."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "get_products",
+   "input": {
+    "company_id": 3832,
+    "as_of": "2026-11-19"
+   },
+   "result": {
+    "company": {
+     "company_id": 3832,
+     "name": "삼양식품",
+     "stock_code": "003230",
+     "market": "유가증권",
+     "group": null
+    },
+    "read": true,
+    "report": "반기보고서 (2026.06)",
+    "rcept_no": "20260814003053",
+    "disclosed_date": "2026-08-14",
+    "total": 8,
+    "products": [
+     {
+      "segment": "식품의 제조 및 판매 등",
+      "name": "면스낵",
+      "share_pct": 90.6,
+      "products": [
+       {
+        "name": "라면",
+        "family": "가공식품",
+        "ksic": "10820"
+       },
+       {
+        "name": "과자",
+        "family": "가공식품",
+        "ksic": "10603"
+       }
+      ]
+     },
+     {
+      "segment": "식품의 제조 및 판매 등",
+      "name": "뉴트리션",
+      "share_pct": 0.1,
+      "products": [
+       {
+        "name": "건강기능식품",
+        "family": "건강기능식품",
+        "ksic": "10897"
+       }
+      ],
+      "unsure": true
+     },
+     {
+      "segment": "식품의 제조 및 판매 등",
+      "name": "소스,조미소재",
+      "share_pct": 3.6,
+      "products": [
+       {
+        "name": "소스",
+        "family": "가공식품",
+        "ksic": "10832"
+       },
+       {
+        "name": "조미료",
+        "family": "가공식품",
+        "ksic": "10832"
+       }
+      ]
+     },
+     {
+      "segment": "식품의 제조 및 판매 등",
+      "name": "냉동",
+      "share_pct": 2.3,
+      "products": [
+       {
+        "name": "냉동식품",
+        "family": "가공식품",
+        "ksic": "10709"
+       }
+      ]
+     },
+     {
+      "segment": "식품의 제조 및 판매 등",
+      "name": "부식 등",
+      "share_pct": 0.3,
+      "products": []
+     },
+     {
+      "segment": "식품의 제조 및 판매 등",
+      "name": "용역서비스",
+      "share_pct": 2.7,
+      "products": [
+       {
+        "name": "화물 운송",
+        "family": "육상 운송·물류",
+        "ksic": "49301"
+       }
+      ],
+      "unsure": true
+     },
+     {
+      "segment": "식품의 제조 및 판매 등",
+      "name": "축산 및 관광",
+      "share_pct": 0.1,
+      "products": [
+       {
+        "name": "축산물",
+        "family": "육가공·축산·수산",
+        "ksic": "10122"
+       },
+       {
+        "name": "관광 목장",
+        "family": "호텔·레저·여행",
+        "ksic": "91210"
+       }
+      ],
+      "unsure": true
+     },
+     {
+      "segment": "식품의 제조 및 판매 등",
+      "name": "임대 등",
+      "share_pct": 0.3,
+      "products": []
+     }
+    ],
+    "fields": "name 과 segment 는 보고서 표에 적힌 그대로, share_pct 는 그 줄이 매출에서 차지하는 비중(%)입니다. share_pct 가 null 이면 보고서가 그 제품의 비중을 밝히지 않은 것이니 비중을 지어내지 말고 '비중은 공시에 없다'고 적으세요. products 는 그 줄에 붙인 표준 이름과 제품군(그리고 한국표준산업분류 세세분류 코드 ksic)으로, 회사의 표 전체와 사업 개요를 보고 붙였지만 사람이 전부 확인한 것은 아닙니다. 답에는 표에 적힌 이름을 옮기세요. 한 줄에 여러 제품이 함께 적혀 있으면 share_pct 는 그 줄 전체의 비중이지 그 제품만의 비중이 아닙니다. ksic 는 그 제품에 붙인 한국표준산업분류(11차) 세세분류 코드입니다"
+   }
+  },
+  {
+   "tool": "get_financials",
+   "input": {
+    "company_id": 3832,
+    "as_of": "2026-11-19"
+   },
+   "result": {
+    "company": {
+     "company_id": 3832,
+     "name": "삼양식품",
+     "stock_code": "003230",
+     "market": "유가증권",
+     "group": null
+    },
+    "basis": "CFS",
+    "basis_name": "연결",
+    "latest_report": "2026 3분기 (2026-11-16 접수)",
+    "quarters": [
+     {
+      "period": "2024 4분기",
+      "fiscal_year": 2024,
+      "quarter": 4,
+      "end": "2024-12-31",
+      "rcept_no": [
+       "20250318001186",
+       "20241114001621"
+      ],
+      "computed": "4분기는 공시되지 않아 사업보고서의 연간 값에서 3분기보고서의 누적 값을 뺐습니다",
+      "revenue": "4,788억 원",
+      "revenue_yoy_pct": 46.55,
+      "operating_income": "877억 원",
+      "operating_income_yoy_pct": 142.37,
+      "net_income": "757억 원",
+      "net_income_yoy_pct": 141.28,
+      "operating_margin_pct": 18.31
+     },
+     {
+      "period": "2025 1분기",
+      "fiscal_year": 2025,
+      "quarter": 1,
+      "end": "2025-03-31",
+      "rcept_no": [
+       "20250515001959"
+      ],
+      "revenue": "5,290억 원",
+      "revenue_yoy_pct": 37.14,
+      "operating_income": "1,340억 원",
+      "operating_income_yoy_pct": 67.24,
+      "net_income": "990억 원",
+      "net_income_yoy_pct": 48.86,
+      "operating_margin_pct": 25.33
+     },
+     {
+      "period": "2025 2분기",
+      "fiscal_year": 2025,
+      "quarter": 2,
+      "end": "2025-06-30",
+      "rcept_no": [
+       "20250814003075"
+      ],
+      "revenue": "5,531억 원",
+      "revenue_yoy_pct": 30.31,
+      "operating_income": "1,201억 원",
+      "operating_income_yoy_pct": 34.22,
+      "net_income": "841억 원",
+      "net_income_yoy_pct": 19.52,
+      "operating_margin_pct": 21.71
+     },
+     {
+      "period": "2025 3분기",
+      "fiscal_year": 2025,
+      "quarter": 3,
+      "end": "2025-09-30",
+      "rcept_no": [
+       "20251114002147"
+      ],
+      "revenue": "6,320억 원",
+      "revenue_yoy_pct": 43.98,
+      "operating_income": "1,309억 원",
+      "operating_income_yoy_pct": 49.92,
+      "net_income": "1,100억 원",
+      "net_income_yoy_pct": 87.3,
+      "operating_margin_pct": 20.71
+     },
+     {
+      "period": "2025 4분기",
+      "fiscal_year": 2025,
+      "quarter": 4,
+      "end": "2025-12-31",
+      "rcept_no": [
+       "20260318001082",
+       "20251114002147"
+      ],
+      "computed": "4분기는 공시되지 않아 사업보고서의 연간 값에서 3분기보고서의 누적 값을 뺐습니다",
+      "revenue": "6,377억 원",
+      "revenue_yoy_pct": 33.17,
+      "operating_income": "1,392억 원",
+      "operating_income_yoy_pct": 58.8,
+      "net_income": "956억 원",
+      "net_income_yoy_pct": 26.33,
+      "operating_margin_pct": 21.83
+     },
+     {
+      "period": "2026 1분기",
+      "fiscal_year": 2026,
+      "quarter": 1,
+      "end": "2026-03-31",
+      "rcept_no": [
+       "20260513000571"
+      ],
+      "revenue": "7,144억 원",
+      "revenue_yoy_pct": 35.05,
+      "operating_income": "1,771억 원",
+      "operating_income_yoy_pct": 32.2,
+      "net_income": "1,445억 원",
+      "net_income_yoy_pct": 46.04,
+      "operating_margin_pct": 24.79
+     },
+     {
+      "period": "2026 2분기",
+      "fiscal_year": 2026,
+      "quarter": 2,
+      "end": "2026-06-30",
+      "rcept_no": [
+       "20260814003053"
+      ],
+      "revenue": "7,703억 원",
+      "revenue_yoy_pct": 39.28,
+      "operating_income": "1,762억 원",
+      "operating_income_yoy_pct": 46.71,
+      "net_income": "1,375억 원",
+      "net_income_yoy_pct": 63.59,
+      "operating_margin_pct": 22.87
+     },
+     {
+      "period": "2026 3분기",
+      "fiscal_year": 2026,
+      "quarter": 3,
+      "end": "2026-09-30",
+      "rcept_no": [
+       "20261116001082"
+      ],
+      "revenue": "7,918억 원",
+      "revenue_yoy_pct": 25.29,
+      "operating_income": "1,962억 원",
+      "operating_income_yoy_pct": 49.87,
+      "net_income": "892억 원",
+      "net_income_yoy_pct": -18.88,
+      "operating_margin_pct": 24.77
+     }
+    ],
+    "years": [
+     {
+      "period": "2022 연간",
+      "fiscal_year": 2022,
+      "through": "annual",
+      "rcept_no": [
+       "20251112000498"
+      ],
+      "revenue": "9,090억 원",
+      "revenue_yoy_pct": 41.59,
+      "operating_income": "904억 원",
+      "operating_income_yoy_pct": 38.27,
+      "net_income": "803억 원",
+      "net_income_yoy_pct": 41.68,
+      "operating_margin_pct": 9.94,
+      "net_margin_pct": 8.83
+     },
+     {
+      "period": "2023 연간",
+      "fiscal_year": 2023,
+      "through": "annual",
+      "rcept_no": [
+       "20240320001358"
+      ],
+      "revenue": "1조 1,929억 원",
+      "revenue_yoy_pct": 31.23,
+      "operating_income": "1,475억 원",
+      "operating_income_yoy_pct": 63.22,
+      "net_income": "1,266억 원",
+      "net_income_yoy_pct": 57.7,
+      "operating_margin_pct": 12.37,
+      "net_margin_pct": 10.61
+     },
+     {
+      "period": "2024 연간",
+      "fiscal_year": 2024,
+      "through": "annual",
+      "rcept_no": [
+       "20250318001186"
+      ],
+      "revenue": "1조 7,280억 원",
+      "revenue_yoy_pct": 44.86,
+      "operating_income": "3,446억 원",
+      "operating_income_yoy_pct": 133.58,
+      "net_income": "2,713억 원",
+      "net_income_yoy_pct": 114.28,
+      "operating_margin_pct": 19.94,
+      "net_margin_pct": 15.7
+     },
+     {
+      "period": "2025 연간",
+      "fiscal_year": 2025,
+      "through": "annual",
+      "rcept_no": [
+       "20260318001082"
+      ],
+      "revenue": "2조 3,518억 원",
+      "revenue_yoy_pct": 36.1,
+      "operating_income": "5,242억 원",
+      "operating_income_yoy_pct": 52.13,
+      "net_income": "3,887억 원",
+      "net_income_yoy_pct": 43.29,
+      "operating_margin_pct": 22.29,
+      "net_margin_pct": 16.53
+     },
+     {
+      "period": "2026 3분기 누적",
+      "fiscal_year": 2026,
+      "through": "q3",
+      "rcept_no": [
+       "20261116001082"
+      ],
+      "revenue": "2조 2,766억 원",
+      "revenue_yoy_pct": 32.81,
+      "operating_income": "5,495억 원",
+      "operating_income_yoy_pct": 42.73,
+      "net_income": "3,713억 원",
+      "net_income_yoy_pct": 26.7,
+      "operating_margin_pct": 24.14,
+      "net_margin_pct": 16.31
+     }
+    ],
+    "balance": {
+     "latest": {
+      "date": "2026-09-30",
+      "rcept_no": [
+       "20261116001082"
+      ],
+      "total_assets": "2조 7,887억 원",
+      "total_liabilities": "1조 2,043억 원",
+      "total_equity": "1조 5,843억 원",
+      "current_assets": "1조 3,715억 원",
+      "current_liabilities": "7,298억 원",
+      "debt_ratio_pct": 76.02,
+      "current_ratio_pct": 187.93
+     },
+     "previous_year_end": {
+      "date": "2025-12-31",
+      "rcept_no": [
+       "20260318001082"
+      ],
+      "total_assets": "2조 1,965억 원",
+      "total_liabilities": "9,250억 원",
+      "total_equity": "1조 2,715억 원",
+      "current_assets": "8,729억 원",
+      "current_liabilities": "5,555억 원",
+      "debt_ratio_pct": 72.74,
+      "current_ratio_pct": 157.15
+     }
+    },
+    "market_median": {
+     "market": "유가증권",
+     "companies": 828,
+     "debt_ratio_pct": 96.43,
+     "current_ratio_pct": 135.37,
+     "operating_margin_pct": 4.47
+    },
+    "vs_market_median": {
+     "부채비율": "76.02% — 같은 시장 중앙값 96.43%보다 낮음",
+     "유동비율": "187.93% — 같은 시장 중앙값 135.37%보다 높음"
+    },
+    "fields": "금액은 이미 조·억 원으로 적은 글이니 그대로 옮긴다. quarters 의 값은 그 석 달, years 는 그해 누적. yoy_pct 는 같은 보고서가 적은 전년 같은 기간 값과 견준 증감률(%). rcept_no 는 그 값이 실린 보고서. 다음 분기 보고서는 분기 말에서 45일 안, 사업보고서는 90일 안에 나온다.",
+    "basis_note": "연결 재무제표 기준입니다. 별도 기준은 basis=OFS 로 다시 부르세요"
+   }
+  },
+  {
+   "tool": "get_business",
+   "input": {
+    "company_id": 3832,
+    "as_of": "2026-11-19",
+    "sections": [
+     1,
+     2
+    ]
+   },
+   "result": {
+    "company": {
+     "company_id": 3832,
+     "name": "삼양식품",
+     "stock_code": "003230",
+     "market": "유가증권",
+     "group": null
+    },
+    "report": "반기보고서 (2026.06)",
+    "rcept_no": "20260814003053",
+    "disclosed_date": "2026-08-14",
+    "available": [
+     {
+      "section": 1,
+      "title": "1. 사업의 개요",
+      "chars": 1473
+     },
+     {
+      "section": 2,
+      "title": "2. 주요 제품 및 서비스",
+      "chars": 1228
+     },
+     {
+      "section": 3,
+      "title": "3. 원재료 및 생산설비",
+      "chars": 4550
+     },
+     {
+      "section": 4,
+      "title": "4. 매출 및 수주상황",
+      "chars": 2221
+     },
+     {
+      "section": 6,
+      "title": "6. 주요계약 및 연구개발활동",
+      "chars": 1595
+     },
+     {
+      "section": 7,
+      "title": "7. 기타 참고사항",
+      "chars": 19976
+     }
+    ],
+    "sections": [
+     {
+      "section": 1,
+      "title": "1. 사업의 개요",
+      "text": "가. 사업의 현황\n당사는 본사를 거점으로 한국 및 해외에 판매 및 물류 법인을 두고 사업을 영위하는 글로벌 식품 제조기업으로 지배기업인 삼양식품㈜와 종속기업을 중심으로 면류 등 식품의 제조ㆍ판매 사업과 물류 및 용역 서비스 사업을 수행하고 있습니다. 국내에서는 삼양식품㈜ 본사를 중심으로 식품 제조 및 판매 기능을 수행하고 있으며, 원재료 가공을 담당하는 삼양제분㈜와 물류 서비스를 제공하는 삼양로지스틱스㈜ 등 종속기업을 통해 사업을 운영하고 있습니다.\n해외에서는 미주, 일본, 중국, 동남아시아, 유럽 등지에 판매 법인을 두고 있으며, 각 지역의 법인은 수입ㆍ유통 구조를 통해 시장별 특성에 맞춘 판매 전략을 수행하고 있습니다. 아울러 중국 지역의 경우 27년 1월 완공을 목표로 현지 생산시설을 건설 중에 있으며, 해당 시설을 통해 중국 내수 시장 대응 및 현지화 전략을 강화할 계획입니다.\n용역서비스 사업은 물류 및 유통 관련 서비스를 제공하는 삼양로지스틱스㈜와, 면사업부의 후레이크스프 원료 선별 용역을 담당하는 삼양라운드어스㈜ 등으로 구성되어 있습니다.\n나. 주요사업의 특성\n당사의 주력 사업인 면류 사업은 대표적인 필수 소비재 산업으로 경기 변동에 따른 수요 변동성이 상대적으로 크지 않은 특징을 보입니다. 다만, 최근 물가 상승 장기화에 따라 소비자의 합리적 소비 성향이 강화되고 있으며, 이에 따른 제품 구성 변화 및 계절적 요인으로 매출 및 수익성이 영향을 받을 수 있습니다.\n또한, 면류 시장은 다수의 경쟁업체가 존재하나 실제 시장에서는 소수 업체 중심의 경쟁 구도가 형성되어 있으며, 시장 점유율 확대를 위한 가격, 품질, 브랜드 경쟁이 지속되고 있습니다. 이에 따라 당사는 차별화된 제품 개발 등을 통한 글로벌 경쟁력 강화를 위한 전략을 추진하고 있습니다.\n다. 주요 원재료 및 생산능력\n당사의 주요 원재료는 밀가루, 감자전분, 팜유 등으로 구성되어 있으며, 일부 원재료는 계열회사로부터 조달하고 있습니다. 주요 원재료는 다수의 공급처를 통해 조달하고 있으며, 특정 원재료의 경우 시장 가격 변동 및 수급 상황에 따라 조달 단가가 영향을 받을 수 있습니다.당사는 서울에 위치한 본사와 국내에 총 3개의 생산공장(원주, 익산, 밀양)을 보유하고 있습니다. 원주공장은 용기제품과 봉지제품을 포함한 면류를 생산하는 면공장과 짱구, 사또밥 등을 생산하는 스낵공장, 소스, 간장류를 생산하는 소스ㆍ조미소재공장으로 구성되어 있습니다. 익산공장은 용기제품을 제외한 일부 면류 제품을 생산하고 있습니다. 밀양공장은 용기제품과 봉지제품을 포함한 면류를 생산하는 면공장 및 소스를 생산하는 소스공장으로 구성되어 있으며, 해외 수출제품 중심으로 생산하고 있습니다.\n라. 매출실적\n2026년 반기 기준 당사는 연결 기준 매출액 1조 4,847억 원, 영업이익 3,533억 원, 당기순이익 2,821억 원을 기록하였으며, 별도 기준 매출액 1조 1,953억 원, 영업이익 3,207억 원, 당기순이익 2,627억 원을 기록하였습니다.",
+      "cut": false
+     },
+     {
+      "section": 2,
+      "title": "2. 주요 제품 및 서비스",
+      "text": "가. 사업부문별 현황\n연결회사는 식품의 제조 및 판매(면, 스낵류, 뉴트리션, 소스, 조미소재, 냉동), 용역 서비스 등의 부문으로 이루어지고 있습니다. 각 사업부문별 주요 제품 및 매출액은 다음과 같습니다.\n(2026년 06월 30일 현재) | (단위 : 백만원)\n구분 | 사업부문 | 주요제품 및 서비스 | 매 출 액 | 비율(%) | 주요 거래처\n식품의 제조 및 판매 등 | 면스낵 | 봉지면, 용기면, 스낵류 등 | 1,344,886 | 90.6 | 내수) 유통점, 할인편의점 등 해외) 중국, 미주, 유럽 지역 등\n뉴트리션 | 백색우유, 원료, 가공우유, 기능성식품 등 | 1,481 | 0.1\n소스,조미소재 | 용기소스, 벌크소스, 소재원료 등 | 53,381 | 3.6\n냉동 | 만두류, 떡갈비류, 커틀릿류 등 | 33,807 | 2.3\n기타 | 부식 등 | 4,243 | 0.3 | -\n용역서비스 | 물류, 후레이크 선별 등 | 40,279 | 2.7 | -\n축산 및 관광 | 축산업, 관광사업 등 | 2,239 | 0.1 | -\n기타 | 임대 등 | 4,399 | 0.3 | -\n합계 | 1,484,715 | 100.0 | -\n※ 상기 매출액은 주요 종속회사를 포함한 연결기준 매출액이며, 내부매출액을 차감한 수치입니다.※ 상기 매출액은 매출 에누리 등을 차감한 순매출액 기준으로 작성하였습니다.\n기타 자세한 사항은 동 보고서 \"Ⅱ. 사업의 내용 - 4.매출 및 수주상황\"을 참고하시기 바랍니다.\n나. 주요제품의 가격현황\n(단위 : 원)\n품 목 | 제66기 반기말 | 제65기 | 제64기\n삼양라면 | 22,000(120G*40) | 26,400(120G*40) | 26,400(120G*40)\n불닭볶음면 | 36,080(140G*40) | 36,080(140G*40) | 36,080(140G*40)\n큰컵삼양라면 | 14,256(110G*16) | 16,016(110G*16) | 16,016(110G*16)\n큰컵불닭볶음면 | 19,008(105G*16) | 19,008(105G*16) | 19,008(105G*16)\n짱구 | 25,740(115G*24) | 25,740(115G*24) | 25,740(115G*24)\n사또밥 | 21,450(67G*20) | 21,450(67G*20) | 21,450(67G*20)\n별뽀빠이 | 27,720(72G*48) | 27,720(72G*48) | 27,720(72G*48)\n※ 작성기준 : 보고기간 말 국내출고가 기준(VAT포함)",
+      "cut": false
+     }
+    ],
+    "note": "보고서에 적힌 글 그대로입니다. 연결 기준인지 별도 기준인지, 단위가 무엇인지는 표의 머리말을 따릅니다. report 가 반기·분기보고서이면 매출액은 그 기간(반년·누적) 치이므로, 금액을 옮길 때 어느 보고서의 값인지 밝히세요"
+   }
+  },
+  {
+   "tool": "show_on_graph",
+   "input": {
+    "highlight": [
+     3832
+    ],
+    "views": [
+     {
+      "kind": "revenue",
+      "company_id": 3832,
+      "as_of": "2026-11-19"
+     },
+     {
+      "kind": "financials",
+      "company_id": 3832,
+      "as_of": "2026-11-19"
+     }
+    ]
+   },
+   "result": {
+    "shown": true,
+    "highlight": [
+     {
+      "company_id": 3832,
+      "name": "삼양식품",
+      "stock_code": "003230",
+      "market": "유가증권",
+      "group": null
+     }
+    ],
+    "also": 0,
+    "note": "화면에 표시했습니다. 이어서 답을 쓰세요. 화면에 표시했다는 말은 답에 적지 않아도 됩니다. 카드에 나온 값을 답에서 다시 표로 늘어놓지 말고 요점과 해석만 적으세요",
+    "views": [
+     {
+      "shown": "삼양식품 매출 구성",
+      "summary": "반기보고서 (2026.06): 제품 8줄, 비중 합 100.0%",
+      "notes": [
+       "보고서의 제품별 매출 표에 적힌 비중입니다."
+      ]
+     },
+     {
+      "shown": "삼양식품 실적 추이",
+      "summary": "2026 3분기 매출 7,918억 원, 영업이익 1,962억 원, 영업이익 전년 동기 대비 +49.9%",
+      "notes": [
+       "연결 재무제표 기준, 금액 단위 억원. 정기보고서의 주요계정입니다.",
+       "4분기는 공시되지 않아 연간 값에서 3분기 누적을 빼서 계산했습니다."
+      ]
+     }
+    ],
+    "_views": [
+     {
+      "kind": "revenue",
+      "title": "삼양식품 매출 구성",
+      "company": {
+       "id": 3832,
+       "name": "삼양식품"
+      },
+      "as_of": "2026-11-19",
+      "report": "반기보고서 (2026.06)",
+      "rows": [
+       {
+        "name": "면스낵",
+        "segment": "식품의 제조 및 판매 등",
+        "share_pct": 90.6,
+        "family": "가공식품"
+       },
+       {
+        "name": "뉴트리션",
+        "segment": "식품의 제조 및 판매 등",
+        "share_pct": 0.1,
+        "family": "건강기능식품"
+       },
+       {
+        "name": "소스,조미소재",
+        "segment": "식품의 제조 및 판매 등",
+        "share_pct": 3.6,
+        "family": "가공식품"
+       },
+       {
+        "name": "냉동",
+        "segment": "식품의 제조 및 판매 등",
+        "share_pct": 2.3,
+        "family": "가공식품"
+       },
+       {
+        "name": "부식 등",
+        "segment": "식품의 제조 및 판매 등",
+        "share_pct": 0.3,
+        "family": null
+       },
+       {
+        "name": "용역서비스",
+        "segment": "식품의 제조 및 판매 등",
+        "share_pct": 2.7,
+        "family": "육상 운송·물류"
+       },
+       {
+        "name": "축산 및 관광",
+        "segment": "식품의 제조 및 판매 등",
+        "share_pct": 0.1,
+        "family": "육가공·축산·수산"
+       },
+       {
+        "name": "임대 등",
+        "segment": "식품의 제조 및 판매 등",
+        "share_pct": 0.3,
+        "family": null
+       }
+      ],
+      "sources": [
+       "20260814003053"
+      ],
+      "notes": [
+       "보고서의 제품별 매출 표에 적힌 비중입니다."
+      ],
+      "summary": "반기보고서 (2026.06): 제품 8줄, 비중 합 100.0%",
+      "spec": {
+       "as_of": "2026-11-19",
+       "company_id": 3832,
+       "kind": "revenue"
+      }
+     },
+     {
+      "kind": "financials",
+      "title": "삼양식품 실적 추이",
+      "company": {
+       "id": 3832,
+       "name": "삼양식품"
+      },
+      "as_of": "2026-11-19",
+      "unit": "억원",
+      "basis": "연결",
+      "quarters": [
+       {
+        "period": "2024 4분기",
+        "fiscal_year": 2024,
+        "quarter": 4,
+        "end": "2024-12-31",
+        "rcept_no": [
+         "20250318001186",
+         "20241114001621"
+        ],
+        "computed": "4분기는 공시되지 않아 사업보고서의 연간 값에서 3분기보고서의 누적 값을 뺐습니다",
+        "revenue": 4788.5,
+        "revenue_yoy_pct": 46.55,
+        "operating_income": 876.7,
+        "operating_income_yoy_pct": 142.37,
+        "net_income": 756.9,
+        "net_income_yoy_pct": 141.28,
+        "operating_margin_pct": 18.31
+       },
+       {
+        "period": "2025 1분기",
+        "fiscal_year": 2025,
+        "quarter": 1,
+        "end": "2025-03-31",
+        "rcept_no": [
+         "20250515001959"
+        ],
+        "revenue": 5290.1,
+        "revenue_yoy_pct": 37.14,
+        "operating_income": 1339.9,
+        "operating_income_yoy_pct": 67.24,
+        "net_income": 989.6,
+        "net_income_yoy_pct": 48.86,
+        "operating_margin_pct": 25.33
+       },
+       {
+        "period": "2025 2분기",
+        "fiscal_year": 2025,
+        "quarter": 2,
+        "end": "2025-06-30",
+        "rcept_no": [
+         "20250814003075"
+        ],
+        "revenue": 5530.8,
+        "revenue_yoy_pct": 30.31,
+        "operating_income": 1200.9,
+        "operating_income_yoy_pct": 34.22,
+        "net_income": 840.7,
+        "net_income_yoy_pct": 19.52,
+        "operating_margin_pct": 21.71
+       },
+       {
+        "period": "2025 3분기",
+        "fiscal_year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "rcept_no": [
+         "20251114002147"
+        ],
+        "revenue": 6320.2,
+        "revenue_yoy_pct": 43.98,
+        "operating_income": 1309.0,
+        "operating_income_yoy_pct": 49.92,
+        "net_income": 1100.2,
+        "net_income_yoy_pct": 87.3,
+        "operating_margin_pct": 20.71
+       },
+       {
+        "period": "2025 4분기",
+        "fiscal_year": 2025,
+        "quarter": 4,
+        "end": "2025-12-31",
+        "rcept_no": [
+         "20260318001082",
+         "20251114002147"
+        ],
+        "computed": "4분기는 공시되지 않아 사업보고서의 연간 값에서 3분기보고서의 누적 값을 뺐습니다",
+        "revenue": 6376.8,
+        "revenue_yoy_pct": 33.17,
+        "operating_income": 1392.1,
+        "operating_income_yoy_pct": 58.8,
+        "net_income": 956.2,
+        "net_income_yoy_pct": 26.33,
+        "operating_margin_pct": 21.83
+       },
+       {
+        "period": "2026 1분기",
+        "fiscal_year": 2026,
+        "quarter": 1,
+        "end": "2026-03-31",
+        "rcept_no": [
+         "20260513000571"
+        ],
+        "revenue": 7144.1,
+        "revenue_yoy_pct": 35.05,
+        "operating_income": 1771.3,
+        "operating_income_yoy_pct": 32.2,
+        "net_income": 1445.2,
+        "net_income_yoy_pct": 46.04,
+        "operating_margin_pct": 24.79
+       },
+       {
+        "period": "2026 2분기",
+        "fiscal_year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "rcept_no": [
+         "20260814003053"
+        ],
+        "revenue": 7703.1,
+        "revenue_yoy_pct": 39.28,
+        "operating_income": 1761.8,
+        "operating_income_yoy_pct": 46.71,
+        "net_income": 1375.4,
+        "net_income_yoy_pct": 63.59,
+        "operating_margin_pct": 22.87
+       },
+       {
+        "period": "2026 3분기",
+        "fiscal_year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "rcept_no": [
+         "20261116001082"
+        ],
+        "revenue": 7918.5,
+        "revenue_yoy_pct": 25.29,
+        "operating_income": 1961.8,
+        "operating_income_yoy_pct": 49.87,
+        "net_income": 892.4,
+        "net_income_yoy_pct": -18.88,
+        "operating_margin_pct": 24.77
+       }
+      ],
+      "years": [
+       {
+        "period": "2022 연간",
+        "fiscal_year": 2022,
+        "through": "annual",
+        "rcept_no": [
+         "20251112000498"
+        ],
+        "revenue": 9090.4,
+        "revenue_yoy_pct": 41.59,
+        "operating_income": 903.8,
+        "operating_income_yoy_pct": 38.27,
+        "net_income": 802.7,
+        "net_income_yoy_pct": 41.68,
+        "operating_margin_pct": 9.94,
+        "net_margin_pct": 8.83
+       },
+       {
+        "period": "2023 연간",
+        "fiscal_year": 2023,
+        "through": "annual",
+        "rcept_no": [
+         "20240320001358"
+        ],
+        "revenue": 11929.1,
+        "revenue_yoy_pct": 31.23,
+        "operating_income": 1475.1,
+        "operating_income_yoy_pct": 63.22,
+        "net_income": 1265.9,
+        "net_income_yoy_pct": 57.7,
+        "operating_margin_pct": 12.37,
+        "net_margin_pct": 10.61
+       },
+       {
+        "period": "2024 연간",
+        "fiscal_year": 2024,
+        "through": "annual",
+        "rcept_no": [
+         "20250318001186"
+        ],
+        "revenue": 17280.2,
+        "revenue_yoy_pct": 44.86,
+        "operating_income": 3445.7,
+        "operating_income_yoy_pct": 133.58,
+        "net_income": 2712.6,
+        "net_income_yoy_pct": 114.28,
+        "operating_margin_pct": 19.94,
+        "net_margin_pct": 15.7
+       },
+       {
+        "period": "2025 연간",
+        "fiscal_year": 2025,
+        "through": "annual",
+        "rcept_no": [
+         "20260318001082"
+        ],
+        "revenue": 23517.9,
+        "revenue_yoy_pct": 36.1,
+        "operating_income": 5241.9,
+        "operating_income_yoy_pct": 52.13,
+        "net_income": 3886.7,
+        "net_income_yoy_pct": 43.29,
+        "operating_margin_pct": 22.29,
+        "net_margin_pct": 16.53
+       },
+       {
+        "period": "2026 3분기 누적",
+        "fiscal_year": 2026,
+        "through": "q3",
+        "rcept_no": [
+         "20261116001082"
+        ],
+        "revenue": 22765.6,
+        "revenue_yoy_pct": 32.81,
+        "operating_income": 5494.9,
+        "operating_income_yoy_pct": 42.73,
+        "net_income": 3712.9,
+        "net_income_yoy_pct": 26.7,
+        "operating_margin_pct": 24.14,
+        "net_margin_pct": 16.31
+       }
+      ],
+      "sources": [
+       "20250318001186",
+       "20241114001621",
+       "20250515001959",
+       "20250814003075",
+       "20251114002147",
+       "20260318001082",
+       "20260513000571",
+       "20260814003053",
+       "20261116001082"
+      ],
+      "notes": [
+       "연결 재무제표 기준, 금액 단위 억원. 정기보고서의 주요계정입니다.",
+       "4분기는 공시되지 않아 연간 값에서 3분기 누적을 빼서 계산했습니다."
+      ],
+      "summary": "2026 3분기 매출 7,918억 원, 영업이익 1,962억 원, 영업이익 전년 동기 대비 +49.9%",
+      "spec": {
+       "as_of": "2026-11-19",
+       "company_id": 3832,
+       "kind": "financials"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

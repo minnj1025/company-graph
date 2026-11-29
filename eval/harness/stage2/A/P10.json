@@ -1,0 +1,2856 @@
+{
+ "question": "현대자동차와 현대모비스가 어떻게 이어져 있는지 페이지로 만들어 줘",
+ "as_of": "2026-11-18",
+ "model": "claude-haiku-5-5",
+ "answer": "현대자동차와 현대모비스는 직접 지분으로 이어져 있고, 두 회사 모두 같은 대규모기업집단(현대자동차) 소속의 유가증권 상장사입니다. 이 DB에서 찾은 연결은 아래 세 가지입니다.\n\n- **지분 (현대모비스 → 현대자동차):** 현대모비스가 현대자동차 지분을 보유하고 있습니다. 경영참여 목적으로 적혀 있습니다. 현대모비스의 타법인출자 표에는 22.0%(45,782,000주, 접수번호 20260309001878), 현대자동차의 최대주주 표에는 22.36%(45,782,023주, 접수번호 20260318001394)로 두 보고서의 값이 다릅니다. 기준일은 2025-12-31입니다.\n- **계열 (현대모비스 측 공시):** 현대모비스가 현대자동차를 상장 계열회사로 적었습니다(접수번호 20260309001878).\n- **계열 (현대자동차 측 공시):** 현대자동차가 현대모비스를 상장 계열회사로 적었습니다(접수번호 20260318001394).\n\n참고로 현대모비스의 최대주주 쪽 지분은 기아 18.1%(접수번호 20260312001224)와 정몽구 7.47%, 현대제철 6.1% 등으로 나와 있습니다. 이 주주들은 현대모비스의 주주이며, 현대자동차와 현대모비스 사이의 직접 연결은 아닙니다. 두 회사를 잇는 최단 경로는 위의 직접 지분 하나입니다.\n\n**이 DB로 알 수 없는 것:** 두 회사의 실적 비교나 사업 간 거래 규모, 향후 지분 변동 계획은 이 DB에 없습니다. 5% 이상 주주 전체와 반기·분기 기준 지분도 포함되지 않습니다.",
+ "followups": [
+  "현대모비스의 실적과 재무 상태는 어떤가요?",
+  "현대자동차의 최대주주와 특수관계인 지분은 어떻게 되어 있나요?",
+  "현대모비스가 공시한 공급계약에는 어떤 것이 있나요?"
+ ],
+ "stop_reason": "end_turn",
+ "tool_calls": [
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "현대자동차"
+   },
+   "error": null,
+   "total": null,
+   "chars": 194
+  },
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "현대모비스"
+   },
+   "error": null,
+   "total": null,
+   "chars": 194
+  },
+  {
+   "tool": "find_paths",
+   "input": {
+    "from_company_id": 54,
+    "to_company_id": 41,
+    "as_of": "2026-11-18"
+   },
+   "error": null,
+   "total": 3,
+   "chars": 1993
+  },
+  {
+   "tool": "get_relations",
+   "input": {
+    "company_id": 41,
+    "as_of": "2026-11-18",
+    "rel_type": "equity",
+    "direction": "in"
+   },
+   "error": null,
+   "total": 14,
+   "chars": 10144
+  },
+  {
+   "tool": "get_relations",
+   "input": {
+    "company_id": 54,
+    "as_of": "2026-11-18",
+    "rel_type": "equity",
+    "direction": "out"
+   },
+   "error": null,
+   "total": 222,
+   "chars": 26384
+  },
+  {
+   "tool": "show_on_graph",
+   "input": {
+    "highlight": [
+     54,
+     41
+    ],
+    "also": [
+     107,
+     170,
+     150
+    ],
+    "views": [
+     {
+      "kind": "path",
+      "company_id": 54,
+      "other_company_id": 41,
+      "as_of": "2026-11-18"
+     },
+     {
+      "kind": "ownership",
+      "company_id": 41,
+      "as_of": "2026-11-18"
+     }
+    ]
+   },
+   "error": null,
+   "total": null,
+   "chars": 637
+  }
+ ],
+ "cited": [
+  "20260309001878",
+  "20260312001224",
+  "20260318001394"
+ ],
+ "cited_not_in_results": [],
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 2251,
+  "cache_read_input_tokens": 96544,
+  "cache_creation_input_tokens": 23245
+ },
+ "seconds": 32.9,
+ "wording": {
+  "flagged": [],
+  "retried": false,
+  "left": []
+ },
+ "id": "P10",
+ "arm": "A",
+ "split_expected": true,
+ "cost_usd": 0.004998,
+ "results": [
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "현대자동차"
+   },
+   "result": {
+    "candidates": [
+     {
+      "company_id": 54,
+      "name": "현대자동차",
+      "stock_code": "005380",
+      "market": "유가증권",
+      "group": "현대자동차"
+     }
+    ],
+    "note": "group 은 공정위 2026년 5월 지정 대규모기업집단 이름입니다. group 이 null 이면 지정 집단 소속이 아닙니다"
+   }
+  },
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "현대모비스"
+   },
+   "result": {
+    "candidates": [
+     {
+      "company_id": 41,
+      "name": "현대모비스",
+      "stock_code": "012330",
+      "market": "유가증권",
+      "group": "현대자동차"
+     }
+    ],
+    "note": "group 은 공정위 2026년 5월 지정 대규모기업집단 이름입니다. group 이 null 이면 지정 집단 소속이 아닙니다"
+   }
+  },
+  {
+   "tool": "find_paths",
+   "input": {
+    "from_company_id": 54,
+    "to_company_id": 41,
+    "as_of": "2026-11-18"
+   },
+   "result": {
+    "from": {
+     "company_id": 54,
+     "name": "현대자동차",
+     "stock_code": "005380",
+     "market": "유가증권",
+     "group": "현대자동차"
+    },
+    "to": {
+     "company_id": 41,
+     "name": "현대모비스",
+     "stock_code": "012330",
+     "market": "유가증권",
+     "group": "현대자동차"
+    },
+    "as_of": "2026-11-18",
+    "total": 3,
+    "paths": [
+     [
+      {
+       "type": "지분",
+       "subject": {
+        "company_id": 41,
+        "name": "현대모비스",
+        "stock_code": "012330",
+        "market": "유가증권",
+        "group": "현대자동차"
+       },
+       "object": {
+        "company_id": 54,
+        "name": "현대자동차",
+        "stock_code": "005380",
+        "market": "유가증권",
+        "group": "현대자동차"
+       },
+       "value": 22.0,
+       "unit": "%",
+       "as_of_date": "2025-12-31",
+       "disclosed_date": "2026-03-09",
+       "disclosed_by": "양쪽 공시에 있으나 값이 다름",
+       "reports": [
+        {
+         "table": "타법인출자 현황",
+         "filer": "현대모비스",
+         "value": 22.0,
+         "shares": "45,782,000",
+         "rcept_no": "20260309001878"
+        },
+        {
+         "table": "최대주주 현황",
+         "filer": "현대자동차",
+         "value": 22.36,
+         "shares": "45,782,023",
+         "rcept_no": "20260318001394"
+        }
+       ],
+       "differs": true,
+       "stale": null,
+       "superseded_on": null,
+       "detail": {
+        "purpose": "경영참여",
+        "relation_to_filer": "본인",
+        "holder_name_raw": "현대모비스",
+        "shares_begin": "45,782,023",
+        "pct_begin": "21.86"
+       },
+       "rcept_no": [
+        "20260309001878",
+        "20260318001394"
+       ]
+      }
+     ],
+     [
+      {
+       "type": "계열",
+       "subject": {
+        "company_id": 41,
+        "name": "현대모비스",
+        "stock_code": "012330",
+        "market": "유가증권",
+        "group": "현대자동차"
+       },
+       "object": {
+        "company_id": 54,
+        "name": "현대자동차",
+        "stock_code": "005380",
+        "market": "유가증권",
+        "group": "현대자동차"
+       },
+       "value": null,
+       "unit": null,
+       "as_of_date": "2025-12-31",
+       "disclosed_date": "2026-03-09",
+       "disclosed_by": "주체가 공시",
+       "stale": null,
+       "superseded_on": null,
+       "detail": {
+        "listed": "상장"
+       },
+       "rcept_no": [
+        "20260309001878"
+       ]
+      }
+     ],
+     [
+      {
+       "type": "계열",
+       "subject": {
+        "company_id": 54,
+        "name": "현대자동차",
+        "stock_code": "005380",
+        "market": "유가증권",
+        "group": "현대자동차"
+       },
+       "object": {
+        "company_id": 41,
+        "name": "현대모비스",
+        "stock_code": "012330",
+        "market": "유가증권",
+        "group": "현대자동차"
+       },
+       "value": null,
+       "unit": null,
+       "as_of_date": "2025-12-31",
+       "disclosed_date": "2026-03-18",
+       "disclosed_by": "주체가 공시",
+       "stale": null,
+       "superseded_on": null,
+       "detail": {
+        "listed": "상장"
+       },
+       "rcept_no": [
+        "20260318001394"
+       ]
+      }
+     ]
+    ],
+    "note": null
+   }
+  },
+  {
+   "tool": "get_relations",
+   "input": {
+    "company_id": 41,
+    "as_of": "2026-11-18",
+    "rel_type": "equity",
+    "direction": "in"
+   },
+   "result": {
+    "company": {
+     "company_id": 41,
+     "name": "현대모비스",
+     "stock_code": "012330",
+     "market": "유가증권",
+     "group": "현대자동차"
+    },
+    "as_of": "2026-11-18",
+    "total": 14,
+    "truncated": false,
+    "affiliate_summary": null,
+    "holder_table_total": {
+     "pct": "32.70",
+     "shares": "29,671,938",
+     "pct_begin": "31.91",
+     "shares_begin": "29,673,188",
+     "note": "최대주주와 특수관계인의 합계(보통주). pct 는 기말, pct_begin 은 기초"
+    },
+    "relations": [
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 107,
+       "name": "기아",
+       "stock_code": "000270",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": 41,
+       "name": "현대모비스",
+       "stock_code": "012330",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "value": 18.1,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-12",
+      "disclosed_by": "양쪽 공시에서 확인",
+      "reports": [
+       {
+        "table": "타법인출자 현황",
+        "filer": "기아",
+        "value": 18.1,
+        "shares": "16,427,074",
+        "rcept_no": "20260312001224"
+       },
+       {
+        "table": "최대주주 현황",
+        "filer": "현대모비스",
+        "value": 18.1,
+        "shares": "16,427,074",
+        "rcept_no": "20260309001878"
+       }
+      ],
+      "differs": false,
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "16,427,074",
+       "relation_to_filer": "최대주주",
+       "holder_name_raw": "기아(주)",
+       "shares_begin": "16,427,074",
+       "pct_begin": "17.66"
+      },
+      "rcept_no": [
+       "20260309001878",
+       "20260312001224"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": null,
+       "name": "정몽구",
+       "note": "원장에 없는 주주 (개인, 정부, 비상장·해외 법인 등. 이름만 있음)"
+      },
+      "object": {
+       "company_id": 41,
+       "name": "현대모비스",
+       "stock_code": "012330",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "value": 7.47,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-09",
+      "disclosed_by": "상대가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "shares": "6,778,966",
+       "relation_to_filer": "기타",
+       "holder_name_raw": "정몽구",
+       "shares_begin": "6,778,966",
+       "pct_begin": "7.29"
+      },
+      "rcept_no": [
+       "20260309001878"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 170,
+       "name": "현대제철",
+       "stock_code": "004020",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": 41,
+       "name": "현대모비스",
+       "stock_code": "012330",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "value": 6.1,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "양쪽 공시에 있으나 값이 다름",
+      "reports": [
+       {
+        "table": "타법인출자 현황",
+        "filer": "현대제철",
+        "value": 6.1,
+        "shares": "5,504,846",
+        "rcept_no": "20260318001506"
+       },
+       {
+        "table": "최대주주 현황",
+        "filer": "현대모비스",
+        "value": 6.07,
+        "shares": "5,504,846",
+        "rcept_no": "20260309001878"
+       }
+      ],
+      "differs": true,
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "단순투자",
+       "shares": "5,504,846",
+       "relation_to_filer": "계열회사",
+       "holder_name_raw": "현대제철(주)",
+       "shares_begin": "5,504,846",
+       "pct_begin": "5.92"
+      },
+      "rcept_no": [
+       "20260309001878",
+       "20260318001506"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 3404,
+       "name": "케이티",
+       "stock_code": "030200",
+       "market": "유가증권",
+       "group": "KT"
+      },
+      "object": {
+       "company_id": 41,
+       "name": "현대모비스",
+       "stock_code": "012330",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "value": 1.53,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-23",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "단순투자",
+       "shares": "1,383,893",
+       "listed": "상장"
+      },
+      "rcept_no": [
+       "20260323001553"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 150,
+       "name": "현대글로비스",
+       "stock_code": "086280",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": 41,
+       "name": "현대모비스",
+       "stock_code": "012330",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "value": 0.72,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "양쪽 공시에서 확인",
+      "reports": [
+       {
+        "table": "타법인출자 현황",
+        "filer": "현대글로비스",
+        "value": 0.72,
+        "shares": "656,293",
+        "rcept_no": "20260318001205"
+       },
+       {
+        "table": "최대주주 현황",
+        "filer": "현대모비스",
+        "value": 0.72,
+        "shares": "656,293",
+        "rcept_no": "20260309001878"
+       }
+      ],
+      "differs": false,
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영\n참여",
+       "shares": "656,293",
+       "relation_to_filer": "계열회사",
+       "holder_name_raw": "현대글로비스(주)",
+       "shares_begin": "656,293",
+       "pct_begin": "0.71"
+      },
+      "rcept_no": [
+       "20260309001878",
+       "20260318001205"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": null,
+       "name": "정의선",
+       "note": "원장에 없는 주주 (개인, 정부, 비상장·해외 법인 등. 이름만 있음)"
+      },
+      "object": {
+       "company_id": 41,
+       "name": "현대모비스",
+       "stock_code": "012330",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "value": 0.33,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-09",
+      "disclosed_by": "상대가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "shares": "303,759",
+       "relation_to_filer": "임원",
+       "holder_name_raw": "정의선",
+       "shares_begin": "303,759",
+       "pct_begin": "0.33"
+      },
+      "rcept_no": [
+       "20260309001878"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 2144,
+       "name": "케이씨씨",
+       "stock_code": "002380",
+       "market": "유가증권",
+       "group": "KCC"
+      },
+      "object": {
+       "company_id": 41,
+       "name": "현대모비스",
+       "stock_code": "012330",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "value": 0.001,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-09",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "단순투자",
+       "shares": "1,000",
+       "shares_begin": "1,000",
+       "pct_begin": "0.001"
+      },
+      "rcept_no": [
+       "20260309001896"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": null,
+       "name": "고영석",
+       "note": "원장에 없는 주주 (개인, 정부, 비상장·해외 법인 등. 이름만 있음)"
+      },
+      "object": {
+       "company_id": 41,
+       "name": "현대모비스",
+       "stock_code": "012330",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "value": 0.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-09",
+      "disclosed_by": "상대가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "shares": "0",
+       "relation_to_filer": "계열회사 임원",
+       "holder_name_raw": "고영석",
+       "shares_begin": "1,000",
+       "pct_begin": "0.00",
+       "exited": true,
+       "note": "등기임원 퇴임"
+      },
+      "rcept_no": [
+       "20260309001878"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": null,
+       "name": "김도형",
+       "note": "원장에 없는 주주 (개인, 정부, 비상장·해외 법인 등. 이름만 있음)"
+      },
+      "object": {
+       "company_id": 41,
+       "name": "현대모비스",
+       "stock_code": "012330",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "value": 0.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-09",
+      "disclosed_by": "상대가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "shares": "100",
+       "relation_to_filer": "계열회사 임원",
+       "holder_name_raw": "김도형",
+       "shares_begin": "0",
+       "pct_begin": "0.00",
+       "note": "장내매수"
+      },
+      "rcept_no": [
+       "20260309001878"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": null,
+       "name": "박기태",
+       "note": "원장에 없는 주주 (개인, 정부, 비상장·해외 법인 등. 이름만 있음)"
+      },
+      "object": {
+       "company_id": 41,
+       "name": "현대모비스",
+       "stock_code": "012330",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "value": 0.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-09",
+      "disclosed_by": "상대가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "shares": "0",
+       "relation_to_filer": "계열회사 임원",
+       "holder_name_raw": "박기태",
+       "shares_begin": "350",
+       "pct_begin": "0.00",
+       "exited": true,
+       "note": "등기임원 퇴임"
+      },
+      "rcept_no": [
+       "20260309001878"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": null,
+       "name": "배형근",
+       "note": "원장에 없는 주주 (개인, 정부, 비상장·해외 법인 등. 이름만 있음)"
+      },
+      "object": {
+       "company_id": 41,
+       "name": "현대모비스",
+       "stock_code": "012330",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "value": 0.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-09",
+      "disclosed_by": "상대가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "shares": "460",
+       "relation_to_filer": "계열회사 임원",
+       "holder_name_raw": "배형근",
+       "shares_begin": "460",
+       "pct_begin": "0.00"
+      },
+      "rcept_no": [
+       "20260309001878"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 1957,
+       "name": "위드텍",
+       "stock_code": "348350",
+       "market": "코스닥",
+       "group": null
+      },
+      "object": {
+       "company_id": 41,
+       "name": "현대모비스",
+       "stock_code": "012330",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "value": 0.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-13",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "단순투자",
+       "shares": "1,000",
+       "shares_begin": "-",
+       "pct_begin": "0.00"
+      },
+      "rcept_no": [
+       "20260313000682"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": null,
+       "name": "이규석",
+       "note": "원장에 없는 주주 (개인, 정부, 비상장·해외 법인 등. 이름만 있음)"
+      },
+      "object": {
+       "company_id": 41,
+       "name": "현대모비스",
+       "stock_code": "012330",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "value": 0.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-09",
+      "disclosed_by": "상대가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "shares": "440",
+       "relation_to_filer": "계열회사 임원",
+       "holder_name_raw": "이규석",
+       "shares_begin": "440",
+       "pct_begin": "0.00"
+      },
+      "rcept_no": [
+       "20260309001878"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 1718,
+       "name": "케이알엠",
+       "stock_code": "093640",
+       "market": "코스닥",
+       "group": null
+      },
+      "object": {
+       "company_id": 41,
+       "name": "현대모비스",
+       "stock_code": "012330",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "value": 0.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-23",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "단순투자",
+       "shares": "700",
+       "shares_begin": "700",
+       "pct_begin": "0.00"
+      },
+      "rcept_no": [
+       "20260323001508"
+      ]
+     }
+    ],
+    "fields": "as_of_date: 계약일·결의일·해지일·보고서 기준일. period_start~period_end: 계약기간(시작일~종료일). ratio_pct: 최근 매출액 대비(%). equity_ratio_pct: 자기자본 대비(%). expected_date: 취득·처분 예정일자. shares: 취득·처분 주식수, shares_after·pct_after: 거래 뒤 소유주식수·지분율. changes: 정정 공시의 [항목, 정정 전, 정정 후]. reason: 해지·철회 사유. correction_reason: 정정 사유. 주주 목록(equity 의 in)에서: shares 는 기말 주식수, shares_begin·pct_begin 은 기초 주식수·지분율, holder_name_raw 는 그 보고서에 적힌 주주 이름(회사가 그 뒤 이름을 바꿨으면 지금 이름과 다르다. 그 시점을 묻는 답에는 이 이름을 쓴다), exited=true 는 기초에는 주식이 있었으나 기말에 0주가 된 주주(출자 목록에서는 기간 중에 다 처분한 출자), note 는 표의 비고. share_class 가 있으면 보통주가 아닌 줄(우선주·종류주·의결권 없는 주식)이고 그 값이 표에 적힌 주식 종류다. 보통주 기준을 물으면 share_class 가 없는 줄만 쓴다. treasury=true 는 회사가 가진 자기주식 줄이다(주주가 아니다). 지분율 0.0 은 반올림한 값이고 shares 가 있으면 주주다. reports: 같은 지분을 두 회사가 저마다 보고서에 적었을 때 표별 값(table, 지분율 value, 주식 수 shares, 그 표의 rcept_no). differs=true 면 두 보고서의 지분율이나 주식 수가 서로 다르다. 이때 줄의 detail 에는 shares 가 없으니 표의 값은 reports 에서 그 표의 rcept_no 와 함께 쓴다",
+    "unknown_listing": null,
+    "coverage": {
+     "source": "사업보고서의 타법인 출자현황과 최대주주 현황 (반기·분기보고서의 표는 아직 없음). 주주 쪽은 최대주주와 그 특수관계인만 있고, 5% 이상 주주 전체가 아니다. 사업보고서 뒤의 지분 변화와 5% 이상 주주는 5% 대량보유 보고(get_major_holders)에, 임원·주요주주의 주식 증감은 get_insider_trades 에 있다. 개인·정부 같은 원장에 없는 주주는 이름만 있다. 지분율은 그 표에 적힌 값으로, 회사에 따라 우선주를 포함한 발행주식총수 기준이다. 같은 보고서의 5% 이상 주주 표(보통주나 의결권 있는 주식 기준)의 값과 다를 수 있다",
+     "first_disclosed": "2023-04-13",
+     "last_disclosed": "2026-10-01"
+    },
+    "note": null
+   }
+  },
+  {
+   "tool": "get_relations",
+   "input": {
+    "company_id": 54,
+    "as_of": "2026-11-18",
+    "rel_type": "equity",
+    "direction": "out"
+   },
+   "result": {
+    "company": {
+     "company_id": 54,
+     "name": "현대자동차",
+     "stock_code": "005380",
+     "market": "유가증권",
+     "group": "현대자동차"
+    },
+    "as_of": "2026-11-18",
+    "total": 222,
+    "truncated": true,
+    "affiliate_summary": null,
+    "relations": [
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "GMC",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "GME",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HATCI",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "1,000",
+       "shares_begin": "1,000",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HCM",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HCMMEA",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "22,035",
+       "shares_begin": "-",
+       "pct_begin": "-"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HCV&H2",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HHM",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "10,000",
+       "shares_begin": "7,500",
+       "pct_begin": "75.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMA",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "1,150",
+       "shares_begin": "1,150",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMB",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "2,363,797,081",
+       "shares_begin": "2,363,797,081",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMBSC",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "300,000",
+       "shares_begin": "300,000",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMCA",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "14,309,000",
+       "shares_begin": "14,309,000",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMCI",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMCZ",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMD",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HME",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMES",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMETC",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMF",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "432,331",
+       "shares_begin": "432,331",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMJ",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "762,800",
+       "shares_begin": "632,800",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMJ R&D",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "4,000",
+       "shares_begin": "4,000",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMMC",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMMEA",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "25,803",
+       "shares_begin": "25,803",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMMY",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "300,500,000",
+       "shares_begin": "46,500,000",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMNL",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "23,000,000",
+       "shares_begin": "23,000,000",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMP",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "172,862",
+       "shares_begin": "172,862",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMS",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "25,000",
+       "shares_begin": "25,000",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMUK",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "25,600,001",
+       "shares_begin": "25,600,001",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HT",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "1,380,000",
+       "shares_begin": "1,380,000",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HTBC",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HTBR",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "Hyundai Mobility (Thailand)",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "8,010,000",
+       "shares_begin": "6,010,000",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "에어플러그(우선주)",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "1,057,500",
+       "shares_begin": "1,057,500",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": 140,
+       "name": "전북현대모터스에프씨",
+       "stock_code": null,
+       "market": "비상장 등",
+       "group": "현대자동차"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "200,000",
+       "shares_begin": "200,000",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": 118,
+       "name": "현대케피코",
+       "stock_code": null,
+       "market": "비상장 등",
+       "group": "현대자동차"
+      },
+      "value": 100.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "양쪽 공시에서 확인",
+      "reports": [
+       {
+        "table": "타법인출자 현황",
+        "filer": "현대자동차",
+        "value": 100.0,
+        "shares": "16,670,000",
+        "rcept_no": "20260318001394"
+       },
+       {
+        "table": "최대주주 현황",
+        "filer": "현대케피코",
+        "value": 100.0,
+        "shares": "16,670,000",
+        "rcept_no": "20260331003855"
+       }
+      ],
+      "differs": false,
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "16,670,000",
+       "relation_to_filer": "최대주주",
+       "holder_name_raw": "현대자동차(주)",
+       "shares_begin": "16,670,000",
+       "pct_begin": "100.00"
+      },
+      "rcept_no": [
+       "20260318001394",
+       "20260331003855"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMID",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 99.99,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "1,000,000",
+       "shares_begin": "1,000,000",
+       "pct_begin": "99.99"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMM",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 99.99,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "99.99"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMMI",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 99.99,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "5,729,990",
+       "shares_begin": "5,729,990",
+       "pct_begin": "99.99"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMPH",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 99.99,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "6,449,997",
+       "shares_begin": "6,449,997",
+       "pct_begin": "99.99"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "제로원 액셀러레이터 투자펀드1호",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 99.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "99.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "에어플러그",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 98.46,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "641,400",
+       "shares_begin": "641,400",
+       "pct_begin": "98.46"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMCIS B.V",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 98.35,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "476,500",
+       "shares_begin": "476,500",
+       "pct_begin": "98.35"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMTR",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 97.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "608,417,950",
+       "shares_begin": "608,417,950",
+       "pct_begin": "97.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "타이거대체일반사모부동산투자신탁318호",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 90.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "50.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HMI",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 82.5,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "670,346,400",
+       "shares_begin": "670,346,400",
+       "pct_begin": "82.50"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "CoMo China",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 80.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "120,000,000",
+       "shares_begin": "-",
+       "pct_begin": "-"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "HTWO Logistics",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 75.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "75.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": 4465,
+       "name": "모션",
+       "stock_code": null,
+       "market": "원장에 이름만 있음",
+       "group": null
+      },
+      "value": 73.28,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "4,215,420",
+       "shares_begin": "4,215,420",
+       "pct_begin": "73.28"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "China Mobility Fund",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 72.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "72.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": null,
+       "name": "Hydrogenic Energy Fund",
+       "note": "원장에 없는 상대 (이름만 있음)"
+      },
+      "value": 69.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "-",
+       "shares_begin": "-",
+       "pct_begin": "69.00"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 54,
+       "name": "현대자동차",
+       "stock_code": "005380",
+       "market": "유가증권",
+       "group": "현대자동차"
+      },
+      "object": {
+       "company_id": 166,
+       "name": "현대엔지비",
+       "stock_code": null,
+       "market": "비상장 등",
+       "group": "현대자동차"
+      },
+      "value": 68.29,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-18",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": "경영참여",
+       "shares": "140,000",
+       "shares_begin": "140,000",
+       "pct_begin": "68.29"
+      },
+      "rcept_no": [
+       "20260318001394"
+      ]
+     }
+    ],
+    "fields": "as_of_date: 계약일·결의일·해지일·보고서 기준일. period_start~period_end: 계약기간(시작일~종료일). ratio_pct: 최근 매출액 대비(%). equity_ratio_pct: 자기자본 대비(%). expected_date: 취득·처분 예정일자. shares: 취득·처분 주식수, shares_after·pct_after: 거래 뒤 소유주식수·지분율. changes: 정정 공시의 [항목, 정정 전, 정정 후]. reason: 해지·철회 사유. correction_reason: 정정 사유. 주주 목록(equity 의 in)에서: shares 는 기말 주식수, shares_begin·pct_begin 은 기초 주식수·지분율, holder_name_raw 는 그 보고서에 적힌 주주 이름(회사가 그 뒤 이름을 바꿨으면 지금 이름과 다르다. 그 시점을 묻는 답에는 이 이름을 쓴다), exited=true 는 기초에는 주식이 있었으나 기말에 0주가 된 주주(출자 목록에서는 기간 중에 다 처분한 출자), note 는 표의 비고. share_class 가 있으면 보통주가 아닌 줄(우선주·종류주·의결권 없는 주식)이고 그 값이 표에 적힌 주식 종류다. 보통주 기준을 물으면 share_class 가 없는 줄만 쓴다. treasury=true 는 회사가 가진 자기주식 줄이다(주주가 아니다). 지분율 0.0 은 반올림한 값이고 shares 가 있으면 주주다. reports: 같은 지분을 두 회사가 저마다 보고서에 적었을 때 표별 값(table, 지분율 value, 주식 수 shares, 그 표의 rcept_no). differs=true 면 두 보고서의 지분율이나 주식 수가 서로 다르다. 이때 줄의 detail 에는 shares 가 없으니 표의 값은 reports 에서 그 표의 rcept_no 와 함께 쓴다",
+    "unknown_listing": null,
+    "coverage": {
+     "source": "사업보고서의 타법인 출자현황과 최대주주 현황 (반기·분기보고서의 표는 아직 없음). 주주 쪽은 최대주주와 그 특수관계인만 있고, 5% 이상 주주 전체가 아니다. 사업보고서 뒤의 지분 변화와 5% 이상 주주는 5% 대량보유 보고(get_major_holders)에, 임원·주요주주의 주식 증감은 get_insider_trades 에 있다. 개인·정부 같은 원장에 없는 주주는 이름만 있다. 지분율은 그 표에 적힌 값으로, 회사에 따라 우선주를 포함한 발행주식총수 기준이다. 같은 보고서의 5% 이상 주주 표(보통주나 의결권 있는 주식 기준)의 값과 다를 수 있다",
+     "first_disclosed": "2023-04-13",
+     "last_disclosed": "2026-10-01"
+    },
+    "note": null
+   }
+  },
+  {
+   "tool": "show_on_graph",
+   "input": {
+    "highlight": [
+     54,
+     41
+    ],
+    "also": [
+     107,
+     170,
+     150
+    ],
+    "views": [
+     {
+      "kind": "path",
+      "company_id": 54,
+      "other_company_id": 41,
+      "as_of": "2026-11-18"
+     },
+     {
+      "kind": "ownership",
+      "company_id": 41,
+      "as_of": "2026-11-18"
+     }
+    ]
+   },
+   "result": {
+    "shown": true,
+    "highlight": [
+     {
+      "company_id": 54,
+      "name": "현대자동차",
+      "stock_code": "005380",
+      "market": "유가증권",
+      "group": "현대자동차"
+     },
+     {
+      "company_id": 41,
+      "name": "현대모비스",
+      "stock_code": "012330",
+      "market": "유가증권",
+      "group": "현대자동차"
+     }
+    ],
+    "also": 3,
+    "note": "화면에 표시했습니다. 이어서 답을 쓰세요. 화면에 표시했다는 말은 답에 적지 않아도 됩니다. 카드에 나온 값을 답에서 다시 표로 늘어놓지 말고 요점과 해석만 적으세요",
+    "views": [
+     {
+      "shown": "현대자동차 ↔ 현대모비스 연결 경로",
+      "summary": "경로 3개",
+      "notes": [
+       "공시로 확인되는 관계만 잇습니다. 세 단계까지 찾습니다."
+      ]
+     },
+     {
+      "shown": "현대모비스 지분 구조도",
+      "summary": "주주 7곳(위 7곳 표시), 출자 대상 50곳(위 12곳 표시)",
+      "notes": [
+       "주주는 최대주주와 특수관계인, 그리고 지분을 자기 보고서에 적은 회사만입니다. 5% 이상 주주 전체가 아닙니다.",
+       "지분율은 가장 최근 사업보고서의 표에 적힌 값입니다."
+      ]
+     }
+    ],
+    "_views": [
+     {
+      "kind": "path",
+      "title": "현대자동차 ↔ 현대모비스 연결 경로",
+      "company": {
+       "id": 54,
+       "name": "현대자동차"
+      },
+      "as_of": "2026-11-18",
+      "to": {
+       "id": 41,
+       "name": "현대모비스",
+       "listed": true
+      },
+      "routes": [
+       [
+        {
+         "from": {
+          "id": 41,
+          "name": "현대모비스",
+          "listed": true
+         },
+         "to": {
+          "id": 54,
+          "name": "현대자동차",
+          "listed": true
+         },
+         "type": "지분",
+         "value": 22.0,
+         "unit": "%",
+         "rcept": "20260309001878"
+        }
+       ],
+       [
+        {
+         "from": {
+          "id": 41,
+          "name": "현대모비스",
+          "listed": true
+         },
+         "to": {
+          "id": 54,
+          "name": "현대자동차",
+          "listed": true
+         },
+         "type": "계열",
+         "value": null,
+         "unit": null,
+         "rcept": "20260309001878"
+        }
+       ],
+       [
+        {
+         "from": {
+          "id": 54,
+          "name": "현대자동차",
+          "listed": true
+         },
+         "to": {
+          "id": 41,
+          "name": "현대모비스",
+          "listed": true
+         },
+         "type": "계열",
+         "value": null,
+         "unit": null,
+         "rcept": "20260318001394"
+        }
+       ]
+      ],
+      "total": 3,
+      "sources": [
+       "20260309001878",
+       "20260318001394"
+      ],
+      "notes": [
+       "공시로 확인되는 관계만 잇습니다. 세 단계까지 찾습니다."
+      ],
+      "summary": "경로 3개",
+      "spec": {
+       "as_of": "2026-11-18",
+       "company_id": 54,
+       "kind": "path",
+       "other_company_id": 41
+      }
+     },
+     {
+      "kind": "ownership",
+      "title": "현대모비스 지분 구조도",
+      "company": {
+       "id": 41,
+       "name": "현대모비스"
+      },
+      "as_of": "2026-11-18",
+      "holders": [
+       {
+        "id": 107,
+        "name": "기아",
+        "listed": true,
+        "pct": 18.1,
+        "role": "최대주주",
+        "rcept": "20260309001878",
+        "up": [
+         {
+          "id": 54,
+          "name": "현대자동차",
+          "listed": true,
+          "pct": 35.17
+         },
+         {
+          "id": null,
+          "name": "정의선",
+          "listed": false,
+          "pct": 1.81
+         },
+         {
+          "id": 1856,
+          "name": "삼성화재해상보험",
+          "listed": true,
+          "pct": 0.01
+         }
+        ]
+       },
+       {
+        "id": null,
+        "name": "정몽구",
+        "listed": false,
+        "pct": 7.47,
+        "role": "기타",
+        "rcept": "20260309001878",
+        "up": []
+       },
+       {
+        "id": 170,
+        "name": "현대제철",
+        "listed": true,
+        "pct": 6.1,
+        "role": "계열회사",
+        "rcept": "20260309001878",
+        "up": [
+         {
+          "id": 107,
+          "name": "기아",
+          "listed": true,
+          "pct": 17.27
+         },
+         {
+          "id": null,
+          "name": "정몽구",
+          "listed": false,
+          "pct": 11.81
+         },
+         {
+          "id": 54,
+          "name": "현대자동차",
+          "listed": true,
+          "pct": 6.87
+         }
+        ]
+       },
+       {
+        "id": 3404,
+        "name": "케이티",
+        "listed": true,
+        "pct": 1.53,
+        "role": null,
+        "rcept": "20260323001553",
+        "up": []
+       },
+       {
+        "id": 150,
+        "name": "현대글로비스",
+        "listed": true,
+        "pct": 0.72,
+        "role": "계열회사",
+        "rcept": "20260309001878",
+        "up": []
+       },
+       {
+        "id": null,
+        "name": "정의선",
+        "listed": false,
+        "pct": 0.33,
+        "role": "임원",
+        "rcept": "20260309001878",
+        "up": []
+       },
+       {
+        "id": 2144,
+        "name": "케이씨씨",
+        "listed": true,
+        "pct": 0.001,
+        "role": null,
+        "rcept": "20260309001896",
+        "up": []
+       }
+      ],
+      "more_holders": 0,
+      "investees": [
+       {
+        "id": 54,
+        "name": "현대자동차",
+        "listed": true,
+        "pct": 22.0,
+        "purpose": "경영참여",
+        "rcept": "20260309001878"
+       },
+       {
+        "id": 169,
+        "name": "현대오토에버",
+        "listed": true,
+        "pct": 20.0,
+        "purpose": "경영참여",
+        "rcept": "20260309001878"
+       },
+       {
+        "id": null,
+        "name": "American Autoparts, Inc.",
+        "listed": false,
+        "pct": 100.0,
+        "purpose": "경영참여",
+        "rcept": "20260309001878"
+       },
+       {
+        "id": null,
+        "name": "Beijing Hyundai Mobis Automotive Parts Co., Ltd.",
+        "listed": false,
+        "pct": 100.0,
+        "purpose": "경영참여",
+        "rcept": "20260309001878"
+       },
+       {
+        "id": null,
+        "name": "ChongQing Hyundai Mobis Automotive Parts Co. Ltd.",
+        "listed": false,
+        "pct": 100.0,
+        "purpose": "경영참여",
+        "rcept": "20260309001878"
+       },
+       {
+        "id": null,
+        "name": "Hyundai Motor (Shanghai) Co., Ltd.",
+        "listed": false,
+        "pct": 100.0,
+        "purpose": "경영참여",
+        "rcept": "20260309001878"
+       },
+       {
+        "id": null,
+        "name": "Jiangsu Mobis Automotive Parts Co., Ltd.",
+        "listed": false,
+        "pct": 100.0,
+        "purpose": "경영참여",
+        "rcept": "20260309001878"
+       },
+       {
+        "id": null,
+        "name": "Mobis America, Inc.",
+        "listed": false,
+        "pct": 100.0,
+        "purpose": "경영참여",
+        "rcept": "20260309001878"
+       },
+       {
+        "id": null,
+        "name": "Mobis Automotive Czech s.r.o.",
+        "listed": false,
+        "pct": 100.0,
+        "purpose": "경영참여",
+        "rcept": "20260309001878"
+       },
+       {
+        "id": null,
+        "name": "Mobis Automotive System Czech S.R.O.",
+        "listed": false,
+        "pct": 100.0,
+        "purpose": "경영참여",
+        "rcept": "20260309001878"
+       },
+       {
+        "id": null,
+        "name": "Mobis Automotive and Module Industry Trade Co. - Joint Stock Company",
+        "listed": false,
+        "pct": 100.0,
+        "purpose": "경영참여",
+        "rcept": "20260309001878"
+       },
+       {
+        "id": null,
+        "name": "Mobis Brasil Fabricacao De Auto Pecas LTDA",
+        "listed": false,
+        "pct": 100.0,
+        "purpose": "경영참여",
+        "rcept": "20260309001878"
+       }
+      ],
+      "more_investees": 38,
+      "sources": [
+       "20260309001878",
+       "20260312001224",
+       "20260318001506",
+       "20260323001553",
+       "20260318001205",
+       "20260309001896",
+       "20260318001394",
+       "20260318001324"
+      ],
+      "notes": [
+       "주주는 최대주주와 특수관계인, 그리고 지분을 자기 보고서에 적은 회사만입니다. 5% 이상 주주 전체가 아닙니다.",
+       "지분율은 가장 최근 사업보고서의 표에 적힌 값입니다."
+      ],
+      "summary": "주주 7곳(위 7곳 표시), 출자 대상 50곳(위 12곳 표시)",
+      "spec": {
+       "as_of": "2026-11-18",
+       "company_id": 41,
+       "kind": "ownership"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

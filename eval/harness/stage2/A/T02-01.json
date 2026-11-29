@@ -1,0 +1,2728 @@
+{
+ "question": "선익시스템이 에스에프씨와 맺은 OLED 디스플레이 연구용 증착장비 공급계약은 2025년 12월 정정에서 계약금액이 어떻게 바뀌었고, 그 뒤 정정을 거쳐 현재 공시상 계약금액은 얼마인가요?",
+ "as_of": "2026-09-30",
+ "model": "claude-haiku-5-5",
+ "answer": "2025년 12월 정정으로 계약금액은 7,180,000,000원에서 6,462,000,000원으로 내려갔고, 2026년 6월 정정으로 다시 7,180,000,000원이 되어 현재 공시상 계약금액은 7,180,000,000원입니다.\n\n**계약 개요**: 선익시스템이 에스에프씨와 맺은 'OLED 디스플레이 연구용 증착장비' 계약입니다. 최초 공시는 2025-04-03(rcept_no 20250403900091)이며, 계약기간은 2025-04-03~2025-11-28이었습니다.\n\n**정정 흐름**\n\n| 공시일 | 접수번호 | 정정 내용 | 계약금액(원) | 최근매출액 대비(%) |\n|---|---|---|---|---|\n| 2025-04-03 | 20250403900091 | 최초 공시 | 7,180,000,000 | 6.36 |\n| 2025-11-27 | 20251127900455 | 계약 종료일 변경 (11-28 → 12-09). 금액 변동 없음 | 7,180,000,000 | 6.36 |\n| 2025-12-30 | 20251230900604 | 금액 변경 | 6,462,000,000 | 5.72 |\n| 2026-06-23 | 20260623900180 | 계약 이행 완료에 따른 정정, 금액 환원 | 7,180,000,000 | 6.36 |\n\n- 2025년 12월 정정(20251230900604)은 \"공시 기준 강화에 따라 최초 계약금액 7,180,000,000원에서 공시일 현재 미수령 잔금 718,000,000원을 제외\"한 것이라고 적혀 있습니다.\n- 2026년 6월 정정(20260623900180)은 \"본 계약은 이행 완료되었으며 대금 100% 수취 완료\"라고 적으며 금액을 7,180,000,000원으로 되돌렸습니다.\n- 두 정정 모두 나중에 다시 정정되지 않았습니다. 조회 시점(2026-09-30) 기준 이 계약의 유효한 공시는 20260623900180 하나이고, 계약금액은 7,180,000,000원입니다.\n\n이 DB의 관계 조회에서도 같은 값(7,180,000,000원)이 유효한 최신 값으로 나옵니다.\n\n이 DB로 알 수 없는 것: 실제 수령·납품 현황과 이 계약이 실적에 미친 영향은 공시 범위 밖입니다. 정정 사유에 적힌 \"이행 완료\"는 회사 공시 문구이며, 이 DB에서 따로 확인할 수 없습니다.",
+ "followups": [
+  "선익시스템의 다른 OLED 연구용 증착장비 계약 정정 내역은?",
+  "선익시스템이 2026년에 공시한 공급계약 전체 목록은?",
+  "에스에프씨와 선익시스템 사이에 지분 관계가 있나?"
+ ],
+ "stop_reason": "end_turn",
+ "tool_calls": [
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "선익시스템"
+   },
+   "error": null,
+   "total": null,
+   "chars": 192
+  },
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "에스에프씨"
+   },
+   "error": null,
+   "total": null,
+   "chars": 194
+  },
+  {
+   "tool": "get_filings",
+   "input": {
+    "company_id": 1439,
+    "as_of": "2026-09-30",
+    "doc_type": "supply_contract"
+   },
+   "error": null,
+   "total": 51,
+   "chars": 42462
+  },
+  {
+   "tool": "get_relations",
+   "input": {
+    "company_id": 1439,
+    "as_of": "2026-09-30",
+    "rel_type": "supply_contract",
+    "direction": "out",
+    "counterparty_id": 1877,
+    "include_superseded": true
+   },
+   "error": null,
+   "total": 4,
+   "chars": 4718
+  },
+  {
+   "tool": "show_on_graph",
+   "input": {
+    "highlight": [
+     1439,
+     1877
+    ],
+    "views": [
+     {
+      "kind": "timeline",
+      "company_id": 1439,
+      "as_of": "2026-09-30",
+      "since": "2025-04-01"
+     }
+    ]
+   },
+   "error": null,
+   "total": null,
+   "chars": 491
+  }
+ ],
+ "cited": [
+  "20250403900091",
+  "20251127900455",
+  "20251230900604",
+  "20260623900180"
+ ],
+ "cited_not_in_results": [],
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 2529,
+  "cache_read_input_tokens": 105213,
+  "cache_creation_input_tokens": 31588
+ },
+ "seconds": 12.5,
+ "wording": {
+  "flagged": [],
+  "retried": false,
+  "left": []
+ },
+ "id": "T02-01",
+ "arm": "A",
+ "split_expected": false,
+ "cost_usd": 0.006266,
+ "results": [
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "선익시스템"
+   },
+   "result": {
+    "candidates": [
+     {
+      "company_id": 1439,
+      "name": "선익시스템",
+      "stock_code": "171090",
+      "market": "코스닥",
+      "group": null
+     }
+    ],
+    "note": "group 은 공정위 2026년 5월 지정 대규모기업집단 이름입니다. group 이 null 이면 지정 집단 소속이 아닙니다"
+   }
+  },
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "에스에프씨"
+   },
+   "result": {
+    "candidates": [
+     {
+      "company_id": 1877,
+      "name": "에스에프씨",
+      "stock_code": "112240",
+      "market": "비상장 등",
+      "group": null
+     }
+    ],
+    "note": "group 은 공정위 2026년 5월 지정 대규모기업집단 이름입니다. group 이 null 이면 지정 집단 소속이 아닙니다"
+   }
+  },
+  {
+   "tool": "get_filings",
+   "input": {
+    "company_id": 1439,
+    "as_of": "2026-09-30",
+    "doc_type": "supply_contract"
+   },
+   "result": {
+    "company": {
+     "company_id": 1439,
+     "name": "선익시스템",
+     "stock_code": "171090",
+     "market": "코스닥",
+     "group": null
+    },
+    "as_of": "2026-09-30",
+    "total": 51,
+    "truncated": true,
+    "filings": [
+     {
+      "rcept_no": "20240416900290",
+      "filed": "2024-04-16",
+      "report": "단일판매ㆍ공급계약체결",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "SAMSUNG SDI WUXI CO.,LTD",
+        "value": null,
+        "unit": null,
+        "kind": "공급계약",
+        "as_of_date": "2024-04-16",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2024-04-16",
+        "period_end": "2025-03-28",
+        "recent_sales": "62412802428",
+        "region": "중국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240416900290"
+     },
+     {
+      "rcept_no": "20240624900073",
+      "filed": "2024-06-24",
+      "report": "단일판매ㆍ공급계약체결",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Chengdu BOE Display Technology Co.,Ltd.",
+        "value": null,
+        "unit": null,
+        "kind": "공급계약",
+        "as_of_date": "2024-06-21",
+        "title": "OLED 디스플레이 양산용 증착장비",
+        "period_start": "2024-06-21",
+        "period_end": "2026-01-31",
+        "recent_sales": "62412802428",
+        "region": "중국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240624900073"
+     },
+     {
+      "rcept_no": "20240911900223",
+      "filed": "2024-09-11",
+      "report": "단일판매ㆍ공급계약체결(자율공시)",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "DuPont Specialty Solutions Korea Ltd.",
+        "value": 5550000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2024-09-10",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2024-09-10",
+        "period_end": "2025-06-30",
+        "ratio_pct": "8.89",
+        "recent_sales": "62412802428",
+        "region": "대한민국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240911900223"
+     },
+     {
+      "rcept_no": "20241028900306",
+      "filed": "2024-10-28",
+      "report": "단일판매ㆍ공급계약체결",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Jiangsu Hantang International Trade Group Corp.,Ltd",
+        "value": null,
+        "unit": null,
+        "kind": "공급계약",
+        "as_of_date": "2024-10-28",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2024-10-28",
+        "period_end": "2025-05-20",
+        "recent_sales": "62412802428",
+        "region": "중국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241028900306"
+     },
+     {
+      "rcept_no": "20241030900347",
+      "filed": "2024-10-30",
+      "report": "단일판매ㆍ공급계약체결",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "삼성디스플레이 주식회사",
+        "value": 12823000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2024-10-30",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2024-10-30",
+        "period_end": "2025-05-31",
+        "ratio_pct": "20.55",
+        "recent_sales": "62412802428",
+        "region": "대한민국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241030900347"
+     },
+     {
+      "rcept_no": "20241204900527",
+      "filed": "2024-12-04",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20240416900290",
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "삼성 SDI 상해판매법인",
+        "value": null,
+        "unit": null,
+        "kind": "공급계약",
+        "as_of_date": "2024-04-16",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2024-04-16",
+        "period_end": "2025-05-28",
+        "recent_sales": "62412802428",
+        "region": "중국",
+        "correction_reason": "계약 이전에 따른 계약 상대방 정정 및 계약 기간 변경 및 양식 수정",
+        "changes": [
+         [
+          "3. 계약상대방",
+          "SAMSUNG SDI WUXI CO.,LTD",
+          "삼성 SDI 상해판매법인"
+         ],
+         [
+          "5. 계약기간 - 종료일",
+          "2025-03-28",
+          "2025-05-28"
+         ],
+         [
+          "6. 주요 계약조건 - 계약금ㆍ선급금 유무",
+          "항목 신설",
+          "무"
+         ],
+         [
+          "6. 주요 계약조건 - 대금지급 조건 등",
+          "항목 신설",
+          "-"
+         ],
+         [
+          "9. 공시유보 관련용 - 유보기한",
+          "2025-03-28",
+          "2025-05-28"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 최근매출액은 2023년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 PO 수령일자입니다. - 상기 계약기간 종료일은 장비 납기일로 양사 간 협의에 따라 변동될 수 있습니다. - 계약금액은 유보기한 종",
+          "- 상기 최근매출액은 2023년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 PO 수령일자입니다. - 상기 계약기간 종료일은 장비 납기일로 양사 간 협의에 따라 변동될 수 있습니다. - 계약금액은 유보기한 종"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241204900527"
+     },
+     {
+      "rcept_no": "20241224900149",
+      "filed": "2024-12-24",
+      "report": "단일판매ㆍ공급계약체결",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Merck Performance Materials Ltd.",
+        "value": 9750000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2024-12-24",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2024-12-24",
+        "period_end": "2026-05-15",
+        "ratio_pct": "15.62",
+        "recent_sales": "62412802428",
+        "region": "대한민국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241224900149"
+     },
+     {
+      "rcept_no": "20250120900239",
+      "filed": "2025-01-20",
+      "report": "단일판매ㆍ공급계약체결",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Shaanxi Lighte Optoelectronics Material Co.,Ltd",
+        "value": 8000850000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-01-17",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2025-01-17",
+        "period_end": "2025-08-31",
+        "ratio_pct": "12.82",
+        "recent_sales": "62412802428",
+        "region": "중국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250120900239"
+     },
+     {
+      "rcept_no": "20250124900690",
+      "filed": "2025-01-24",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20240228900196",
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Jiangsu Ximeida Technology Trading Co.,LTD",
+        "value": 33285000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2024-02-27",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2024-02-27",
+        "ratio_pct": "44.95",
+        "recent_sales": "74052657060",
+        "region": "중국",
+        "correction_reason": "계약 상대방 요청에 의한 계약 종료일 변경 및 양식 수정",
+        "changes": [
+         [
+          "5. 계약기간 - 종료일",
+          "2025-01-26",
+          "-"
+         ],
+         [
+          "6. 주요 계약조건 - 계약금ㆍ선급금 유무",
+          "항목 신설",
+          "유"
+         ],
+         [
+          "6. 주요 계약조건 - 대금지급 조건 등",
+          "항목 신설",
+          "-"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 계약금액은 USD 25,000,000 이며, 2024.2.27일자 매매기준율 1,331.4원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2022년도 연결재무제표 기준 금액입니다. - 상기 계약일자는",
+          "- 상기 계약금액은 USD 25,000,000 이며, 2024.2.27일자 매매기준율 1,331.4원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2022년도 연결재무제표 기준 금액입니다. - 상기 계약일자는"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250124900690"
+     },
+     {
+      "rcept_no": "20250219900271",
+      "filed": "2025-02-19",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20250124900690",
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Jiangsu Ximeida Technology Trading Co.,LTD",
+        "value": 33285000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2024-02-27",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2024-02-27",
+        "period_end": "2025-05-25",
+        "ratio_pct": "44.95",
+        "recent_sales": "74052657060",
+        "region": "중국",
+        "correction_reason": "계약 상대방 요청에 의한 계약 종료일 변경",
+        "changes": [
+         [
+          "5. 계약기간 - 종료일",
+          "-",
+          "2025-05-25"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 계약금액은 USD 25,000,000 이며, 2024.2.27일자 매매기준율 1,331.4원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2022년도 연결재무제표 기준 금액입니다. - 상기 계약일자는",
+          "- 상기 계약금액은 USD 25,000,000 이며, 2024.2.27일자 매매기준율 1,331.4원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2022년도 연결재무제표 기준 금액입니다. - 상기 계약일자는"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250219900271"
+     },
+     {
+      "rcept_no": "20250319900036",
+      "filed": "2025-03-19",
+      "report": "단일판매ㆍ공급계약체결(자율공시)",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Shaanxi Lighte Optoelectronics Material Co.,Ltd",
+        "value": 7964000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-03-18",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2025-03-18",
+        "period_end": "2025-10-31",
+        "ratio_pct": "7.05",
+        "recent_sales": "112925047956",
+        "region": "중국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250319900036"
+     },
+     {
+      "rcept_no": "20250403900091",
+      "filed": "2025-04-03",
+      "report": "단일판매ㆍ공급계약체결(자율공시)",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "에스에프씨 주식회사",
+        "value": 7180000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-04-03",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2025-04-03",
+        "period_end": "2025-11-28",
+        "ratio_pct": "6.36",
+        "recent_sales": "112925047956",
+        "region": "대한민국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250403900091"
+     },
+     {
+      "rcept_no": "20250414900153",
+      "filed": "2025-04-14",
+      "report": "단일판매ㆍ공급계약체결(자율공시)",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "듀폰스페셜티머터리얼스코리아 유한회사",
+        "value": 5962000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-04-11",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2025-04-11",
+        "period_end": "2026-01-30",
+        "ratio_pct": "5.28",
+        "recent_sales": "112925047956",
+        "region": "대한민국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250414900153"
+     },
+     {
+      "rcept_no": "20250421900715",
+      "filed": "2025-04-21",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20241028900306",
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Jiangsu Hantang International Trade Group Corp.,Ltd",
+        "value": null,
+        "unit": null,
+        "kind": "공급계약",
+        "as_of_date": "2024-10-28",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2024-10-28",
+        "period_end": "2025-06-20",
+        "recent_sales": "62412802428",
+        "region": "중국",
+        "correction_reason": "계약 상대방 요청에 의한 계약 종료일/대금 결제 조건 변경 및 양식 수정",
+        "changes": [
+         [
+          "5. 계약기간 - 종료일",
+          "2025-05-20",
+          "2025-06-20"
+         ],
+         [
+          "6. 주요 계약조건 - 계약금ㆍ선급금 유무",
+          "항목 신설",
+          "유"
+         ],
+         [
+          "6. 주요 계약조건 - 대금지급 조건 등",
+          "항목 신설",
+          "1)계약 총액의 30% 계약후 15일이내 T/T로 판매자에게 지급한다. 2) 계약 총액의 60%는 선적전 1개월 이내 L/C로 판매자에게 지급한다. 3) 계약 총액의 5%는 최종 제품 검수 후 T/T로 판매자에게 지"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 최근매출액은 2023년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 계약서 수령일자입니다. - 상기 계약기간 종료일은 장비 납기일로 양사 간 협의에 따라 변동될 수 있습니다. - 계약금액은 유보기한 ",
+          "- 상기 최근매출액은 2023년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 계약서 수령일자입니다. - 상기 계약기간 종료일은 장비 납기일로 양사 간 협의에 따라 변동될 수 있습니다. - 계약금액은 유보기한 "
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250421900715"
+     },
+     {
+      "rcept_no": "20250423900090",
+      "filed": "2025-04-23",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20250421900715",
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Jiangsu Hantang International Trade Group Corp.,Ltd",
+        "value": null,
+        "unit": null,
+        "kind": "공급계약",
+        "as_of_date": "2024-10-28",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2024-10-28",
+        "period_end": "2025-06-20",
+        "recent_sales": "62412802428",
+        "region": "중국",
+        "correction_reason": "계약금 수령에 따른 관련 문구 정정",
+        "changes": [
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 최근매출액은 2023년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 계약서 수령일자입니다. - 상기 계약기간 종료일은 장비 납기일로 양사 간 협의에 따라 변동될 수 있습니다. - 계약금액은 유보기한 ",
+          "- 상기 최근매출액은 2023년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 계약서 수령일자입니다. - 상기 계약기간 종료일은 장비 납기일로 양사 간 협의에 따라 변동될 수 있습니다. - 계약금액은 유보기한 "
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250423900090"
+     },
+     {
+      "rcept_no": "20250513900392",
+      "filed": "2025-05-13",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20241030900347",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "삼성디스플레이 주식회사",
+        "value": 12823000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2024-10-30",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2024-10-30",
+        "period_end": "2025-09-30",
+        "ratio_pct": "20.55",
+        "recent_sales": "62412802428",
+        "region": "대한민국",
+        "correction_reason": "계약 상대방 요청에 의한 계약 종료일 변경",
+        "changes": [
+         [
+          "5. 계약기간 - 종료일",
+          "2025-05-31",
+          "2025-09-30"
+         ],
+         [
+          "6. 주요 계약조건 - 계약금ㆍ선급금 유무",
+          "항목 신설",
+          "유"
+         ],
+         [
+          "6. 주요 계약조건 - 대금지급 조건 등",
+          "항목 신설",
+          "1. 계약시 : 계약 금액의 30% 2. 납품시 : 계약금액의 60% 3. 설치 완료 시 : 계약금액의 10%"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250513900392"
+     },
+     {
+      "rcept_no": "20250520900096",
+      "filed": "2025-05-20",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20250423900090",
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Jiangsu Hantang International Trade Group Corp.,Ltd",
+        "value": 15228400000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2024-10-28",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2024-10-28",
+        "period_end": "2025-06-20",
+        "ratio_pct": "24.40",
+        "recent_sales": "62412802428",
+        "region": "중국",
+        "correction_reason": "유보기한 종료에 따른 계약금액 공개",
+        "changes": [
+         [
+          "2. 계약내역 - 확정 계약금액",
+          "-",
+          "15,228,400,000"
+         ],
+         [
+          "2. 계약내역 - 계약금액 총액(원)",
+          "-",
+          "15,228,400,000"
+         ],
+         [
+          "2. 계약내역 - 매출액 대비(%)",
+          "-",
+          "24.40"
+         ],
+         [
+          "9. 공시유보 관련내용 - 유보기한",
+          "2025-05-20",
+          "-"
+         ],
+         [
+          "9. 공시유보 관련내용 - 유보사유",
+          "계약상대방의 영업비밀 보호요청",
+          "-"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 최근매출액은 2023년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 계약서 수령일자입니다. - 상기 계약기간 종료일은 장비 납기일로 양사 간 협의에 따라 변동될 수 있습니다. - 계약금액은 유보기한 ",
+          "- 상기 계약금액은 USD11,000,000 이며, 2024.10.28 일자 서울외국환거래소 매매기준율 KRW1,384.4/USD을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2023년도 연결재무제표 기준 금"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250520900096"
+     },
+     {
+      "rcept_no": "20250521900366",
+      "filed": "2025-05-21",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20250219900271",
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Jiangsu Ximeida Technology Trading Co.,LTD",
+        "value": 33285000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2024-02-27",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2024-02-27",
+        "ratio_pct": "44.95",
+        "recent_sales": "74052657060",
+        "region": "중국",
+        "correction_reason": "계약 상대방 요청에 의한 계약 종료일 변경",
+        "changes": [
+         [
+          "5. 계약기간 - 종료일",
+          "2025-05-25",
+          "-"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 계약금액은 USD 25,000,000 이며, 2024.2.27일자 매매기준율 1,331.4원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2022년도 연결재무제표 기준 금액입니다. - 상기 계약일자는",
+          "- 상기 계약금액은 USD 25,000,000 이며, 2024.2.27일자 매매기준율 1,331.4원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2022년도 연결재무제표 기준 금액입니다. - 상기 계약일자는"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250521900366"
+     },
+     {
+      "rcept_no": "20250526900558",
+      "filed": "2025-05-26",
+      "report": "단일판매ㆍ공급계약체결",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Beijing BOE CHUANGYUAN Technology Co., Ltd",
+        "value": 34422500000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-05-26",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2025-05-26",
+        "period_end": "2026-01-25",
+        "ratio_pct": "30.48",
+        "recent_sales": "112925047956",
+        "region": "중국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250526900558"
+     },
+     {
+      "rcept_no": "20250528900060",
+      "filed": "2025-05-28",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20241204900527",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "삼성 SDI 상해판매법인",
+        "value": 6531064000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2024-04-16",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2024-04-16",
+        "period_end": "2025-05-28",
+        "ratio_pct": "10.46",
+        "recent_sales": "62412802428",
+        "region": "중국",
+        "correction_reason": "유보기한 종료에 따른 계약금액 공개",
+        "changes": [
+         [
+          "2. 계약내역 - 확정 계약금액",
+          "-",
+          "6,531,064,000"
+         ],
+         [
+          "2. 계약내역 - 계약금액 총액(원)",
+          "-",
+          "6,531,064,000"
+         ],
+         [
+          "2. 계약내역 - 매출액 대비 (%)",
+          "-",
+          "10.46"
+         ],
+         [
+          "9. 공시유보 관련내용 - 유보기한",
+          "2025-05-28",
+          "-"
+         ],
+         [
+          "9. 공시유보 관련내용 - 유보사유",
+          "계약상대방의 영업비밀 보호요청",
+          "-"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 최근매출액은 2023년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 PO 수령일자입니다. - 상기 계약기간 종료일은 장비 납기일로 양사 간 협의에 따라 변동될 수 있습니다. - 계약금액은 유보기한 종",
+          "- 상기 최근매출액은 2023년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 PO 수령일자입니다. - 상기 계약금액은 USD4,720,000 이며, 2024.04.16 일자 서울외국환거래소 매매기준율 KRW1"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250528900060"
+     },
+     {
+      "rcept_no": "20250711900301",
+      "filed": "2025-07-11",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20250521900366",
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Jiangsu Ximeida Technology Trading Co.,LTD",
+        "value": 33285000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2024-02-27",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2024-02-27",
+        "period_end": "2025-09-25",
+        "ratio_pct": "44.95",
+        "recent_sales": "74052657060",
+        "region": "중국",
+        "correction_reason": "계약 상대방 요청에 의한 계약 조건 변경",
+        "changes": [
+         [
+          "5. 계약기간 - 종료일",
+          "-",
+          "2025-09-25"
+         ],
+         [
+          "6. 주요 계약조건 - 대금지급 조건 등",
+          "-",
+          "1) 계약 총액의 30%, 즉 USD 7,500,000는 계약후 15일 이내 T/T로 판매자에게 지급한다. 2) 계약 총액의 65%, 즉 USD 16,250,000는 선적 전 1개월 이내 L/C로 판매자에게 지급한다"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항대금지급 조건 등",
+          "- 상기 계약금액은 USD 25,000,000 이며, 2024.2.27일자 매매기준율 1,331.4원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2022년도 연결재무제표 기준 금액입니다. - 상기 계약일자는",
+          "- 상기 계약금액은 USD 25,000,000 이며, 2024.2.27일자 매매기준율 1,331.4원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2022년도 연결재무제표 기준 금액입니다. - 상기 계약일자는"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250711900301"
+     },
+     {
+      "rcept_no": "20250826900171",
+      "filed": "2025-08-26",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20250526900558",
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Beijing BOE CHUANGYUAN Technology Co., Ltd",
+        "value": 34422500000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-05-26",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2025-05-26",
+        "period_end": "2026-01-25",
+        "ratio_pct": "30.48",
+        "recent_sales": "112925047956",
+        "region": "중국",
+        "correction_reason": "계약 일부 이행에 따른 문구 수정",
+        "changes": [
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 계약금액은 USD 25,000,000 이며, 2025.05.26일자 매매기준율 1376.9원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상기 계약일자는",
+          "- 상기 계약금액은 USD 25,000,000 이며, 2025.05.26일자 매매기준율 1376.9원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상기 계약일자는"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250826900171"
+     },
+     {
+      "rcept_no": "20250923900340",
+      "filed": "2025-09-23",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20250711900301",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "Jiangsu Ximeida Technology Trading Co.,LTD",
+        "value": 33285000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2024-02-27",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2024-02-27",
+        "ratio_pct": "44.95",
+        "recent_sales": "74052657060",
+        "region": "중국",
+        "correction_reason": "계약 상대방 요청에 의한 계약 종료일 변경",
+        "changes": [
+         [
+          "5. 계약기간 - 종료일",
+          "2025-09-25",
+          "-"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 계약금액은 USD 25,000,000 이며, 2024.2.27일자 매매기준율 1,331.4원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2022년도 연결재무제표 기준 금액입니다. - 상기 계약일자는",
+          "- 상기 계약금액은 USD 25,000,000 이며, 2024.2.27일자 매매기준율 1,331.4원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2022년도 연결재무제표 기준 금액입니다. - 상기 계약일자는"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250923900340"
+     },
+     {
+      "rcept_no": "20251001900214",
+      "filed": "2025-10-01",
+      "report": "단일판매ㆍ공급계약체결",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "-",
+        "value": 11638260000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-09-30",
+        "title": "에너지산업용 증착장비 공급계약",
+        "period_start": "2025-09-30",
+        "period_end": "2027-07-31",
+        "party_hidden": true,
+        "ratio_pct": "10.31",
+        "recent_sales": "112925047956",
+        "region": "해외"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001900214"
+     },
+     {
+      "rcept_no": "20251127900455",
+      "filed": "2025-11-27",
+      "report": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+      "is_correction": true,
+      "corrects": "20250403900091",
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "에스에프씨 주식회사",
+        "value": 7180000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-04-03",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2025-04-03",
+        "period_end": "2025-12-09",
+        "ratio_pct": "6.36",
+        "recent_sales": "112925047956",
+        "region": "대한민국",
+        "correction_reason": "계약 종료일 변경에 따른 정정",
+        "changes": [
+         [
+          "5. 계약기간 - 종료일",
+          "2025-11-28",
+          "2025-12-09"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251127900455"
+     },
+     {
+      "rcept_no": "20251208900126",
+      "filed": "2025-12-08",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20251001900214",
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "-",
+        "value": 11638260000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-09-30",
+        "title": "에너지산업용 증착장비 공급계약",
+        "period_start": "2025-09-30",
+        "period_end": "2027-07-31",
+        "party_hidden": true,
+        "ratio_pct": "10.31",
+        "recent_sales": "112925047956",
+        "region": "해외",
+        "correction_reason": "계약 일부 이행에 따른 문구 수정",
+        "changes": [
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 계약금액은 USD8,300,000 이며, 2025.09.30 일자 서울외국환거래소 매매기준율 KRW1,402.2/USD을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2024년도 연결재무제표 기준 금액",
+          "- 상기 계약금액은 USD8,300,000 이며, 2025.09.30 일자 서울외국환거래소 매매기준율 KRW1,402.2/USD을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2024년도 연결재무제표 기준 금액"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251208900126"
+     },
+     {
+      "rcept_no": "20251230900604",
+      "filed": "2025-12-30",
+      "report": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+      "is_correction": true,
+      "corrects": "20251127900455",
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "에스에프씨 주식회사",
+        "value": 6462000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-04-03",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2025-04-03",
+        "period_end": "2025-12-09",
+        "ratio_pct": "5.72",
+        "recent_sales": "112925047956",
+        "region": "대한민국",
+        "correction_reason": "계약 금액 변경",
+        "changes": [
+         [
+          "2. 계약내역 - 확정 계약금액",
+          "7,180,000,000",
+          "6,462,000,000"
+         ],
+         [
+          "2. 계약내역 - 계약금액 총액(원)",
+          "7,180,000,000",
+          "6,462,000,000"
+         ],
+         [
+          "2. 계약내역 - 매출액 대비(%)",
+          "6.36",
+          "5.72"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 계약서 수령일자입니다. - 상기 계약기간 종료일은 장비 납품일로 양사 간 협의에 따라 변동될 수 있습니다.",
+          "- 상기 계약금액은 공시 기준 강화에 따라 최초 계약금액 KRW7,180,000,000에서 공시일 현재 미수령 잔금 KRW718,000,000를 제외하여 산정한 금액입니다. 계약서상 총 계약금액 및 공급 범위(검수 "
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251230900604"
+     },
+     {
+      "rcept_no": "20251230900673",
+      "filed": "2025-12-30",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": null,
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "SeeYA Display Co.,Ltd.",
+        "value": 28399018500.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2023-06-16",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2023-06-16",
+        "period_end": "2024-06-16",
+        "ratio_pct": "38.35",
+        "recent_sales": "74052657060",
+        "region": "중국",
+        "correction_reason": "계약금액 변경",
+        "changes": [
+         [
+          "2. 계약내역 확정계약금액",
+          "32,194,515,000",
+          "28,399,018,500"
+         ],
+         [
+          "2. 계약내역 계약금액 총액(원)",
+          "32,194,515,000",
+          "28,399,018,500"
+         ],
+         [
+          "2. 계약내역 매출액 대비(%)",
+          "43.48",
+          "38.35"
+         ],
+         [
+          "6. 주요 계약조건 계약금ㆍ선급금 유무",
+          "-(항목신설)",
+          "유"
+         ],
+         [
+          "6. 주요 계약조건 대금지급 조건 등",
+          "-(항목신설)",
+          "1) 계약 총액의 30%는 PO발행후 15 영업일 이내 T/T로 판매자에게 지급 2) 계약 총액의 60%는 선적전 1개월 이내 L/C 로 판매자에게 지급 3) 계약 총액의 10%는 최종 제품 검수 후 15일 이내 T"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 계약금액은 USD 25,150,000 이며, 2023.6.16일자 매매기준율 1280.1원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2022년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 ",
+          "- 상기 계약금액은 공시기준 강화에 따라 최초 계약 금액 USD25,150,000에서 공시일 현재 미수령된 잔금 USD2,965,000를 제외하여 산정한 금액이며, 2023.6.16일자 서울외국환 거래소 매매기준율 "
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251230900673"
+     },
+     {
+      "rcept_no": "20251230900748",
+      "filed": "2025-12-30",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20250520900096",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "Jiangsu Hantang International Trade Group Corp.,Ltd",
+        "value": 13705560000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2024-10-28",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2024-10-28",
+        "period_end": "2025-06-20",
+        "ratio_pct": "21.96",
+        "recent_sales": "62412802428",
+        "region": "중국",
+        "correction_reason": "계약금액 변경",
+        "changes": [
+         [
+          "2. 계약내역 확정계약금액",
+          "15,228,400,000",
+          "13,705,560,000"
+         ],
+         [
+          "2. 계약내역 계약금액 총액(원)",
+          "15,228,400,000",
+          "13,705,560,000"
+         ],
+         [
+          "2. 계약내역 매출액 대비(%)",
+          "24.40",
+          "21.96"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 계약금액은 USD11,000,000 이며, 2024.10.28 일자 서울외국환거래소 매매기준율 KRW1,384.4/USD을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2023년도 연결재무제표 기준 금",
+          "- 상기 계약금액은 공시 기준 강화에 따라 최초 계약금액 USD11,000,000에서 공시일 현재 미수령된 USD1,100,000를 제외하여 산정한 금액이며, 2024.10.28 일자 서울외국환거래소 매매기준율 KR"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251230900748"
+     },
+     {
+      "rcept_no": "20251230900757",
+      "filed": "2025-12-30",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20250120900239",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "Shaanxi Lighte Optoelectronics Material Co.,Ltd",
+        "value": 7200765000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-01-17",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2025-01-17",
+        "period_end": "2025-08-31",
+        "ratio_pct": "11.54",
+        "recent_sales": "62412802428",
+        "region": "중국",
+        "correction_reason": "계약금액 변경",
+        "changes": [
+         [
+          "2. 계약내역 확정계약금액",
+          "8,000,850,000",
+          "7,200,765,000"
+         ],
+         [
+          "2. 계약내역 계약금액 총액(원)",
+          "8,000,850,000",
+          "7,200,765,000"
+         ],
+         [
+          "2. 계약내역 매출액 대비(%)",
+          "12.82",
+          "11.54"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 계약금액은 USD5,500,000 이며, 2025.01.17 일자 서울외국환거래소 매매기준율 KRW1,454.7/USD을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2023년도 연결재무제표 기준 금액",
+          "- 상기 계약금액은 공시 기준 강화에 따라 최초 계약금액 USD5,500,000에서 공시일 현재 미수령 잔금 USD550,000를 제외하여 산정한 금액이며, 2025.01.17 일자 서울외국환거래소 매매기준율 KRW"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251230900757"
+     },
+     {
+      "rcept_no": "20251230900764",
+      "filed": "2025-12-30",
+      "report": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+      "is_correction": true,
+      "corrects": "20250319900036",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "Shaanxi Lighte Optoelectronics Material Co.,Ltd",
+        "value": 7167600000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-03-18",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2025-03-18",
+        "period_end": "2025-10-31",
+        "ratio_pct": "6.35",
+        "recent_sales": "112925047956",
+        "region": "중국",
+        "correction_reason": "계약금액 변경",
+        "changes": [
+         [
+          "2. 계약내역 확정계약금액",
+          "7,964,000,000",
+          "7,167,600,000"
+         ],
+         [
+          "2. 계약내역 계약금액 총액(원)",
+          "7,964,000,000",
+          "7,167,600,000"
+         ],
+         [
+          "2. 계약내역 매출액 대비(%)",
+          "7.05",
+          "6.35"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 계약금액은 USD5,500,000 이며, 2025.03.18 일자 서울외국환거래소 매매기준율 KRW1,448.0/USD을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2024년도 연결재무제표 기준 금액",
+          "- 상기 계약금액은 공시 기준 강화에 따라 최초 계약금액 USD5,500,000에서 공시일 현재 미수령 잔금 USD550,000를 제외하여 산정한 금액이며, 2025.03.18 일자 서울외국환거래소 매매기준율 KRW"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251230900764"
+     },
+     {
+      "rcept_no": "20251230900778",
+      "filed": "2025-12-30",
+      "report": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+      "is_correction": true,
+      "corrects": null,
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "CHINA STAR OPTOELECTRONICS TECHNOLOGY CO., LTD",
+        "value": 5744604300.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2023-10-27",
+        "title": "디스플레이용 연구장비",
+        "period_start": "2023-10-27",
+        "period_end": "2024-05-26",
+        "party_relation": "없음",
+        "ratio_pct": "7.76",
+        "recent_sales": "74052657060",
+        "region": "중국",
+        "correction_reason": "계약금액 변경",
+        "changes": [
+         [
+          "2. 계약내역 확정계약금액",
+          "7,056,920,000",
+          "5,744,604,300"
+         ],
+         [
+          "2. 계약내역 계약금액 총액(원)",
+          "7,056,920,000",
+          "5,744,604,300"
+         ],
+         [
+          "2. 계약내역 매출액 대비(%)",
+          "9.53",
+          "7.76"
+         ],
+         [
+          "6. 주요 계약조건 계약금ㆍ선급금 유무",
+          "-(항목신설)",
+          "유"
+         ],
+         [
+          "6. 주요 계약조건 대금지급 조건 등",
+          "-(항목신설)",
+          "1) 계약 총액의 81.4%는 선적 후 L/C로 판매자에게 지급 2) 계약 총액의 13.7%는 최종 제품 검수 후 T/T로 판매자에게 지급 3) 계약 총액의 4.9%는 최종 제품 검수 후 1년 후 T/T로 판매자에게"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기계약금액 USD 5,200,000이며, 2023.10.27일자 매매기준율 1357.1원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2022년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 PO접",
+          "- 상기계약금액은 공시 기준 강화에 따라 최초 계약금액 USD 5,200,000에서 공시일 현재 미수령 잔금 USD 967,000를 제외하여 산정한 금액이며, 2023.10.27일자 서울외국환거래소 매매기준율 KRW"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251230900778"
+     },
+     {
+      "rcept_no": "20260108900152",
+      "filed": "2026-01-08",
+      "report": "단일판매ㆍ공급계약체결",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Jinan Goerpixel Technology Co., Ltd",
+        "value": 41044822000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2026-01-08",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2026-01-08",
+        "period_end": "2026-09-30",
+        "ratio_pct": "36.35",
+        "recent_sales": "112925047956",
+        "region": "중국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108900152"
+     },
+     {
+      "rcept_no": "20260123900573",
+      "filed": "2026-01-23",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20250826900171",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "Beijing BOE CHUANGYUAN Technology Co., Ltd",
+        "value": 30980250000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-05-26",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2025-05-26",
+        "period_end": "2026-01-25",
+        "ratio_pct": "27.43",
+        "recent_sales": "112925047956",
+        "region": "중국",
+        "correction_reason": "계약금액 정정",
+        "changes": [
+         [
+          "2. 계약내역 - 확정 계약금액",
+          "34,422,500,000",
+          "30,980,250,000"
+         ],
+         [
+          "2. 계약내역 - 계약금액 총액(원)",
+          "34,422,500,000",
+          "30,980,250,000"
+         ],
+         [
+          "2. 계약내역 - 매출액 대비(%)",
+          "30.48",
+          "27.43"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 계약금액은 USD 25,000,000 이며, 2025.05.26일자 매매기준율 1376.9원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상기 계약일자는",
+          "- 상기 계약금액은 공시 기준 강화에 따라 최초 계약금액 USD25,000,000에서 공시일 현재 미수령 잔금 USD2,500,000를 제외하여 산정한 금액이며, 2025.05.26 일자 서울외국환거래소 매매기준율 "
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260123900573"
+     },
+     {
+      "rcept_no": "20260130901251",
+      "filed": "2026-01-30",
+      "report": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+      "is_correction": true,
+      "corrects": "20250414900153",
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "듀폰스페셜티머터리얼스코리아 유한회사",
+        "value": 4769600000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-04-11",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2025-04-11",
+        "period_end": "2026-01-30",
+        "ratio_pct": "4.22",
+        "recent_sales": "112925047956",
+        "region": "대한민국",
+        "correction_reason": "계약 금액 정정",
+        "changes": [
+         [
+          "2. 계약내역 - 확정 계약금액",
+          "5,962,000,000",
+          "4,769,600,000"
+         ],
+         [
+          "2. 계약내역 - 계약금액 총액(원)",
+          "5,962,000,000",
+          "4,769,600,000"
+         ],
+         [
+          "2. 계약내역 - 매출액 대비(%)",
+          "5.28",
+          "4.22"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사 항",
+          "- 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 PO 수령일자입니다. - 상기 계약기간 종료일은 장비 시운전 완료일로 양사 간 협의에 따라 변동될 수 있습니다.",
+          "- 상기 계약금액은 공시 기준 강화에 따라 최초 계약금액 KRW5,962,000,000에서 공시일 현재 미수령 잔금 KRW1,192,400,000를 제외하여 산정한 금액입니다. 계약서상 총계약금액 및 공급 범위(검수"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260130901251"
+     },
+     {
+      "rcept_no": "20260130901425",
+      "filed": "2026-01-30",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20240624900073",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "Chengdu BOE Display Technology Co.,Ltd",
+        "value": 379778374800.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2024-06-21",
+        "title": "OLED 디스플레이 양산용 증착장비",
+        "period_start": "2024-06-21",
+        "period_end": "2026-01-31",
+        "ratio_pct": "608.49",
+        "recent_sales": "62412802428",
+        "region": "중국",
+        "correction_reason": "유보기한 종료에 따른 계약금액 공개",
+        "changes": [
+         [
+          "2. 계약내역 - 확정 계약금액",
+          "-",
+          "379,778,374,800"
+         ],
+         [
+          "2. 계약내역 - 계약금액 총액(원)",
+          "-",
+          "379,778,374,800"
+         ],
+         [
+          "2. 계약내역 - 매출액 대비(%)",
+          "-",
+          "608.49"
+         ],
+         [
+          "6. 주요 계약조건 - 계약금ㆍ선급금 유무",
+          "항목신설",
+          "유"
+         ],
+         [
+          "6. 주요 계약조건 - 대금지급 조건 등",
+          "6. 주요 계약조건 - 대금지급 조건 등",
+          "1)계약 총액의 30%는 계약후 지급 2)계약 총액의 60%는 납품 후 지급 3)계약 총액의 10%는 최종 제품 검수 후 지급"
+         ],
+         [
+          "9. 공시유보 관련내용 - 유보기한",
+          "2026-01-31",
+          "-"
+         ],
+         [
+          "9. 공시유보 관련내용 - 유보사유",
+          "계약상대방의 영업비밀 보호요청",
+          "-"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 최근매출액은 2023년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 계약서 수령일자입니다. - 상기 계약기간 종료일은 장비 납기일로 양사 간 협의에 따라 변동될 수 있습니다. - 계약금액은 유보기한 ",
+          "- 상기 계약금액은 공시 기준 강화에 따라 최초 계약금액 KRW 421,975,972,000(USD304,940,000)에서 공시일 현재 미수령 잔금 USD30,494,000를 제외하여 산정한 금액이며, 2024.0"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260130901425"
+     },
+     {
+      "rcept_no": "20260202901050",
+      "filed": "2026-02-02",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20241224900149",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "Merck Performance Materials Ltd.",
+        "value": 9750000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2024-12-24",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2024-12-24",
+        "period_end": "2026-10-15",
+        "ratio_pct": "15.62",
+        "recent_sales": "62412802428",
+        "region": "대한민국",
+        "correction_reason": "계약 상대방 요청에 의한 정정",
+        "changes": [
+         [
+          "5. 계약기간",
+          "2026-05-15",
+          "2026-10-15"
+         ],
+         [
+          "6. 주요 계약조건 - 대금지급 조건 등",
+          "1. 계약시 : 계약 금액의 25% 2. 납품시 : 계약금액의 65% 3. 설치/검수 완료 시 : 계약금액의 10%",
+          "1. 계약시 : 계약 금액의 25% 2. 장비 조립 완료후: 계약금액의 40% 3. 납품시 : 계약금액의 25% 4. 설치/검수 완료 시 : 계약금액의 10%"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202901050"
+     },
+     {
+      "rcept_no": "20260205900122",
+      "filed": "2026-02-05",
+      "report": "단일판매ㆍ공급계약체결",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Anhui Hongxi Weixian Technology Co., LTD.",
+        "value": 20575800000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2026-02-04",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2026-02-04",
+        "period_end": "2026-09-15",
+        "ratio_pct": "18.22",
+        "recent_sales": "112925047956",
+        "region": "중국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260205900122"
+     },
+     {
+      "rcept_no": "20260219900167",
+      "filed": "2026-02-19",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20260108900152",
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Jinan Goerpixel Technology Co., Ltd",
+        "value": 41044822000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2026-01-08",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2026-01-08",
+        "period_end": "2026-09-30",
+        "ratio_pct": "36.35",
+        "recent_sales": "112925047956",
+        "region": "중국",
+        "correction_reason": "계약금 수령 따른 문구 수정",
+        "changes": [
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "상기 계약금액은 USD28,340,000이며, 2026.1.8일자 서울외국환거래소 매매기준율 1,448.3원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상기 계",
+          "상기 계약금액은 USD28,340,000이며, 2026.1.8일자 서울외국환거래소 매매기준율 1,448.3원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상기 계"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219900167"
+     },
+     {
+      "rcept_no": "20260225900560",
+      "filed": "2026-02-25",
+      "report": "단일판매ㆍ공급계약체결",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "Chengdu BOE Display Technology Co., Ltd.",
+        "value": null,
+        "unit": null,
+        "kind": "공급계약",
+        "as_of_date": "2026-02-24",
+        "title": "OLED 디스플레이 양산용 증착장비",
+        "period_start": "2025-02-24",
+        "period_end": "2027-12-21",
+        "recent_sales": "112925047956",
+        "region": "중국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260225900560"
+     },
+     {
+      "rcept_no": "20260225900897",
+      "filed": "2026-02-25",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20260225900560",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "Chengdu BOE Display Technology Co., Ltd.",
+        "value": null,
+        "unit": null,
+        "kind": "공급계약",
+        "as_of_date": "2026-02-24",
+        "title": "OLED 디스플레이 양산용 증착장비",
+        "period_start": "2026-02-24",
+        "period_end": "2027-12-21",
+        "recent_sales": "112925047956",
+        "region": "중국",
+        "correction_reason": "오기 정정",
+        "changes": [
+         [
+          "5. 계약기간 - 시작일",
+          "2025-02-24",
+          "2026-02-24"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260225900897"
+     },
+     {
+      "rcept_no": "20260327900456",
+      "filed": "2026-03-27",
+      "report": "단일판매ㆍ공급계약체결",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "SeeYA Display Co.,Ltd.",
+        "value": null,
+        "unit": null,
+        "kind": "공급계약",
+        "as_of_date": "2026-03-26",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2026-03-26",
+        "period_end": "2026-11-20",
+        "recent_sales": "112925047956",
+        "region": "중국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327900456"
+     },
+     {
+      "rcept_no": "20260414900187",
+      "filed": "2026-04-14",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20260327900456",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "SeeYA Display Co.,Ltd.",
+        "value": null,
+        "unit": null,
+        "kind": "공급계약",
+        "as_of_date": "2026-03-26",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2026-03-26",
+        "period_end": "2026-11-20",
+        "recent_sales": "112925047956",
+        "region": "중국",
+        "correction_reason": "계약금 수령 따른 문구 수정",
+        "changes": [
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 계약서 수령일자입니다. - 상기 계약기간 종료일은 장비 납품일로 양사 간 협의에 따라 변동될 수 있습니다. - 계약금액은 유보기한 ",
+          "- 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 계약서 수령일자입니다. - 상기 계약기간 종료일은 장비 납품일로 양사 간 협의에 따라 변동될 수 있습니다. - 계약금액은 유보기한 "
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260414900187"
+     },
+     {
+      "rcept_no": "20260506900284",
+      "filed": "2026-05-06",
+      "report": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+      "is_correction": true,
+      "corrects": "20260130901251",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "듀폰스페셜티머터리얼스코리아 유한회사",
+        "value": 5962000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-04-11",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2025-04-11",
+        "period_end": "2026-01-30",
+        "ratio_pct": "5.28",
+        "recent_sales": "112925047956",
+        "region": "대한민국",
+        "correction_reason": "계약 이행 완료에 따른 계약금액 정정",
+        "changes": [
+         [
+          "2. 계약내역 - 확정 계약금액",
+          "4,769,600,000",
+          "5,962,000,000"
+         ],
+         [
+          "2. 계약내역 - 계약금액 총액(원)",
+          "4,769,600,000",
+          "5,962,000,000"
+         ],
+         [
+          "2. 계약내역 - 매출액 대비(%)",
+          "4.22",
+          "5.28"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 계약금액은 공시 기준 강화에 따라 최초 계약금액 KRW5,962,000,000에서 공시일 현재 미수령 잔금 KRW1,192,400,000를 제외하여 산정한 금액입니다. 계약서상 총계약금액 및 공급 범위(검수",
+          "- 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 PO 수령일자입니다. - 본 계약은 이행 완료되었으며 대금 100% 수취 완료하였습니다."
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260506900284"
+     },
+     {
+      "rcept_no": "20260526900130",
+      "filed": "2026-05-26",
+      "report": "단일판매ㆍ공급계약체결",
+      "is_correction": false,
+      "corrects": null,
+      "superseded_by_later_filing": true,
+      "contents": [
+       {
+        "counterparty": "엘지디스플레이 주식회사",
+        "value": null,
+        "unit": null,
+        "kind": "공급계약",
+        "as_of_date": "2026-05-22",
+        "title": "OLED 디스플레이 대면적 증착장비",
+        "period_start": "2026-05-22",
+        "period_end": "2027-05-21",
+        "recent_sales": "515761033577",
+        "region": "대한민국"
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260526900130"
+     },
+     {
+      "rcept_no": "20260601901723",
+      "filed": "2026-06-01",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20251208900126",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "-",
+        "value": 11638260000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-09-30",
+        "title": "에너지산업용 증착장비 공급계약",
+        "period_start": "2025-09-30",
+        "period_end": "2027-07-31",
+        "party_hidden": true,
+        "ratio_pct": "10.31",
+        "recent_sales": "112925047956",
+        "region": "해외",
+        "correction_reason": "고객과의 협의에 의한 계약 정정",
+        "changes": [
+         [
+          "6. 주요 계약조건 - 대금지급 조건 등",
+          "계약 30% 조립완료 20% 납품 30% 설치/검수완료 10% 검수완료 후 10%",
+          "계약 30% 조립완료 20% 납품 15% 설치/검수완료 25% 검수완료 후 10%"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260601901723"
+     },
+     {
+      "rcept_no": "20260615900232",
+      "filed": "2026-06-15",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20260526900130",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "엘지디스플레이 주식회사",
+        "value": null,
+        "unit": null,
+        "kind": "공급계약",
+        "as_of_date": "2026-05-22",
+        "title": "OLED 디스플레이 대면적 증착장비",
+        "period_start": "2026-05-22",
+        "period_end": "2027-05-21",
+        "recent_sales": "515761033577",
+        "region": "대한민국",
+        "correction_reason": "계약금 수령 따른 문구 수정",
+        "changes": [
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 최근매출액은 2025년도 연결재무제표 기준 금액입니다. - 상기 계약기간 종료일은 양사 간 협의에 따라 변동될 수 있습니다. - 계약금액은 유보기한 종료 후 공시 할 예정입니다 - 상기 계약금 30%는 현재",
+          "- 상기 최근매출액은 2025년도 연결재무제표 기준 금액입니다. - 상기 계약기간 종료일은 양사 간 협의에 따라 변동될 수 있습니다. - 계약금액은 유보기한 종료 후 공시 할 예정입니다."
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260615900232"
+     },
+     {
+      "rcept_no": "20260623900180",
+      "filed": "2026-06-23",
+      "report": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+      "is_correction": true,
+      "corrects": "20251230900604",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "에스에프씨 주식회사",
+        "value": 7180000000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2025-04-03",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "period_start": "2025-04-03",
+        "period_end": "2025-12-09",
+        "ratio_pct": "6.36",
+        "recent_sales": "112925047956",
+        "region": "대한민국",
+        "correction_reason": "계약이행 완료에 따른 정정",
+        "changes": [
+         [
+          "2. 계약내역 - 확정 계약금액",
+          "6,462,000,000",
+          "7,180,000,000"
+         ],
+         [
+          "2. 계약내역 - 매출액 대비(%)",
+          "6,462,000,000",
+          "7,180,000,000"
+         ],
+         [
+          "2. 계약내역 - 매출액 대비(%)",
+          "5.72",
+          "6.36"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 계약금액은 공시 기준 강화에 따라 최초 계약금액 KRW7,180,000,000에서 공시일 현재 미수령 잔금 KRW718,000,000를 제외하여 산정한 금액입니다. 계약서상 총 계약금액 및 공급 범위(검수 ",
+          "- 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 계약서 수령일자입니다. - 본 계약은 이행 완료되었으며 대금 100% 수취 완료하였습니다."
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260623900180"
+     },
+     {
+      "rcept_no": "20260915900719",
+      "filed": "2026-09-15",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20260205900122",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "Anhui Hongxi Weixian Technology Co., LTD.",
+        "value": 18518220000.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2026-02-04",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2026-02-04",
+        "period_end": "2026-09-15",
+        "ratio_pct": "16.40",
+        "recent_sales": "112925047956",
+        "region": "중국",
+        "correction_reason": "계약금액 변경",
+        "changes": [
+         [
+          "2. 계약내역 확정계약금액",
+          "20,575,800,000",
+          "18,518,220,000"
+         ],
+         [
+          "2. 계약내역 계약금액 총액(원)",
+          "20,575,800,000",
+          "18,518,220,000"
+         ],
+         [
+          "2. 계약내역 매출액 대비(%)",
+          "18.22",
+          "16.40"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "- 상기 계약금액은 USD 14,200,000 이며, 2026.2.4일자 서울외국환거래소 매매기준율 1449.0원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상",
+          "- 상기 계약금액은 공시 기준 강화에 따라 최초 계약금액 USD14,200,000에서 공시일 현재 미수령 잔금 USD1,420,000를 제외하여 산정한 금액이며, 2026.2.4 일자 서울외국환거래소 매매기준율 KR"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260915900719"
+     },
+     {
+      "rcept_no": "20260930900851",
+      "filed": "2026-09-30",
+      "report": "[기재정정]단일판매ㆍ공급계약체결",
+      "is_correction": true,
+      "corrects": "20260219900167",
+      "superseded_by_later_filing": false,
+      "contents": [
+       {
+        "counterparty": "Jinan Goerpixel Technology Co., Ltd",
+        "value": 36940339800.0,
+        "unit": "krw",
+        "kind": "공급계약",
+        "as_of_date": "2026-01-08",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "period_start": "2026-01-08",
+        "period_end": "2026-09-30",
+        "ratio_pct": "32.71",
+        "recent_sales": "112925047956",
+        "region": "중국",
+        "correction_reason": "계약금액 변경",
+        "changes": [
+         [
+          "2. 계약내역 확정계약금액",
+          "41,044,822,000",
+          "36,940,339,800"
+         ],
+         [
+          "2. 계약내역 계약금액 총액(원)",
+          "41,044,822,000",
+          "36,940,339,800"
+         ],
+         [
+          "2. 계약내역 매출액 대비(%)",
+          "36.35",
+          "32.71"
+         ],
+         [
+          "10. 기타 투자판단에 참고할 사항",
+          "상기 계약금액은 USD28,340,000이며, 2026.1.8일자 서울외국환거래소 매매기준율 1,448.3원을 적용하여 산출한 금액입니다. - 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상기 계",
+          "- 상기 계약금액은 공시 기준 강화에 따라 최초 계약금액 USD28,340,000에서 공시일 현재 미수령 잔금 USD2,834,000를 제외하여 산정한 금액이며, 2026.1.8 일자 서울외국환거래소 매매기준율 KR"
+         ]
+        ]
+       }
+      ],
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930900851"
+     }
+    ],
+    "fields": "as_of_date: 계약일·결의일·해지일·보고서 기준일. period_start~period_end: 계약기간(시작일~종료일). ratio_pct: 최근 매출액 대비(%). equity_ratio_pct: 자기자본 대비(%). expected_date: 취득·처분 예정일자. shares: 취득·처분 주식수, shares_after·pct_after: 거래 뒤 소유주식수·지분율. changes: 정정 공시의 [항목, 정정 전, 정정 후]. reason: 해지·철회 사유. correction_reason: 정정 사유. 주주 목록(equity 의 in)에서: shares 는 기말 주식수, shares_begin·pct_begin 은 기초 주식수·지분율, holder_name_raw 는 그 보고서에 적힌 주주 이름(회사가 그 뒤 이름을 바꿨으면 지금 이름과 다르다. 그 시점을 묻는 답에는 이 이름을 쓴다), exited=true 는 기초에는 주식이 있었으나 기말에 0주가 된 주주(출자 목록에서는 기간 중에 다 처분한 출자), note 는 표의 비고. share_class 가 있으면 보통주가 아닌 줄(우선주·종류주·의결권 없는 주식)이고 그 값이 표에 적힌 주식 종류다. 보통주 기준을 물으면 share_class 가 없는 줄만 쓴다. treasury=true 는 회사가 가진 자기주식 줄이다(주주가 아니다). 지분율 0.0 은 반올림한 값이고 shares 가 있으면 주주다. reports: 같은 지분을 두 회사가 저마다 보고서에 적었을 때 표별 값(table, 지분율 value, 주식 수 shares, 그 표의 rcept_no). differs=true 면 두 보고서의 지분율이나 주식 수가 서로 다르다. 이때 줄의 detail 에는 shares 가 없으니 표의 값은 reports 에서 그 표의 rcept_no 와 함께 쓴다",
+    "note": "공급계약과 취득·처분 결정은 2024-01 이후 공시만, 사업보고서는 2023~2025 사업연도만 있습니다"
+   }
+  },
+  {
+   "tool": "get_relations",
+   "input": {
+    "company_id": 1439,
+    "as_of": "2026-09-30",
+    "rel_type": "supply_contract",
+    "direction": "out",
+    "counterparty_id": 1877,
+    "include_superseded": true
+   },
+   "result": {
+    "company": {
+     "company_id": 1439,
+     "name": "선익시스템",
+     "stock_code": "171090",
+     "market": "코스닥",
+     "group": null
+    },
+    "as_of": "2026-09-30",
+    "total": 4,
+    "truncated": false,
+    "affiliate_summary": null,
+    "relations": [
+     {
+      "type": "공급계약",
+      "subject": {
+       "company_id": 1439,
+       "name": "선익시스템",
+       "stock_code": "171090",
+       "market": "코스닥",
+       "group": null
+      },
+      "object": {
+       "company_id": 1877,
+       "name": "에스에프씨",
+       "stock_code": "112240",
+       "market": "비상장 등",
+       "group": null
+      },
+      "value": 7180000000,
+      "unit": "원",
+      "as_of_date": "2025-04-03",
+      "disclosed_date": "2025-04-03",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": "2025-11-27",
+      "detail": {
+       "title": "OLED 디스플레이 연구용 증착장비",
+       "period_start": "2025-04-03",
+       "period_end": "2025-11-28",
+       "ratio_pct": "6.36",
+       "recent_sales": "112925047956",
+       "region": "대한민국"
+      },
+      "rcept_no": [
+       "20250403900091"
+      ]
+     },
+     {
+      "type": "공급계약",
+      "subject": {
+       "company_id": 1439,
+       "name": "선익시스템",
+       "stock_code": "171090",
+       "market": "코스닥",
+       "group": null
+      },
+      "object": {
+       "company_id": 1877,
+       "name": "에스에프씨",
+       "stock_code": "112240",
+       "market": "비상장 등",
+       "group": null
+      },
+      "value": 7180000000,
+      "unit": "원",
+      "as_of_date": "2025-04-03",
+      "disclosed_date": "2025-11-27",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": "2025-12-30",
+      "detail": {
+       "title": "OLED 디스플레이 연구용 증착장비",
+       "period_start": "2025-04-03",
+       "period_end": "2025-12-09",
+       "ratio_pct": "6.36",
+       "recent_sales": "112925047956",
+       "region": "대한민국",
+       "correction_reason": "계약 종료일 변경에 따른 정정",
+       "changes": [
+        [
+         "5. 계약기간 - 종료일",
+         "2025-11-28",
+         "2025-12-09"
+        ]
+       ]
+      },
+      "rcept_no": [
+       "20251127900455"
+      ]
+     },
+     {
+      "type": "공급계약",
+      "subject": {
+       "company_id": 1439,
+       "name": "선익시스템",
+       "stock_code": "171090",
+       "market": "코스닥",
+       "group": null
+      },
+      "object": {
+       "company_id": 1877,
+       "name": "에스에프씨",
+       "stock_code": "112240",
+       "market": "비상장 등",
+       "group": null
+      },
+      "value": 6462000000,
+      "unit": "원",
+      "as_of_date": "2025-04-03",
+      "disclosed_date": "2025-12-30",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": "2026-06-23",
+      "detail": {
+       "title": "OLED 디스플레이 연구용 증착장비",
+       "period_start": "2025-04-03",
+       "period_end": "2025-12-09",
+       "ratio_pct": "5.72",
+       "recent_sales": "112925047956",
+       "region": "대한민국",
+       "correction_reason": "계약 금액 변경",
+       "changes": [
+        [
+         "2. 계약내역 - 확정 계약금액",
+         "7,180,000,000",
+         "6,462,000,000"
+        ],
+        [
+         "2. 계약내역 - 계약금액 총액(원)",
+         "7,180,000,000",
+         "6,462,000,000"
+        ],
+        [
+         "2. 계약내역 - 매출액 대비(%)",
+         "6.36",
+         "5.72"
+        ],
+        [
+         "10. 기타 투자판단에 참고할 사항",
+         "- 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 계약서 수령일자입니다. - 상기 계약기간 종료일은 장비 납품일로 양사 간 협의에 따라 변동될 수 있습니다.",
+         "- 상기 계약금액은 공시 기준 강화에 따라 최초 계약금액 KRW7,180,000,000에서 공시일 현재 미수령 잔금 KRW718,000,000를 제외하여 산정한 금액입니다. 계약서상 총 계약금액 및 공급 범위(검수 "
+        ]
+       ]
+      },
+      "rcept_no": [
+       "20251230900604"
+      ]
+     },
+     {
+      "type": "공급계약",
+      "subject": {
+       "company_id": 1439,
+       "name": "선익시스템",
+       "stock_code": "171090",
+       "market": "코스닥",
+       "group": null
+      },
+      "object": {
+       "company_id": 1877,
+       "name": "에스에프씨",
+       "stock_code": "112240",
+       "market": "비상장 등",
+       "group": null
+      },
+      "value": 7180000000,
+      "unit": "원",
+      "as_of_date": "2025-04-03",
+      "disclosed_date": "2026-06-23",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "title": "OLED 디스플레이 연구용 증착장비",
+       "period_start": "2025-04-03",
+       "period_end": "2025-12-09",
+       "ratio_pct": "6.36",
+       "recent_sales": "112925047956",
+       "region": "대한민국",
+       "correction_reason": "계약이행 완료에 따른 정정",
+       "changes": [
+        [
+         "2. 계약내역 - 확정 계약금액",
+         "6,462,000,000",
+         "7,180,000,000"
+        ],
+        [
+         "2. 계약내역 - 매출액 대비(%)",
+         "6,462,000,000",
+         "7,180,000,000"
+        ],
+        [
+         "2. 계약내역 - 매출액 대비(%)",
+         "5.72",
+         "6.36"
+        ],
+        [
+         "10. 기타 투자판단에 참고할 사항",
+         "- 상기 계약금액은 공시 기준 강화에 따라 최초 계약금액 KRW7,180,000,000에서 공시일 현재 미수령 잔금 KRW718,000,000를 제외하여 산정한 금액입니다. 계약서상 총 계약금액 및 공급 범위(검수 ",
+         "- 상기 최근매출액은 2024년도 연결재무제표 기준 금액입니다. - 상기 계약일자는 계약서 수령일자입니다. - 본 계약은 이행 완료되었으며 대금 100% 수취 완료하였습니다."
+        ]
+       ]
+      },
+      "rcept_no": [
+       "20260623900180"
+      ]
+     }
+    ],
+    "fields": "as_of_date: 계약일·결의일·해지일·보고서 기준일. period_start~period_end: 계약기간(시작일~종료일). ratio_pct: 최근 매출액 대비(%). equity_ratio_pct: 자기자본 대비(%). expected_date: 취득·처분 예정일자. shares: 취득·처분 주식수, shares_after·pct_after: 거래 뒤 소유주식수·지분율. changes: 정정 공시의 [항목, 정정 전, 정정 후]. reason: 해지·철회 사유. correction_reason: 정정 사유. 주주 목록(equity 의 in)에서: shares 는 기말 주식수, shares_begin·pct_begin 은 기초 주식수·지분율, holder_name_raw 는 그 보고서에 적힌 주주 이름(회사가 그 뒤 이름을 바꿨으면 지금 이름과 다르다. 그 시점을 묻는 답에는 이 이름을 쓴다), exited=true 는 기초에는 주식이 있었으나 기말에 0주가 된 주주(출자 목록에서는 기간 중에 다 처분한 출자), note 는 표의 비고. share_class 가 있으면 보통주가 아닌 줄(우선주·종류주·의결권 없는 주식)이고 그 값이 표에 적힌 주식 종류다. 보통주 기준을 물으면 share_class 가 없는 줄만 쓴다. treasury=true 는 회사가 가진 자기주식 줄이다(주주가 아니다). 지분율 0.0 은 반올림한 값이고 shares 가 있으면 주주다. reports: 같은 지분을 두 회사가 저마다 보고서에 적었을 때 표별 값(table, 지분율 value, 주식 수 shares, 그 표의 rcept_no). differs=true 면 두 보고서의 지분율이나 주식 수가 서로 다르다. 이때 줄의 detail 에는 shares 가 없으니 표의 값은 reports 에서 그 표의 rcept_no 와 함께 쓴다",
+    "unknown_listing": null,
+    "coverage": {
+     "source": "단일판매ㆍ공급계약 체결 공시 (건별로 공시한 계약만)",
+     "first_disclosed": "2024-01-02",
+     "last_disclosed": "2026-11-25"
+    },
+    "note": null
+   }
+  },
+  {
+   "tool": "show_on_graph",
+   "input": {
+    "highlight": [
+     1439,
+     1877
+    ],
+    "views": [
+     {
+      "kind": "timeline",
+      "company_id": 1439,
+      "as_of": "2026-09-30",
+      "since": "2025-04-01"
+     }
+    ]
+   },
+   "result": {
+    "shown": true,
+    "highlight": [
+     {
+      "company_id": 1439,
+      "name": "선익시스템",
+      "stock_code": "171090",
+      "market": "코스닥",
+      "group": null
+     },
+     {
+      "company_id": 1877,
+      "name": "에스에프씨",
+      "stock_code": "112240",
+      "market": "비상장 등",
+      "group": null
+     }
+    ],
+    "also": 0,
+    "note": "화면에 표시했습니다. 이어서 답을 쓰세요. 화면에 표시했다는 말은 답에 적지 않아도 됩니다. 카드에 나온 값을 답에서 다시 표로 늘어놓지 말고 요점과 해석만 적으세요",
+    "views": [
+     {
+      "shown": "선익시스템 공시 타임라인",
+      "summary": "2025-04-01 이후 공시 39건",
+      "notes": [
+       "공급계약과 지분 취득·처분 결정 공시만입니다(사업보고서 같은 정기 공시는 빠짐). 원의 크기는 계약·거래 금액입니다."
+      ]
+     }
+    ],
+    "_views": [
+     {
+      "kind": "timeline",
+      "title": "선익시스템 공시 타임라인",
+      "company": {
+       "id": 1439,
+       "name": "선익시스템"
+      },
+      "as_of": "2026-09-30",
+      "period": {
+       "from": "2025-04-01",
+       "to": "2026-09-30"
+      },
+      "events": [
+       {
+        "date": "2025-04-03",
+        "category": "공급계약",
+        "report": "단일판매ㆍ공급계약체결(자율공시)",
+        "counterparty": "에스에프씨 주식회사",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "amount": 7180000000.0,
+        "superseded": true,
+        "rcept": "20250403900091"
+       },
+       {
+        "date": "2025-04-14",
+        "category": "공급계약",
+        "report": "단일판매ㆍ공급계약체결(자율공시)",
+        "counterparty": "듀폰스페셜티머터리얼스코리아 유한회사",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "amount": 5962000000.0,
+        "superseded": true,
+        "rcept": "20250414900153"
+       },
+       {
+        "date": "2025-04-21",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Jiangsu Hantang International Trade Group Corp.,Ltd",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": null,
+        "superseded": true,
+        "rcept": "20250421900715"
+       },
+       {
+        "date": "2025-04-23",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Jiangsu Hantang International Trade Group Corp.,Ltd",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": null,
+        "superseded": true,
+        "rcept": "20250423900090"
+       },
+       {
+        "date": "2025-05-13",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "삼성디스플레이 주식회사",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "amount": 12823000000.0,
+        "superseded": false,
+        "rcept": "20250513900392"
+       },
+       {
+        "date": "2025-05-20",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Jiangsu Hantang International Trade Group Corp.,Ltd",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": 15228400000.0,
+        "superseded": true,
+        "rcept": "20250520900096"
+       },
+       {
+        "date": "2025-05-21",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Jiangsu Ximeida Technology Trading Co.,LTD",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": 33285000000.0,
+        "superseded": true,
+        "rcept": "20250521900366"
+       },
+       {
+        "date": "2025-05-26",
+        "category": "공급계약",
+        "report": "단일판매ㆍ공급계약체결",
+        "counterparty": "Beijing BOE CHUANGYUAN Technology Co., Ltd",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": 34422500000.0,
+        "superseded": true,
+        "rcept": "20250526900558"
+       },
+       {
+        "date": "2025-05-28",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "삼성 SDI 상해판매법인",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "amount": 6531064000.0,
+        "superseded": false,
+        "rcept": "20250528900060"
+       },
+       {
+        "date": "2025-07-11",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Jiangsu Ximeida Technology Trading Co.,LTD",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": 33285000000.0,
+        "superseded": true,
+        "rcept": "20250711900301"
+       },
+       {
+        "date": "2025-08-26",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Beijing BOE CHUANGYUAN Technology Co., Ltd",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": 34422500000.0,
+        "superseded": true,
+        "rcept": "20250826900171"
+       },
+       {
+        "date": "2025-09-23",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Jiangsu Ximeida Technology Trading Co.,LTD",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": 33285000000.0,
+        "superseded": false,
+        "rcept": "20250923900340"
+       },
+       {
+        "date": "2025-10-01",
+        "category": "공급계약",
+        "report": "단일판매ㆍ공급계약체결",
+        "counterparty": "-",
+        "title": "에너지산업용 증착장비 공급계약",
+        "amount": 11638260000.0,
+        "superseded": true,
+        "rcept": "20251001900214"
+       },
+       {
+        "date": "2025-11-27",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+        "counterparty": "에스에프씨 주식회사",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "amount": 7180000000.0,
+        "superseded": true,
+        "rcept": "20251127900455"
+       },
+       {
+        "date": "2025-12-08",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "-",
+        "title": "에너지산업용 증착장비 공급계약",
+        "amount": 11638260000.0,
+        "superseded": true,
+        "rcept": "20251208900126"
+       },
+       {
+        "date": "2025-12-30",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+        "counterparty": "에스에프씨 주식회사",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "amount": 6462000000.0,
+        "superseded": true,
+        "rcept": "20251230900604"
+       },
+       {
+        "date": "2025-12-30",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "SeeYA Display Co.,Ltd.",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": 28399018500.0,
+        "superseded": false,
+        "rcept": "20251230900673"
+       },
+       {
+        "date": "2025-12-30",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Jiangsu Hantang International Trade Group Corp.,Ltd",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": 13705560000.0,
+        "superseded": false,
+        "rcept": "20251230900748"
+       },
+       {
+        "date": "2025-12-30",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Shaanxi Lighte Optoelectronics Material Co.,Ltd",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "amount": 7200765000.0,
+        "superseded": false,
+        "rcept": "20251230900757"
+       },
+       {
+        "date": "2025-12-30",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+        "counterparty": "Shaanxi Lighte Optoelectronics Material Co.,Ltd",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "amount": 7167600000.0,
+        "superseded": false,
+        "rcept": "20251230900764"
+       },
+       {
+        "date": "2025-12-30",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+        "counterparty": "CHINA STAR OPTOELECTRONICS TECHNOLOGY CO., LTD",
+        "title": "디스플레이용 연구장비",
+        "amount": 5744604300.0,
+        "superseded": false,
+        "rcept": "20251230900778"
+       },
+       {
+        "date": "2026-01-08",
+        "category": "공급계약",
+        "report": "단일판매ㆍ공급계약체결",
+        "counterparty": "Jinan Goerpixel Technology Co., Ltd",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": 41044822000.0,
+        "superseded": true,
+        "rcept": "20260108900152"
+       },
+       {
+        "date": "2026-01-23",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Beijing BOE CHUANGYUAN Technology Co., Ltd",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": 30980250000.0,
+        "superseded": false,
+        "rcept": "20260123900573"
+       },
+       {
+        "date": "2026-01-30",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+        "counterparty": "듀폰스페셜티머터리얼스코리아 유한회사",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "amount": 4769600000.0,
+        "superseded": true,
+        "rcept": "20260130901251"
+       },
+       {
+        "date": "2026-01-30",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Chengdu BOE Display Technology Co.,Ltd",
+        "title": "OLED 디스플레이 양산용 증착장비",
+        "amount": 379778374800.0,
+        "superseded": false,
+        "rcept": "20260130901425"
+       },
+       {
+        "date": "2026-02-02",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Merck Performance Materials Ltd.",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "amount": 9750000000.0,
+        "superseded": false,
+        "rcept": "20260202901050"
+       },
+       {
+        "date": "2026-02-05",
+        "category": "공급계약",
+        "report": "단일판매ㆍ공급계약체결",
+        "counterparty": "Anhui Hongxi Weixian Technology Co., LTD.",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": 20575800000.0,
+        "superseded": true,
+        "rcept": "20260205900122"
+       },
+       {
+        "date": "2026-02-19",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Jinan Goerpixel Technology Co., Ltd",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": 41044822000.0,
+        "superseded": true,
+        "rcept": "20260219900167"
+       },
+       {
+        "date": "2026-02-25",
+        "category": "공급계약",
+        "report": "단일판매ㆍ공급계약체결",
+        "counterparty": "Chengdu BOE Display Technology Co., Ltd.",
+        "title": "OLED 디스플레이 양산용 증착장비",
+        "amount": null,
+        "superseded": true,
+        "rcept": "20260225900560"
+       },
+       {
+        "date": "2026-02-25",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Chengdu BOE Display Technology Co., Ltd.",
+        "title": "OLED 디스플레이 양산용 증착장비",
+        "amount": null,
+        "superseded": false,
+        "rcept": "20260225900897"
+       },
+       {
+        "date": "2026-03-27",
+        "category": "공급계약",
+        "report": "단일판매ㆍ공급계약체결",
+        "counterparty": "SeeYA Display Co.,Ltd.",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": null,
+        "superseded": true,
+        "rcept": "20260327900456"
+       },
+       {
+        "date": "2026-04-14",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "SeeYA Display Co.,Ltd.",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": null,
+        "superseded": false,
+        "rcept": "20260414900187"
+       },
+       {
+        "date": "2026-05-06",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+        "counterparty": "듀폰스페셜티머터리얼스코리아 유한회사",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "amount": 5962000000.0,
+        "superseded": false,
+        "rcept": "20260506900284"
+       },
+       {
+        "date": "2026-05-26",
+        "category": "공급계약",
+        "report": "단일판매ㆍ공급계약체결",
+        "counterparty": "엘지디스플레이 주식회사",
+        "title": "OLED 디스플레이 대면적 증착장비",
+        "amount": null,
+        "superseded": true,
+        "rcept": "20260526900130"
+       },
+       {
+        "date": "2026-06-01",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "-",
+        "title": "에너지산업용 증착장비 공급계약",
+        "amount": 11638260000.0,
+        "superseded": false,
+        "rcept": "20260601901723"
+       },
+       {
+        "date": "2026-06-15",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "엘지디스플레이 주식회사",
+        "title": "OLED 디스플레이 대면적 증착장비",
+        "amount": null,
+        "superseded": false,
+        "rcept": "20260615900232"
+       },
+       {
+        "date": "2026-06-23",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결(자율공시)",
+        "counterparty": "에스에프씨 주식회사",
+        "title": "OLED 디스플레이 연구용 증착장비",
+        "amount": 7180000000.0,
+        "superseded": false,
+        "rcept": "20260623900180"
+       },
+       {
+        "date": "2026-09-15",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Anhui Hongxi Weixian Technology Co., LTD.",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": 18518220000.0,
+        "superseded": false,
+        "rcept": "20260915900719"
+       },
+       {
+        "date": "2026-09-30",
+        "category": "정정",
+        "report": "[기재정정]단일판매ㆍ공급계약체결",
+        "counterparty": "Jinan Goerpixel Technology Co., Ltd",
+        "title": "Micro OLED 디스플레이 양산용 증착장비",
+        "amount": 36940339800.0,
+        "superseded": false,
+        "rcept": "20260930900851"
+       }
+      ],
+      "sources": [
+       "20250403900091",
+       "20250414900153",
+       "20250421900715",
+       "20250423900090",
+       "20250513900392",
+       "20250520900096",
+       "20250521900366",
+       "20250526900558",
+       "20250528900060",
+       "20250711900301",
+       "20250826900171",
+       "20250923900340",
+       "20251001900214",
+       "20251127900455",
+       "20251208900126",
+       "20251230900604",
+       "20251230900673",
+       "20251230900748",
+       "20251230900757",
+       "20251230900764",
+       "20251230900778",
+       "20260108900152",
+       "20260123900573",
+       "20260130901251",
+       "20260130901425",
+       "20260202901050",
+       "20260205900122",
+       "20260219900167",
+       "20260225900560",
+       "20260225900897",
+       "20260327900456",
+       "20260414900187",
+       "20260506900284",
+       "20260526900130",
+       "20260601901723",
+       "20260615900232",
+       "20260623900180",
+       "20260915900719",
+       "20260930900851"
+      ],
+      "notes": [
+       "공급계약과 지분 취득·처분 결정 공시만입니다(사업보고서 같은 정기 공시는 빠짐). 원의 크기는 계약·거래 금액입니다."
+      ],
+      "summary": "2025-04-01 이후 공시 39건",
+      "spec": {
+       "as_of": "2026-09-30",
+       "company_id": 1439,
+       "kind": "timeline",
+       "since": "2025-04-01"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

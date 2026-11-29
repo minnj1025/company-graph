@@ -1,0 +1,228 @@
+{
+ "id": "P37",
+ "question": "이수페타시스 사업보고서에 나온 사업 내용 요약이랑 유상증자나 전환사채 발행 결정 있었던 거 페이지로 정리 부탁해.",
+ "as_of": "2026-11-20",
+ "arm": "desk",
+ "model": "claude-haiku-5-5",
+ "answer": "이수페타시스(007660, company_id 3558), 조회시점 2026-11-20 기준입니다. 페이지 파일은 만들지 않고 글로 정리합니다.\n\n1. 사업 내용\n- 2025.12 사업보고서(접수 20260323000847)는 목록에는 있으나 본문을 읽지 못해 연간 사업 내용은 미보유입니다.\n- 대신 최근 정기보고서인 2026 반기보고서(접수 20260814002283, 2026.06 기준) 값입니다.\n- 사업부문: PCB사업 단일 부문. 국내 ㈜이수페타시스(고다층 PCB 양산·판매)와 해외 자회사(미국·중국·태국·홍콩 판매, 중국 후난 양산).\n- 매출 비중(연결, 반기 매출 720,170백만원): PCB 제품 95.92%, 상품 PCB 4.08%.\n- 매출 비중(별도, 반기 매출 584,593백만원): 인쇄회로기판 제품 99.61%, 상품 0.39%.\n- 주요 매출처(연결): A사 40.1%(288,666백만원). 10%를 넘는 곳은 1개사.\n- 고객: 글로벌 빅테크 기업 중심, 데이터센터·AI·통신장비 제조 기업.\n- 원재료(PCB사업, 2026.1~6 매입 265,088백만원): THIN CORE 47.61%(PANASONIC, EMC, 두산전자), PREPREG 33.45%(PANASONIC, TUC, 두산전자), COPPER FOIL 0.60%(롯데에너지머티리얼즈, Circuit Foil Luxemburg).\n- 생산(대구공장, 반기): 산업용 인쇄회로기판 115천㎡, 평균 가동률 96.8%.\n\n2. 유상증자·전환사채 발행 결정\n- 유상증자 1건: 접수 2025-04-07 (접수번호 20250407000884). 주주배정 후 실권주 일반공모, 시설자금 목적. 신주 10,162,800주(결정 전 발행주식총수 63,246,419주 대비 16.07%), 조달 규모 2,825억 원.\n- 이 자료에는 접수일만 있고 결정일은 없습니다. 납입 여부와 철회 여부는 확인되지 않았습니다.\n- 전환사채(CB) 발행 결정: 2024-01 이후 0건입니다. 수집 범위 안에서 없는 것으로 확인했습니다.\n\n연간 사업 내용이 꼭 필요하면 2025.12 사업보고서 본문을 다시 조회해야 하는데, 이번 조회에서는 본문 읽기가 실패했습니다.",
+ "tool_calls": [
+  {
+   "role": "lead",
+   "tool": "find_company",
+   "input": {
+    "name": "이수페타시스"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 258
+  },
+  {
+   "role": "lead",
+   "tool": "get_filings",
+   "input": {
+    "company_id": 3558,
+    "as_of": "2026-11-20",
+    "doc_type": "annual"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 1994
+  },
+  {
+   "role": "lead",
+   "tool": "get_filings",
+   "input": {
+    "company_id": 3558,
+    "as_of": "2026-11-20",
+    "doc_type": "event"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 3824
+  },
+  {
+   "role": "financials",
+   "tool": "get_capital_events",
+   "input": {
+    "company_id": 3558,
+    "as_of": "2026-11-20",
+    "kinds": [
+     "rights_issue",
+     "cb"
+    ],
+    "since": "2024-01-01"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 891
+  },
+  {
+   "role": "business",
+   "tool": "get_business",
+   "input": {
+    "company_id": 3558,
+    "as_of": "2026-11-20",
+    "sections": [
+     1,
+     2,
+     3,
+     4,
+     6
+    ]
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 10140
+  },
+  {
+   "role": "business",
+   "tool": "get_products",
+   "input": {
+    "company_id": 3558,
+    "as_of": "2026-11-20"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 964
+  },
+  {
+   "role": "business",
+   "tool": "get_filings",
+   "input": {
+    "company_id": 3558,
+    "as_of": "2026-11-20",
+    "doc_type": "annual"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 1994
+  },
+  {
+   "role": "financials",
+   "tool": "get_coverage",
+   "input": {},
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 2386
+  },
+  {
+   "role": "lead",
+   "tool": "desk_check",
+   "input": {
+    "answer": "이수페타시스(007660, 유가증권, company_id 3558), 조회시점 2026-11-20.\n\n1. 사업 내용\n- 2025.12 사업보고서(접수 20260323000847)는 공시 목록에 있지만 본문 조회가 실패해 연간 사업 내용은 미보유.\n- 대신 가장 최근 정기보고서인 2026 반기보고서(접수 20260814002283, 2026.06 기준) 값:\n  - 사업부문: PCB사업 단일 부문. 국내 ㈜이수페타시스(고다층 PCB 양산·판매), 해외 자회사(미국·중국·태국·홍콩 판매, 중국 후난 양산).\n  - 매출 비중(연결, 반기 매출 720,170백만원): PCB 제품 95.92%, 상품 PCB 4.08%.\n  - 매출 비중(별도, 반기 매출 584,593백만원): 인쇄회로기판 제품 99.61%, 상품 0.39%.\n  - 주요 매출처(연결): A사 40.1%(288,666백만원). 10% 넘는 곳 1개사.\n  - 고객: 글로벌 빅테크 기업 중심, 데이터센터·AI·통신장비 제조 기업.\n  - 원재료(PCB사업, 2026.1~6 매입 265,088백만원): THIN CORE 47.61%(PANASONIC, EMC, 두산전자), PREPREG 33.45%(PANASONIC, TUC, 두산전자), COPPER FOIL 0.60%(롯데에너지머티리얼즈, Circuit Foil Luxemburg).\n  - 생산(대구공장, 반기): 산업용 인쇄회로기판 115천㎡, 평균 가동률 96.8%.\n\n2. 유상증자·전환사채 발행 결정\n- 유상증자 1건: 접수 2025-04-07(접수번호 20250407000884). 주주배정 후 실권주 일반공모, 시설자금 목적. 신주 10,162,800주(결정 전 발행주식총수 63,246,419주 대비 16.07%), 조달 규모 2,825억 원.\n  - 자료에는 접수일만 있고 결정일 필드는 없음. 납입·철회 여부는 확인 안 됨.\n- 전환사채(CB) 발행 결정: 2024-01 이후 0건(수집 범위 안).",
+    "as_of": "2026-11-20",
+    "question": "이수페타시스 사업보고서 사업 내용 요약, 유상증자·전환사채 발행 결정"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 67
+  }
+ ],
+ "cited": [
+  "20250407000884",
+  "20260323000847",
+  "20260814002283"
+ ],
+ "cited_not_in_results": [],
+ "split": {
+  "decided": true,
+  "expected": true
+ },
+ "agents": [
+  {
+   "role": "lead",
+   "seconds": 125.8,
+   "exit_reason": "done",
+   "usd": 0.004208335,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 54428,
+    "output_tokens": 4321,
+    "cache_read_tokens": 41351,
+    "cache_write_tokens": 13065,
+    "total_tokens": 58749,
+    "total_including_auxiliary": 58749
+   }
+  },
+  {
+   "role": "financials",
+   "child": "03-financials",
+   "status": "ok",
+   "exit_reason": "done",
+   "seconds": 50.1,
+   "usd": 0.001325825,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 25418,
+    "output_tokens": 924,
+    "cache_read_tokens": 20115,
+    "cache_write_tokens": 5295,
+    "total_tokens": 26342,
+    "total_including_auxiliary": 26342
+   },
+   "facts": 1,
+   "dropped": 0,
+   "problems": [],
+   "calls": 2,
+   "off_role_calls": 0
+  },
+  {
+   "role": "business",
+   "child": "02-business",
+   "status": "ok",
+   "exit_reason": "done",
+   "seconds": 60.7,
+   "usd": 0.004917445,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 31488,
+    "output_tokens": 4205,
+    "cache_read_tokens": 9747,
+    "cache_write_tokens": 21735,
+    "total_tokens": 35693,
+    "total_including_auxiliary": 35693
+   },
+   "facts": 7,
+   "dropped": 0,
+   "problems": [],
+   "calls": 3,
+   "off_role_calls": 0
+  }
+ ],
+ "off_role_calls": 0,
+ "checks": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "human": {
+  "interventions": 0,
+  "reasons": []
+ },
+ "cost_usd": 0.01045,
+ "unknown_cost_agents": 0,
+ "seconds": 125.8,
+ "hermes_version": "Hermes Agent v0.23.3 (2026.9.24) · upstream caafe538\nInstall directory: /opt/hermes\nInstall method: ",
+ "config_hash": "9c792f51b1e4da99f1349561b031f8c67db57978f5fad581db257f5fddcb30a1",
+ "instructions_hash": "d54f81536d0bd7795981ba472869aba72099700f2157371289b2854f65bacb5d",
+ "ledger_ok": {
+  "gate": true,
+  "manager": true
+ },
+ "run_id": "5b19b9be0bd030759450b78c",
+ "final_equals_last_checked": false,
+ "final_check": {
+  "ok": true,
+  "problems": []
+ }
+}

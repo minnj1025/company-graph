@@ -1,0 +1,829 @@
+{
+ "question": "한화에어로스페이스 유상증자 결정 내용하고 그 뒤 주주 구성이 어떤지 정리해서 남겨 줘. 페이지로",
+ "as_of": "2026-11-19",
+ "model": "claude-haiku-5-5",
+ "answer": "**한화에어로스페이스(012450) 유상증자 결정과 이후 주주 구성 정리** (조회 시점 2026-11-19)\n\n이 DB에서 확인되는 것은 결정 공시와 공시된 지분 수치입니다. 실제 납입·발행 여부와 철회 여부는 확인할 수 없습니다.\n\n**1. 유상증자 결정 (2024-01 이후 2건)**\n\n| 접수일 | 방식 | 신주 수 | 발행주식총수 대비 | 금액(예정) | 자금 용도 | 접수번호 |\n|---|---|---|---|---|---|---|\n| 2025-04-18 | 제3자배정증자 | 1,715,040주 | 3.76% | 1,300,000,000,000원 (1조 3,000억 원) | 시설자금 5,000억 원, 타법인 증권 취득 8,000억 원 | 20250418000538 |\n| 2025-06-27 | 주주배정 후 실권주 일반공모 | 4,267,200주 | 9.02% | 2,918,800,000,000원 (2조 9,188억 원) | 시설자금 7,000억 원, 타법인 증권 취득 2조 2,188억 원 | 20250627000349 |\n\n- 두 건의 신주 합계는 5,982,240주, 예정 금액 합계는 4조 2,188억 원입니다.\n- 결정 전 발행주식총수는 각각 45,581,161주(4월), 47,296,201주(6월)로 공시되어 있습니다.\n- 2026년에 나온 유상증자 결정은 없습니다.\n\n**2. 이후 주주 구성 (사업보고서 기준일 2025-12-31)**\n\n최대주주와 특수관계인의 보통주 합계는 18,331,035주, 35.55%이며, 기초(2025-01-01)의 33.98%에서 늘었습니다. 출처는 접수번호 20260316001112입니다.\n\n| 주주 | 관계 | 주식 수 | 지분율 |\n|---|---|---|---|\n| ㈜한화 | 최대주주 본인 | 16,595,161주 | 32.18% |\n| Hanwha Impact Partners Inc. | 특수관계인(계열회사), 제3자배정 참여 | 1,171,584주 | 2.27% |\n| Hanwha Energy Corporation Singapore Pte. Ltd. | 특수관계인(계열회사), 제3자배정 참여 | 380,419주 | 0.74% |\n| 한화에너지㈜ | 특수관계인(계열회사), 제3자배정 참여 | 163,037주 | 0.32% |\n| 손재일 | 특수관계인(임원) | 11,113주 | 0.02% |\n| 김동관 | 특수관계인(임원) | 4,954주 | 0.01% |\n| 안병철 | 특수관계인(임원, 2025.12.31 중도사임) | 4,767주 | 0.01% |\n\n- 이 표는 최대주주와 특수관계인만 담고 있습니다. 5% 이상 주주 전체가 아닙니다.\n- 주식 수 합계 18,331,035주는 표의 각 행을 더한 값과 일치합니다.\n\n**3. 5% 대량보유 보고 (가장 최근 보고 기준)**\n\n- 한화: 35.71%, 18,413,055주. 보고일 2026-09-23, 사유는 \"양도제한조건부주식 부여 계약 체결 및 특별관계자 변동에 따른 보고\"입니다. 접수번호 20260923000545.\n- 국민연금공단: 7.92%, 4,081,625주. 보고일 2025-08-27, 사유는 \"단순투자목적에서 일반투자목적으로 보유목적 변경\"입니다. 접수번호 20250827000409.\n\n한화의 두 수치(사업보고서 32.18%, 5% 보고 35.71%)는 기준일과 집계 방식이 달라 서로 다릅니다. 더하지 않습니다.\n\n**이 DB로 알 수 없는 것**\n- 유상증자 실제 납입 결과와 실권주 처리 결과.\n- 2026년 반기·분기 기준 주주 구성. 반기·분기보고서의 주주 표는 아직 수집되지 않았습니다.\n- 5% 미만 주주와 소액주주의 세부 구성, 기관·외국인 수급.",
+ "followups": [
+  "한화에어로스페이스 최근 1년 임원·주요주주 주식 증감은?",
+  "한화에어로스페이스 타법인 주식 취득 결정 내역은?",
+  "한화에어로스페이스 2025년 배당과 자기주식 취득 결정은?"
+ ],
+ "stop_reason": "end_turn",
+ "tool_calls": [
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "한화에어로스페이스"
+   },
+   "error": null,
+   "total": null,
+   "chars": 197
+  },
+  {
+   "tool": "read_skill",
+   "input": {
+    "names": [
+     "capital-dividends",
+     "holders-insiders"
+    ]
+   },
+   "error": null,
+   "total": null,
+   "chars": 1083
+  },
+  {
+   "tool": "get_capital_events",
+   "input": {
+    "company_id": 4162,
+    "as_of": "2026-11-19",
+    "kinds": [
+     "rights_issue",
+     "rights_bonus_issue"
+    ]
+   },
+   "error": null,
+   "total": 2,
+   "chars": 1155
+  },
+  {
+   "tool": "get_relations",
+   "input": {
+    "company_id": 4162,
+    "as_of": "2026-11-19",
+    "rel_type": "equity",
+    "direction": "in"
+   },
+   "error": null,
+   "total": 8,
+   "chars": 6782
+  },
+  {
+   "tool": "get_major_holders",
+   "input": {
+    "company_id": 4162,
+    "as_of": "2026-11-19"
+   },
+   "error": null,
+   "total": null,
+   "chars": 1841
+  },
+  {
+   "tool": "show_on_graph",
+   "input": {
+    "highlight": [
+     4162
+    ],
+    "also": [
+     3972,
+     5226,
+     2342
+    ],
+    "views": [
+     {
+      "kind": "dilution",
+      "company_id": 4162,
+      "as_of": "2026-11-19"
+     },
+     {
+      "kind": "holders",
+      "company_id": 4162,
+      "as_of": "2026-11-19"
+     }
+    ],
+    "as_of": "2026-11-19"
+   },
+   "error": null,
+   "total": null,
+   "chars": 691
+  }
+ ],
+ "cited": [
+  "20250418000538",
+  "20250627000349",
+  "20250827000409",
+  "20260923000545"
+ ],
+ "cited_not_in_results": [],
+ "usage": {
+  "input_tokens": 10,
+  "output_tokens": 4570,
+  "cache_read_input_tokens": 83264,
+  "cache_creation_input_tokens": 8963
+ },
+ "seconds": 21.2,
+ "wording": {
+  "flagged": [],
+  "retried": false,
+  "left": []
+ },
+ "id": "P20",
+ "arm": "A",
+ "split_expected": true,
+ "cost_usd": 0.004239,
+ "results": [
+  {
+   "tool": "find_company",
+   "input": {
+    "name": "한화에어로스페이스"
+   },
+   "result": {
+    "candidates": [
+     {
+      "company_id": 4162,
+      "name": "한화에어로스페이스",
+      "stock_code": "012450",
+      "market": "유가증권",
+      "group": "한화"
+     }
+    ],
+    "note": "group 은 공정위 2026년 5월 지정 대규모기업집단 이름입니다. group 이 null 이면 지정 집단 소속이 아닙니다"
+   }
+  },
+  {
+   "tool": "read_skill",
+   "input": {
+    "names": [
+     "capital-dividends",
+     "holders-insiders"
+    ]
+   },
+   "result": {
+    "skills": [
+     {
+      "name": "capital-dividends",
+      "rules": "증자·사채·자사주·배당을 묻는 질문 (\"○○ 유상증자 했어?\", \"전환사채 전환가액\", \"자사주 얼마나 산대\", \"배당 얼마 줘\", \"주주환원\")\n- 증자, 감자, 전환사채·신주인수권부사채·교환사채, 자기주식 취득·처분 결정은 get_capital_events, 배당과 해마다의 자기주식 취득 결정 합계는 get_dividends 를 씁니다.\n- 결정 공시라는 것을 밝힙니다. 실제로 납입·발행·전환·취득됐는지, 철회됐는지는 이 DB에 없습니다. 금액은 결정에 적힌 예정 금액입니다. 자기주식 소각은 감자결정으로 공시한 것(treasury_cancel)만 있습니다.\n- 사채의 주식 수는 전환·행사되면 생길 수 있는 주식 수이고, 아직 생긴 주식이 아닙니다. 앞으로의 배당이나 희석 효과는 짐작하지 않습니다."
+     },
+     {
+      "name": "holders-insiders",
+      "rules": "5% 주주와 내부자 매매를 묻는 질문 (\"○○ 5% 이상 주주\", \"국민연금이 ○○ 지분 몇 %\", \"○○ 임원들 주식 팔았어\", \"회장이 지분 늘렸어\")\n- 5% 이상 주주와 그 변화는 get_major_holders, 임원·주요주주의 주식 증감은 get_insider_trades 를 씁니다. 최대주주와 특수관계인의 합계는 get_relations(equity, in)에 따로 있습니다.\n- 5% 보고의 비율은 대표보고자와 특별관계자를 합친 값입니다. 최대주주 쪽 보고와 사업보고서의 최대주주 합계를 더하지 않습니다.\n- 기간을 정확히 적습니다. get_insider_trades 의 기본은 조회 시점까지 90일이고, \"9월 한 달\"처럼 물으면 since 와 until 을 줍니다. 날짜는 거래일이 아니라 보고 접수일이라고 밝힙니다.\n- 거래 단가와 금액, 실제 거래일, 장내·장외 구분, 증여·상속 같은 사유, 기관·외국인 수급, 공매도는 이 DB에 없다고 답합니다. 왜 샀는지 팔았는지, 앞으로 살지 팔지는 짐작하지 않습니다. 5% 보고의 보고 사유(reason)는 적혀 있는 그대로만 옮깁니다."
+     }
+    ]
+   }
+  },
+  {
+   "tool": "get_capital_events",
+   "input": {
+    "company_id": 4162,
+    "as_of": "2026-11-19",
+    "kinds": [
+     "rights_issue",
+     "rights_bonus_issue"
+    ]
+   },
+   "result": {
+    "company": {
+     "company_id": 4162,
+     "name": "한화에어로스페이스",
+     "stock_code": "012450",
+     "market": "유가증권",
+     "group": "한화"
+    },
+    "from": "2024-01-01",
+    "to": "2026-11-19",
+    "total": 2,
+    "by_kind": {
+     "rights_issue": {
+      "kind_name": "유상증자",
+      "count": 2,
+      "shares": 5982240,
+      "amount": "4조 2,188억 원"
+     }
+    },
+    "events": [
+     {
+      "date": "2025-06-27",
+      "kind": "rights_issue",
+      "kind_name": "유상증자",
+      "rcept_no": [
+       "20250627000349"
+      ],
+      "shares": 4267200,
+      "shares_before": 47296201,
+      "new_shares_pct_of_before": 9.02,
+      "amount": "2조 9,188억 원",
+      "method": "주주배정후 실권주 일반공모",
+      "use_of_funds": {
+       "시설자금": "7,000억 원",
+       "타법인 증권 취득자금": "2조 2,188억 원"
+      }
+     },
+     {
+      "date": "2025-04-18",
+      "kind": "rights_issue",
+      "kind_name": "유상증자",
+      "rcept_no": [
+       "20250418000538"
+      ],
+      "shares": 1715040,
+      "shares_before": 45581161,
+      "new_shares_pct_of_before": 3.76,
+      "amount": "1조 3,000억 원",
+      "method": "제3자배정증자",
+      "use_of_funds": {
+       "시설자금": "5,000억 원",
+       "타법인 증권 취득자금": "8,000억 원"
+      }
+     }
+    ],
+    "truncated": false,
+    "note": "결정 공시만 있다. 실제 납입·발행 여부, 사채의 실제 전환·행사 주식 수, 자기주식의 실제 취득 결과, 철회는 이 자료에 없다. 자기주식 소각은 감자결정으로 공시한 것만 있다(treasury_cancel). 거래소에만 낸 소각 결정과 2024-01 이전 결정은 없다. date 는 그 결정의 마지막 정정 공시 접수일일 수 있다(API 가 정정된 내용만 준다). shares 는 사채의 경우 전환·행사·교환으로 생길 수 있는 주식 수다."
+   }
+  },
+  {
+   "tool": "get_relations",
+   "input": {
+    "company_id": 4162,
+    "as_of": "2026-11-19",
+    "rel_type": "equity",
+    "direction": "in"
+   },
+   "result": {
+    "company": {
+     "company_id": 4162,
+     "name": "한화에어로스페이스",
+     "stock_code": "012450",
+     "market": "유가증권",
+     "group": "한화"
+    },
+    "as_of": "2026-11-19",
+    "total": 8,
+    "truncated": false,
+    "affiliate_summary": null,
+    "holder_table_total": {
+     "pct": "35.55",
+     "shares": "18,331,035",
+     "pct_begin": "33.98",
+     "shares_begin": "15,487,448",
+     "note": "최대주주와 특수관계인의 합계(보통주). pct 는 기말, pct_begin 은 기초"
+    },
+    "relations": [
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 3972,
+       "name": "한화",
+       "stock_code": "000880",
+       "market": "유가증권",
+       "group": "한화"
+      },
+      "object": {
+       "company_id": 4162,
+       "name": "한화에어로스페이스",
+       "stock_code": "012450",
+       "market": "유가증권",
+       "group": "한화"
+      },
+      "value": 32.18,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-31",
+      "disclosed_by": "양쪽 공시에서 확인",
+      "reports": [
+       {
+        "table": "타법인출자 현황",
+        "filer": "한화",
+        "value": 32.18,
+        "shares": "16,595,161",
+        "rcept_no": "20260331003871"
+       },
+       {
+        "table": "최대주주 현황",
+        "filer": "한화에어로스페이스",
+        "value": 32.18,
+        "shares": "16,595,161",
+        "rcept_no": "20260316001112"
+       }
+      ],
+      "differs": false,
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": " 경영참여 ",
+       "shares": "16,595,161",
+       "relation_to_filer": "최대주주 본인",
+       "holder_name_raw": "㈜한화",
+       "shares_begin": "15,475,456",
+       "pct_begin": "33.95",
+       "note": "주주배정 유상증자 참여"
+      },
+      "rcept_no": [
+       "20260316001112",
+       "20260331003871"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": null,
+       "name": "Hanwha Impact Partners Inc.",
+       "note": "원장에 없는 주주 (개인, 정부, 비상장·해외 법인 등. 이름만 있음)"
+      },
+      "object": {
+       "company_id": 4162,
+       "name": "한화에어로스페이스",
+       "stock_code": "012450",
+       "market": "유가증권",
+       "group": "한화"
+      },
+      "value": 2.27,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-16",
+      "disclosed_by": "상대가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "shares": "1,171,584",
+       "relation_to_filer": "특수관계인\n(계열회사)",
+       "holder_name_raw": "Hanwha Impact Partners Inc.",
+       "shares_begin": "0",
+       "pct_begin": "0.00",
+       "note": "제3자배정 유상증자 참여"
+      },
+      "rcept_no": [
+       "20260316001112"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": null,
+       "name": "Hanwha Energy Corporation Singapore Pte. Ltd.",
+       "note": "원장에 없는 주주 (개인, 정부, 비상장·해외 법인 등. 이름만 있음)"
+      },
+      "object": {
+       "company_id": 4162,
+       "name": "한화에어로스페이스",
+       "stock_code": "012450",
+       "market": "유가증권",
+       "group": "한화"
+      },
+      "value": 0.74,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-16",
+      "disclosed_by": "상대가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "shares": "380,419",
+       "relation_to_filer": "특수관계인\n(계열회사)",
+       "holder_name_raw": "Hanwha Energy Corporation Singapore Pte. Ltd.",
+       "shares_begin": "0",
+       "pct_begin": "0.00",
+       "note": "제3자배정 유상증자 참여"
+      },
+      "rcept_no": [
+       "20260316001112"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 5226,
+       "name": "한화에너지",
+       "stock_code": null,
+       "market": "원장에 이름만 있음",
+       "group": null
+      },
+      "object": {
+       "company_id": 4162,
+       "name": "한화에어로스페이스",
+       "stock_code": "012450",
+       "market": "유가증권",
+       "group": "한화"
+      },
+      "value": 0.32,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-16",
+      "disclosed_by": "상대가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "shares": "163,037",
+       "relation_to_filer": "특수관계인\n(계열회사)",
+       "holder_name_raw": "한화에너지㈜",
+       "shares_begin": "0",
+       "pct_begin": "0.00",
+       "note": "제3자배정 유상증자 참여"
+      },
+      "rcept_no": [
+       "20260316001112"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": null,
+       "name": "손재일",
+       "note": "원장에 없는 주주 (개인, 정부, 비상장·해외 법인 등. 이름만 있음)"
+      },
+      "object": {
+       "company_id": 4162,
+       "name": "한화에어로스페이스",
+       "stock_code": "012450",
+       "market": "유가증권",
+       "group": "한화"
+      },
+      "value": 0.02,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-16",
+      "disclosed_by": "상대가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "shares": "11,113",
+       "relation_to_filer": "특수관계인\n(임원)",
+       "holder_name_raw": "손재일",
+       "shares_begin": "8,867",
+       "pct_begin": "0.02",
+       "note": "보통주 장내매수 및 주주배정 유상증자 참여"
+      },
+      "rcept_no": [
+       "20260316001112"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": null,
+       "name": "김동관",
+       "note": "원장에 없는 주주 (개인, 정부, 비상장·해외 법인 등. 이름만 있음)"
+      },
+      "object": {
+       "company_id": 4162,
+       "name": "한화에어로스페이스",
+       "stock_code": "012450",
+       "market": "유가증권",
+       "group": "한화"
+      },
+      "value": 0.01,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-16",
+      "disclosed_by": "상대가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "shares": "4,954",
+       "relation_to_filer": "특수관계인\n(임원)",
+       "holder_name_raw": "김동관",
+       "shares_begin": "0",
+       "pct_begin": "0.00",
+       "note": "보통주 장내매수 및 주주배정 유상증자 참여"
+      },
+      "rcept_no": [
+       "20260316001112"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": null,
+       "name": "안병철",
+       "note": "원장에 없는 주주 (개인, 정부, 비상장·해외 법인 등. 이름만 있음)"
+      },
+      "object": {
+       "company_id": 4162,
+       "name": "한화에어로스페이스",
+       "stock_code": "012450",
+       "market": "유가증권",
+       "group": "한화"
+      },
+      "value": 0.01,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-16",
+      "disclosed_by": "상대가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "shares": "4,767",
+       "relation_to_filer": "특수관계인\n(임원)",
+       "holder_name_raw": "안병철",
+       "shares_begin": "3,125",
+       "pct_begin": "0.01",
+       "note": "보통주 장내매수 및 주주배정 유상증자 참여\n- 2025.12.31 중도사임"
+      },
+      "rcept_no": [
+       "20260316001112"
+      ]
+     },
+     {
+      "type": "지분",
+      "subject": {
+       "company_id": 2342,
+       "name": "현대해상",
+       "stock_code": "001450",
+       "market": "유가증권",
+       "group": "현대해상화재보험"
+      },
+      "object": {
+       "company_id": 4162,
+       "name": "한화에어로스페이스",
+       "stock_code": "012450",
+       "market": "유가증권",
+       "group": "한화"
+      },
+      "value": 0.0,
+      "unit": "%",
+      "as_of_date": "2025-12-31",
+      "disclosed_date": "2026-03-12",
+      "disclosed_by": "주체가 공시",
+      "stale": null,
+      "superseded_on": null,
+      "detail": {
+       "purpose": " 단순투자 ",
+       "shares": "137",
+       "shares_begin": "0",
+       "pct_begin": "0.0"
+      },
+      "rcept_no": [
+       "20260312001448"
+      ]
+     }
+    ],
+    "fields": "as_of_date: 계약일·결의일·해지일·보고서 기준일. period_start~period_end: 계약기간(시작일~종료일). ratio_pct: 최근 매출액 대비(%). equity_ratio_pct: 자기자본 대비(%). expected_date: 취득·처분 예정일자. shares: 취득·처분 주식수, shares_after·pct_after: 거래 뒤 소유주식수·지분율. changes: 정정 공시의 [항목, 정정 전, 정정 후]. reason: 해지·철회 사유. correction_reason: 정정 사유. 주주 목록(equity 의 in)에서: shares 는 기말 주식수, shares_begin·pct_begin 은 기초 주식수·지분율, holder_name_raw 는 그 보고서에 적힌 주주 이름(회사가 그 뒤 이름을 바꿨으면 지금 이름과 다르다. 그 시점을 묻는 답에는 이 이름을 쓴다), exited=true 는 기초에는 주식이 있었으나 기말에 0주가 된 주주(출자 목록에서는 기간 중에 다 처분한 출자), note 는 표의 비고. share_class 가 있으면 보통주가 아닌 줄(우선주·종류주·의결권 없는 주식)이고 그 값이 표에 적힌 주식 종류다. 보통주 기준을 물으면 share_class 가 없는 줄만 쓴다. treasury=true 는 회사가 가진 자기주식 줄이다(주주가 아니다). 지분율 0.0 은 반올림한 값이고 shares 가 있으면 주주다. reports: 같은 지분을 두 회사가 저마다 보고서에 적었을 때 표별 값(table, 지분율 value, 주식 수 shares, 그 표의 rcept_no). differs=true 면 두 보고서의 지분율이나 주식 수가 서로 다르다. 이때 줄의 detail 에는 shares 가 없으니 표의 값은 reports 에서 그 표의 rcept_no 와 함께 쓴다",
+    "unknown_listing": null,
+    "coverage": {
+     "source": "사업보고서의 타법인 출자현황과 최대주주 현황 (반기·분기보고서의 표는 아직 없음). 주주 쪽은 최대주주와 그 특수관계인만 있고, 5% 이상 주주 전체가 아니다. 사업보고서 뒤의 지분 변화와 5% 이상 주주는 5% 대량보유 보고(get_major_holders)에, 임원·주요주주의 주식 증감은 get_insider_trades 에 있다. 개인·정부 같은 원장에 없는 주주는 이름만 있다. 지분율은 그 표에 적힌 값으로, 회사에 따라 우선주를 포함한 발행주식총수 기준이다. 같은 보고서의 5% 이상 주주 표(보통주나 의결권 있는 주식 기준)의 값과 다를 수 있다",
+     "first_disclosed": "2023-04-13",
+     "last_disclosed": "2026-10-01"
+    },
+    "note": null
+   }
+  },
+  {
+   "tool": "get_major_holders",
+   "input": {
+    "company_id": 4162,
+    "as_of": "2026-11-19"
+   },
+   "result": {
+    "company": {
+     "company_id": 4162,
+     "name": "한화에어로스페이스",
+     "stock_code": "012450",
+     "market": "유가증권",
+     "group": "한화"
+    },
+    "holders": [
+     {
+      "reporter": "한화",
+      "date": "2026-09-23",
+      "pct": 35.71,
+      "pct_change": -0.03,
+      "shares": 18413055,
+      "shares_change": -17440,
+      "reason": "양도제한조건부주식 부여 계약 체결 및\n특별관계자 변동에 따른 보고",
+      "rcept_no": [
+       "20260923000545"
+      ],
+      "status": "5% 이상",
+      "reporter_company": {
+       "company_id": 3972,
+       "name": "한화",
+       "stock_code": "000880",
+       "market": "유가증권",
+       "group": "한화"
+      }
+     },
+     {
+      "reporter": "국민연금공단",
+      "date": "2025-08-27",
+      "pct": 7.92,
+      "pct_change": 0.36,
+      "shares": 4081625,
+      "shares_change": 253668,
+      "reason": "단순투자목적에서 일반투자목적으로 보유목적 변경",
+      "rcept_no": [
+       "20250827000409"
+      ],
+      "status": "5% 이상"
+     }
+    ],
+    "recent_reports": [
+     {
+      "reporter": "한화",
+      "date": "2026-09-23",
+      "pct": 35.71,
+      "pct_change": -0.03,
+      "shares": 18413055,
+      "shares_change": -17440,
+      "reason": "양도제한조건부주식 부여 계약 체결 및\n특별관계자 변동에 따른 보고",
+      "rcept_no": [
+       "20260923000545"
+      ],
+      "reporter_company": {
+       "company_id": 3972,
+       "name": "한화",
+       "stock_code": "000880",
+       "market": "유가증권",
+       "group": "한화"
+      }
+     },
+     {
+      "reporter": "한화",
+      "date": "2026-01-13",
+      "pct": 35.74,
+      "pct_change": 0.0,
+      "shares": 18430495,
+      "shares_change": 50,
+      "reason": "특별관계자의 주식매수에 따른 변동보고",
+      "rcept_no": [
+       "20260113000652"
+      ],
+      "reporter_company": {
+       "company_id": 3972,
+       "name": "한화",
+       "stock_code": "000880",
+       "market": "유가증권",
+       "group": "한화"
+      }
+     },
+     {
+      "reporter": "한화",
+      "date": "2026-01-08",
+      "pct": 35.74,
+      "pct_change": -0.06,
+      "shares": 18430445,
+      "shares_change": -30373,
+      "reason": "특별관계자 변동에 따른 보고 및\n보유주식 등에 관한 계약의 변경",
+      "rcept_no": [
+       "20260108000435"
+      ],
+      "reporter_company": {
+       "company_id": 3972,
+       "name": "한화",
+       "stock_code": "000880",
+       "market": "유가증권",
+       "group": "한화"
+      }
+     }
+    ],
+    "recent_from": "2025-11-19",
+    "total_reports": 8,
+    "note": "5% 보고의 비율은 대표보고자와 특별관계자를 합친 값이다. 서로 특별관계인 보고자(예: 최대주주와 그 계열사)가 따로 보고했으면 비율을 더하면 겹칠 수 있다. 최대주주와 특수관계인의 지분 합계는 사업보고서의 최대주주 현황(get_relations equity in)이 따로 있다."
+   }
+  },
+  {
+   "tool": "show_on_graph",
+   "input": {
+    "highlight": [
+     4162
+    ],
+    "also": [
+     3972,
+     5226,
+     2342
+    ],
+    "views": [
+     {
+      "kind": "dilution",
+      "company_id": 4162,
+      "as_of": "2026-11-19"
+     },
+     {
+      "kind": "holders",
+      "company_id": 4162,
+      "as_of": "2026-11-19"
+     }
+    ],
+    "as_of": "2026-11-19"
+   },
+   "result": {
+    "shown": true,
+    "highlight": [
+     {
+      "company_id": 4162,
+      "name": "한화에어로스페이스",
+      "stock_code": "012450",
+      "market": "유가증권",
+      "group": "한화"
+     }
+    ],
+    "also": 3,
+    "note": "화면에 표시했습니다. 이어서 답을 쓰세요. 화면에 표시했다는 말은 답에 적지 않아도 됩니다. 카드에 나온 값을 답에서 다시 표로 늘어놓지 말고 요점과 해석만 적으세요",
+    "views": [
+     {
+      "shown": "한화에어로스페이스 희석 이력",
+      "summary": "유상증자 2건",
+      "notes": [
+       "결정 공시입니다. 실제 납입·발행, 사채의 실제 전환, 철회 여부는 이 자료에 없습니다.",
+       "사채의 주식 수는 전환·행사·교환되면 생길 수 있는 주식 수입니다. 감자 가운데 자기주식 소각은 따로 표시했습니다."
+      ]
+     },
+     {
+      "shown": "한화에어로스페이스 주주 분포",
+      "summary": "최대주주와 특수관계인 35.55%, 국민연금공단 7.92%",
+      "notes": [
+       "최대주주와 특수관계인 합계는 가장 최근 사업보고서의 최대주주 현황, 5% 보고자는 각자의 가장 최근 대량보유 보고입니다.",
+       "최대주주 쪽이 낸 5% 보고는 위의 합계와 겹치므로 막대에 더하지 않았습니다. 나머지는 100%에서 뺀 어림값이고 소액주주와 5% 미만 주주가 섞여 있습니다."
+      ]
+     }
+    ],
+    "_views": [
+     {
+      "kind": "dilution",
+      "title": "한화에어로스페이스 희석 이력",
+      "company": {
+       "id": 4162,
+       "name": "한화에어로스페이스"
+      },
+      "as_of": "2026-11-19",
+      "from": "2024-01-01",
+      "events": [
+       {
+        "date": "2025-04-18",
+        "kind": "rights_issue",
+        "label": "유상증자",
+        "cancel": false,
+        "shares": 1715040,
+        "amount_eok": 13000.0,
+        "ratio_pct": null,
+        "pct_of_before": 3.76,
+        "method": "제3자배정증자",
+        "price": null,
+        "rcept_no": "20250418000538"
+       },
+       {
+        "date": "2025-06-27",
+        "kind": "rights_issue",
+        "label": "유상증자",
+        "cancel": false,
+        "shares": 4267200,
+        "amount_eok": 29187.6,
+        "ratio_pct": null,
+        "pct_of_before": 9.02,
+        "method": "주주배정후 실권주 일반공모",
+        "price": null,
+        "rcept_no": "20250627000349"
+       }
+      ],
+      "sources": [
+       "20250418000538",
+       "20250627000349"
+      ],
+      "notes": [
+       "결정 공시입니다. 실제 납입·발행, 사채의 실제 전환, 철회 여부는 이 자료에 없습니다.",
+       "사채의 주식 수는 전환·행사·교환되면 생길 수 있는 주식 수입니다. 감자 가운데 자기주식 소각은 따로 표시했습니다."
+      ],
+      "summary": "유상증자 2건",
+      "spec": {
+       "as_of": "2026-11-19",
+       "company_id": 4162,
+       "kind": "dilution"
+      }
+     },
+     {
+      "kind": "holders",
+      "title": "한화에어로스페이스 주주 분포",
+      "company": {
+       "id": 4162,
+       "name": "한화에어로스페이스"
+      },
+      "as_of": "2026-11-19",
+      "stack": true,
+      "group_pct": 35.55,
+      "group_date": "2025-12-31",
+      "holders": [
+       {
+        "name": "한화",
+        "id": 3972,
+        "pct": 35.71,
+        "date": "2026-09-23",
+        "overlap": true
+       },
+       {
+        "name": "국민연금공단",
+        "id": null,
+        "pct": 7.92,
+        "date": "2025-08-27",
+        "overlap": false
+       }
+      ],
+      "rest_pct": 56.53,
+      "sources": [
+       "20260923000545",
+       "20250827000409",
+       "20260316001112",
+       "20260331003871"
+      ],
+      "notes": [
+       "최대주주와 특수관계인 합계는 가장 최근 사업보고서의 최대주주 현황, 5% 보고자는 각자의 가장 최근 대량보유 보고입니다.",
+       "최대주주 쪽이 낸 5% 보고는 위의 합계와 겹치므로 막대에 더하지 않았습니다. 나머지는 100%에서 뺀 어림값이고 소액주주와 5% 미만 주주가 섞여 있습니다."
+      ],
+      "summary": "최대주주와 특수관계인 35.55%, 국민연금공단 7.92%",
+      "spec": {
+       "as_of": "2026-11-19",
+       "company_id": 4162,
+       "kind": "holders"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

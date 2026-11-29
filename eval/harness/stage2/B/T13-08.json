@@ -1,0 +1,135 @@
+{
+ "id": "T13-08",
+ "question": "아틀라스링크의 2025 사업연도 사업보고서 계열회사 현황에는 상장 계열회사와 비상장 계열회사가 각각 몇 곳으로 적혀 있습니까?",
+ "as_of": "2026-06-30",
+ "arm": "desk",
+ "model": "claude-haiku-5-5",
+ "answer": "상장 0곳, 비상장 0곳입니다.\n\n근거는 2025 사업연도 사업보고서(접수번호 20260323000695, 2026-03-23 제출)입니다. 계열회사 현황 표에 올라온 회사가 없다는 relations 조회 결과입니다.\n\n다만 이 확인은 조회 도구가 보여 주는 관계 정보에 기대고 있습니다. 공시 DB의 해당 사업보고서 항목은 세부 내용이 비어 있어서, 원문 표를 직접 대조하지는 못했습니다. 그래서 \"보고서에 계열회사가 실제로 0곳으로 적혀 있다\"고 단정하기보다는, 조회 가능한 범위에서 0곳으로 확인됐다고 보시는 편이 맞습니다. 원문 표를 확인하려면 위 접수번호로 DART에서 직접 보시면 됩니다.",
+ "tool_calls": [
+  {
+   "role": "lead",
+   "tool": "find_company",
+   "input": {
+    "name": "아틀라스링크"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 257
+  },
+  {
+   "role": "lead",
+   "tool": "get_filings",
+   "input": {
+    "company_id": 4063,
+    "as_of": "2026-06-30",
+    "doc_type": "annual"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 1988
+  },
+  {
+   "role": "relations",
+   "tool": "get_relations",
+   "input": {
+    "company_id": 4063,
+    "as_of": "2026-06-30",
+    "rel_type": "affiliate",
+    "direction": "out"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 1503
+  },
+  {
+   "role": "lead",
+   "tool": "desk_check",
+   "input": {
+    "answer": "아틀라스링크(297570, 코스닥)의 2025 사업연도 사업보고서(접수번호 20260323000695, 2026-03-23 제출) 계열회사 현황에는 상장 0곳, 비상장 0곳으로 나타난다. 계열회사 현황 표에 올라온 회사가 없다는 relations 조회 결과다. 다만 사업보고서 원문의 표를 직접 대조하지는 못했고, 공시 DB 조회에서는 해당 보고서의 세부 내용이 비어 있었다.",
+    "as_of": "2026-06-30",
+    "question": "아틀라스링크 2025 사업연도 사업보고서 계열회사 현황 상장·비상장 수"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 67
+  }
+ ],
+ "cited": [
+  "20260323000695"
+ ],
+ "cited_not_in_results": [],
+ "split": {
+  "decided": false,
+  "expected": false
+ },
+ "agents": [
+  {
+   "role": "lead",
+   "seconds": 91.0,
+   "exit_reason": "done",
+   "usd": 0.0018485049999999999,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 38060,
+    "output_tokens": 1610,
+    "cache_read_tokens": 32293,
+    "cache_write_tokens": 5755,
+    "total_tokens": 39670,
+    "total_including_auxiliary": 39670
+   }
+  },
+  {
+   "role": "relations",
+   "child": "02-relations",
+   "status": "ok",
+   "exit_reason": "done",
+   "seconds": 40.1,
+   "usd": 0.00099534,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 19588,
+    "output_tokens": 814,
+    "cache_read_tokens": 16174,
+    "cache_write_tokens": 3408,
+    "total_tokens": 20402,
+    "total_including_auxiliary": 20402
+   },
+   "facts": 2,
+   "dropped": 0,
+   "problems": [],
+   "calls": 1,
+   "off_role_calls": 0
+  }
+ ],
+ "off_role_calls": 0,
+ "checks": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "human": {
+  "interventions": 0,
+  "reasons": []
+ },
+ "cost_usd": 0.00284,
+ "unknown_cost_agents": 0,
+ "seconds": 91.0,
+ "hermes_version": "Hermes Agent v0.23.3 (2026.9.24) · upstream caafe538\nInstall directory: /opt/hermes\nInstall method: ",
+ "config_hash": "9c792f51b1e4da99f1349561b031f8c67db57978f5fad581db257f5fddcb30a1",
+ "instructions_hash": "d54f81536d0bd7795981ba472869aba72099700f2157371289b2854f65bacb5d",
+ "ledger_ok": {
+  "gate": true,
+  "manager": true
+ },
+ "run_id": "e4781adc1618df7ff7ae3f86",
+ "final_equals_last_checked": false,
+ "final_check": {
+  "ok": true,
+  "problems": []
+ }
+}

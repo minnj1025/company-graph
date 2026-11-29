@@ -1,0 +1,221 @@
+{
+ "id": "P25",
+ "question": "HLB 전환사채나 유상증자 결정이 얼마나 있었는지, 그리고 임원들 주식 매매 내역까지 한 페이지로 정리 부탁해",
+ "as_of": "2026-11-19",
+ "arm": "desk",
+ "model": "claude-haiku-5-5",
+ "answer": "HLB (028300, 코스닥, company_id 4291). 조회시점 2026-11-19, 수집 범위 2024-01 이후.\n\n1. 전환사채(CB): 6건, 합계 1,980억 원, 전환주식 합계 3,877,401주. 모두 사모, 표면이율 1.0%, 만기수익률 4.0%.\n- 제44회 2026-08-05, 300억 원, 899,253주(0.68%), 전환가액 33,361원, 운영자금. rcept_no 20260805000480\n- 제43회 2026-04-07, 250억 원, 487,928주(0.37%), 전환가액 51,237원, 운영자금. rcept_no 20260407003007\n- 제41회 2025-09-24, 200억 원, 515,171주(0.39%), 전환가액 38,822원, 운영자금. rcept_no 20250924000387\n- 제40회 2025-08-20, 300억 원, 721,587주(0.55%), 전환가액 41,575원, 채무상환자금. rcept_no 20250820000179\n- 제39회 2024-06-25, 330억 원, 500,356주(0.38%), 전환가액 65,953원, 운영자금. rcept_no 20240625000315\n- 제38회 2024-03-04, 600억 원, 753,106주(0.58%), 전환가액 79,670원, 운영자금. rcept_no 20240304000416\n\n2. 유상증자: 2024-01-01~2026-11-19 결정 공시 없음.\n\n3. 임원·주요주주 소유상황보고 (2024-10-01~2026-11-19): 4건, 보고자 3명. 증가 72,424주, 감소 27,196주, 순증 45,228주.\n- 2025-01-07 김현민(상무, 비등기임원) +141주. rcept_no 20250107000496\n- 2025-01-07 성복경(이사, 비등기임원) +125주. rcept_no 20250107000488\n- 2025-09-01 진양곤(대표이사, 등기임원) +72,158주. rcept_no 20250901000428\n- 2026-08-20 진양곤(대표이사) -27,196주, 보고 후 소유 9,542,888주(7.16%). rcept_no 20260820000131\n\n미보유 또는 확인 불가:\n- CB의 실제 납입·전환 여부와 철회 여부. 조회 결과에 정정·철회 표시가 없어서 정정 여부도 확인하지 못했다.\n- 임원 거래의 단가, 금액, 실제 거래일, 장내외 구분, 사유.\n- 2024-01 이전 결정은 조회 범위 밖이다.",
+ "tool_calls": [
+  {
+   "role": "lead",
+   "tool": "find_company",
+   "input": {
+    "name": "HLB"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 254
+  },
+  {
+   "role": "financials",
+   "tool": "get_capital_events",
+   "input": {
+    "company_id": 4291,
+    "as_of": "2026-11-19",
+    "kinds": [
+     "rights_issue",
+     "cb"
+    ]
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 3083
+  },
+  {
+   "role": "relations",
+   "tool": "get_insider_trades",
+   "input": {
+    "company_id": 4291,
+    "as_of": "2026-11-19"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 567
+  },
+  {
+   "role": "relations",
+   "tool": "get_coverage",
+   "input": {},
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 2386
+  },
+  {
+   "role": "relations",
+   "tool": "get_insider_trades",
+   "input": {
+    "company_id": 4291,
+    "as_of": "2026-11-19",
+    "since": "2024-10-01",
+    "until": "2026-11-19"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 1388
+  },
+  {
+   "role": "relations",
+   "tool": "get_coverage",
+   "input": {},
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 2386
+  },
+  {
+   "role": "lead",
+   "tool": "desk_check",
+   "input": {
+    "answer": "HLB (028300, 코스닥, company_id 4291). 조회시점 2026-11-19, 수집 범위 2024-01 이후.\n\n1. 전환사채(CB): 6건, 합계 1,980억 원, 전환주식 합계 3,877,401주. 모두 사모, 표면이율 1.0%, 만기수익률 4.0%.\n- 제44회 2026-08-05, 300억 원, 899,253주(0.68%), 전환가액 33,361원, 자금용도 운영자금. rcept_no 20260805000480\n- 제43회 2026-04-07, 250억 원, 487,928주(0.37%), 전환가액 51,237원, 운영자금. rcept_no 20260407003007\n- 제41회 2025-09-24, 200억 원, 515,171주(0.39%), 전환가액 38,822원, 운영자금. rcept_no 20250924000387\n- 제40회 2025-08-20, 300억 원, 721,587주(0.55%), 전환가액 41,575원, 채무상환자금. rcept_no 20250820000179\n- 제39회 2024-06-25, 330억 원, 500,356주(0.38%), 전환가액 65,953원, 운영자금. rcept_no 20240625000315\n- 제38회 2024-03-04, 600억 원, 753,106주(0.58%), 전환가액 79,670원, 운영자금. rcept_no 20240304000416\n\n2. 유상증자: 2024-01-01~2026-11-19 결정 공시 없음.\n\n3. 임원·주요주주 소유상황보고 (2024-10-01~2026-11-19): 4건, 보고자 3명. 증가 72,424주, 감소 27,196주, 순증 45,228주.\n- 2025-01-07 김현민(상무, 비등기임원) +141주. rcept_no 20250107000496\n- 2025-01-07 성복경(이사, 비등기임원) +125주. rcept_no 20250107000488\n- 2025-09-01 진양곤(대표이사, 등기임원) +72,158주. rcept_no 20250901000428\n- 2026-08-20 진양곤(대표이사) -27,196주, 보고 후 소유 9,542,888주(7.16%). rcept_no 20260820000131\n\n미보유: CB의 실제 납입·전환 여부와 철회 여부, 정정 여부 확인(조회 결과에 정정·철회 표시 없음, 확인 불가). 임원 거래의 단가, 금액, 실제 거래일, 장내외 구분, 사유. 2024-01 이전 결정은 범위 밖.",
+    "as_of": "2026-11-19",
+    "question": "HLB 전환사채 및 유상증자 결정 건수, 임원 주식 매매 내역 정리"
+   },
+   "decision": "allowed",
+   "reason": null,
+   "error": false,
+   "chars": 68
+  }
+ ],
+ "cited": [
+  "20240304000416",
+  "20240625000315",
+  "20250107000488",
+  "20250107000496",
+  "20250820000179",
+  "20250901000428",
+  "20250924000387",
+  "20260407003007",
+  "20260805000480",
+  "20260820000131"
+ ],
+ "cited_not_in_results": [],
+ "split": {
+  "decided": true,
+  "expected": true
+ },
+ "agents": [
+  {
+   "role": "lead",
+   "seconds": 176.9,
+   "exit_reason": "done",
+   "usd": 0.0038955849999999996,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 46676,
+    "output_tokens": 4564,
+    "cache_read_tokens": 36701,
+    "cache_write_tokens": 9963,
+    "total_tokens": 51240,
+    "total_including_auxiliary": 51240
+   }
+  },
+  {
+   "role": "relations",
+   "child": "03-relations",
+   "status": "ok",
+   "exit_reason": "done",
+   "seconds": 53.6,
+   "usd": 0.001268095,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 30731,
+    "output_tokens": 809,
+    "cache_read_tokens": 25892,
+    "cache_write_tokens": 4831,
+    "total_tokens": 31540,
+    "total_including_auxiliary": 31540
+   },
+   "facts": 0,
+   "dropped": 0,
+   "problems": [],
+   "calls": 4,
+   "off_role_calls": 0
+  },
+  {
+   "role": "financials",
+   "child": "02-financials",
+   "status": "ok",
+   "exit_reason": "done",
+   "seconds": 57.4,
+   "usd": 0.00200191,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 16629,
+    "output_tokens": 2637,
+    "cache_read_tokens": 12131,
+    "cache_write_tokens": 4492,
+    "total_tokens": 19266,
+    "total_including_auxiliary": 19266
+   },
+   "facts": 7,
+   "dropped": 0,
+   "problems": [],
+   "calls": 1,
+   "off_role_calls": 0
+  },
+  {
+   "role": "relations",
+   "child": "04-relations",
+   "status": "ok",
+   "exit_reason": "done",
+   "seconds": 55.1,
+   "usd": 0.0022385,
+   "cost_source": "hermes",
+   "tokens": {
+    "input_tokens": 21676,
+    "output_tokens": 2782,
+    "cache_read_tokens": 16190,
+    "cache_write_tokens": 5480,
+    "total_tokens": 24458,
+    "total_including_auxiliary": 24458
+   },
+   "facts": 5,
+   "dropped": 0,
+   "problems": [],
+   "calls": 4,
+   "off_role_calls": 0
+  }
+ ],
+ "off_role_calls": 0,
+ "checks": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "human": {
+  "interventions": 0,
+  "reasons": []
+ },
+ "cost_usd": 0.0094,
+ "unknown_cost_agents": 0,
+ "seconds": 176.9,
+ "hermes_version": "Hermes Agent v0.23.3 (2026.9.24) · upstream caafe538\nInstall directory: /opt/hermes\nInstall method: ",
+ "config_hash": "9c792f51b1e4da99f1349561b031f8c67db57978f5fad581db257f5fddcb30a1",
+ "instructions_hash": "d54f81536d0bd7795981ba472869aba72099700f2157371289b2854f65bacb5d",
+ "ledger_ok": {
+  "gate": true,
+  "manager": true
+ },
+ "run_id": "41223911c5647244864bc193",
+ "final_equals_last_checked": false,
+ "final_check": {
+  "ok": true,
+  "problems": []
+ }
+}
