@@ -1,0 +1,551 @@
+[
+ {
+  "key": "P39#0",
+  "role": "relations",
+  "haiku": {
+   "status": "ok",
+   "facts": 15,
+   "dropped": 0,
+   "sec": 103.9,
+   "calls": 4
+  },
+  "local": {
+   "status": "failed",
+   "facts": 0,
+   "dropped": 0,
+   "sec": 180.5,
+   "calls": 2,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": [
+    "자식이 끝나지 못함: timeout, 코드 -9"
+   ]
+  },
+  "numbers": {
+   "haiku": 63,
+   "local": 0,
+   "local_in_haiku": 0
+  }
+ },
+ {
+  "key": "P39#1",
+  "role": "business",
+  "haiku": {
+   "status": "ok",
+   "facts": 3,
+   "dropped": 0,
+   "sec": 68.3,
+   "calls": 2
+  },
+  "local": {
+   "status": "failed",
+   "facts": 0,
+   "dropped": 0,
+   "sec": 61.1,
+   "calls": 1,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": [
+    "결과가 JSON 이 아님"
+   ]
+  },
+  "numbers": {
+   "haiku": 3,
+   "local": 0,
+   "local_in_haiku": 0
+  }
+ },
+ {
+  "key": "P39#2",
+  "role": "financials",
+  "haiku": {
+   "status": "ok",
+   "facts": 4,
+   "dropped": 0,
+   "sec": 74.6,
+   "calls": 1
+  },
+  "local": {
+   "status": "failed",
+   "facts": 0,
+   "dropped": 1,
+   "sec": 69.7,
+   "calls": 1,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": [
+    "사실 1개를 버림"
+   ]
+  },
+  "numbers": {
+   "haiku": 16,
+   "local": 0,
+   "local_in_haiku": 0
+  }
+ },
+ {
+  "key": "P03#3",
+  "role": "financials",
+  "haiku": {
+   "status": "ok",
+   "facts": 27,
+   "dropped": 0,
+   "sec": 82.2,
+   "calls": 2
+  },
+  "local": {
+   "status": "ok",
+   "facts": 6,
+   "dropped": 0,
+   "sec": 124.7,
+   "calls": 2,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": []
+  },
+  "numbers": {
+   "haiku": 116,
+   "local": 6,
+   "local_in_haiku": 3
+  }
+ },
+ {
+  "key": "P17#4",
+  "role": "financials",
+  "haiku": {
+   "status": "ok",
+   "facts": 32,
+   "dropped": 0,
+   "sec": 111.3,
+   "calls": 6
+  },
+  "local": {
+   "status": "failed",
+   "facts": 0,
+   "dropped": 0,
+   "sec": 180.3,
+   "calls": 6,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": [
+    "자식이 끝나지 못함: timeout, 코드 -9"
+   ]
+  },
+  "numbers": {
+   "haiku": 138,
+   "local": 0,
+   "local_in_haiku": 0
+  }
+ },
+ {
+  "key": "P20#5",
+  "role": "relations",
+  "haiku": {
+   "status": "ok",
+   "facts": 11,
+   "dropped": 0,
+   "sec": 77.7,
+   "calls": 3
+  },
+  "local": {
+   "status": "ok",
+   "facts": 3,
+   "dropped": 0,
+   "sec": 85.0,
+   "calls": 1,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": []
+  },
+  "numbers": {
+   "haiku": 26,
+   "local": 5,
+   "local_in_haiku": 2
+  }
+ },
+ {
+  "key": "P20#6",
+  "role": "financials",
+  "haiku": {
+   "status": "ok",
+   "facts": 6,
+   "dropped": 0,
+   "sec": 57.4,
+   "calls": 2
+  },
+  "local": {
+   "status": "partial",
+   "facts": 6,
+   "dropped": 1,
+   "sec": 124.9,
+   "calls": 1,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": [
+    "사실 1개를 버림"
+   ]
+  },
+  "numbers": {
+   "haiku": 17,
+   "local": 7,
+   "local_in_haiku": 0
+  }
+ },
+ {
+  "key": "P25#7",
+  "role": "financials",
+  "haiku": {
+   "status": "ok",
+   "facts": 7,
+   "dropped": 0,
+   "sec": 57.4,
+   "calls": 1
+  },
+  "local": {
+   "status": "failed",
+   "facts": 0,
+   "dropped": 2,
+   "sec": 86.9,
+   "calls": 2,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": [
+    "사실 2개를 버림"
+   ]
+  },
+  "numbers": {
+   "haiku": 7,
+   "local": 0,
+   "local_in_haiku": 0
+  }
+ },
+ {
+  "key": "P25#8",
+  "role": "relations",
+  "haiku": {
+   "status": "ok",
+   "facts": 0,
+   "dropped": 0,
+   "sec": 53.6,
+   "calls": 4
+  },
+  "local": {
+   "status": "failed",
+   "facts": 0,
+   "dropped": 1,
+   "sec": 62.2,
+   "calls": 1,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": [
+    "사실 1개를 버림"
+   ]
+  },
+  "numbers": {
+   "haiku": 0,
+   "local": 0,
+   "local_in_haiku": 0
+  }
+ },
+ {
+  "key": "P25#9",
+  "role": "relations",
+  "haiku": {
+   "status": "ok",
+   "facts": 5,
+   "dropped": 0,
+   "sec": 55.1,
+   "calls": 4
+  },
+  "local": {
+   "status": "failed",
+   "facts": 0,
+   "dropped": 3,
+   "sec": 114.9,
+   "calls": 3,
+   "tool_errors": 1,
+   "off_role": 0,
+   "problems": [
+    "사실 3개를 버림"
+   ]
+  },
+  "numbers": {
+   "haiku": 7,
+   "local": 0,
+   "local_in_haiku": 0
+  }
+ },
+ {
+  "key": "P14#10",
+  "role": "relations",
+  "haiku": {
+   "status": "ok",
+   "facts": 8,
+   "dropped": 0,
+   "sec": 69.5,
+   "calls": 3
+  },
+  "local": {
+   "status": "partial",
+   "facts": 1,
+   "dropped": 2,
+   "sec": 104.2,
+   "calls": 2,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": [
+    "사실 2개를 버림"
+   ]
+  },
+  "numbers": {
+   "haiku": 24,
+   "local": 1,
+   "local_in_haiku": 0
+  }
+ },
+ {
+  "key": "P14#11",
+  "role": "financials",
+  "haiku": {
+   "status": "ok",
+   "facts": 9,
+   "dropped": 0,
+   "sec": 57.9,
+   "calls": 3
+  },
+  "local": {
+   "status": "partial",
+   "facts": 5,
+   "dropped": 2,
+   "sec": 152.0,
+   "calls": 3,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": [
+    "사실 2개를 버림"
+   ]
+  },
+  "numbers": {
+   "haiku": 25,
+   "local": 6,
+   "local_in_haiku": 6
+  }
+ },
+ {
+  "key": "P37#12",
+  "role": "business",
+  "haiku": {
+   "status": "ok",
+   "facts": 7,
+   "dropped": 0,
+   "sec": 60.7,
+   "calls": 3
+  },
+  "local": {
+   "status": "ok",
+   "facts": 5,
+   "dropped": 0,
+   "sec": 121.4,
+   "calls": 2,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": []
+  },
+  "numbers": {
+   "haiku": 25,
+   "local": 2,
+   "local_in_haiku": 2
+  }
+ },
+ {
+  "key": "P37#13",
+  "role": "financials",
+  "haiku": {
+   "status": "ok",
+   "facts": 1,
+   "dropped": 0,
+   "sec": 50.1,
+   "calls": 2
+  },
+  "local": {
+   "status": "failed",
+   "facts": 0,
+   "dropped": 0,
+   "sec": 64.7,
+   "calls": 1,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": [
+    "결과가 JSON 이 아님"
+   ]
+  },
+  "numbers": {
+   "haiku": 3,
+   "local": 0,
+   "local_in_haiku": 0
+  }
+ },
+ {
+  "key": "P15#14",
+  "role": "financials",
+  "haiku": {
+   "status": "ok",
+   "facts": 7,
+   "dropped": 0,
+   "sec": 52.5,
+   "calls": 2
+  },
+  "local": {
+   "status": "ok",
+   "facts": 3,
+   "dropped": 0,
+   "sec": 70.6,
+   "calls": 2,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": []
+  },
+  "numbers": {
+   "haiku": 22,
+   "local": 3,
+   "local_in_haiku": 3
+  }
+ },
+ {
+  "key": "P26#15",
+  "role": "business",
+  "haiku": {
+   "status": "ok",
+   "facts": 9,
+   "dropped": 0,
+   "sec": 58.6,
+   "calls": 3
+  },
+  "local": {
+   "status": "failed",
+   "facts": 0,
+   "dropped": 8,
+   "sec": 170.4,
+   "calls": 1,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": [
+    "사실 8개를 버림"
+   ]
+  },
+  "numbers": {
+   "haiku": 17,
+   "local": 0,
+   "local_in_haiku": 0
+  }
+ },
+ {
+  "key": "P26#16",
+  "role": "financials",
+  "haiku": {
+   "status": "ok",
+   "facts": 24,
+   "dropped": 0,
+   "sec": 65.7,
+   "calls": 3
+  },
+  "local": {
+   "status": "ok",
+   "facts": 3,
+   "dropped": 0,
+   "sec": 118.2,
+   "calls": 1,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": []
+  },
+  "numbers": {
+   "haiku": 24,
+   "local": 3,
+   "local_in_haiku": 3
+  }
+ },
+ {
+  "key": "P10#17",
+  "role": "relations",
+  "haiku": {
+   "status": "ok",
+   "facts": 13,
+   "dropped": 0,
+   "sec": 81.7,
+   "calls": 9
+  },
+  "local": {
+   "status": "failed",
+   "facts": 0,
+   "dropped": 4,
+   "sec": 174.7,
+   "calls": 4,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": [
+    "gaps 중 형식이 틀린 것을 버림",
+    "사실 4개를 버림"
+   ]
+  },
+  "numbers": {
+   "haiku": 17,
+   "local": 0,
+   "local_in_haiku": 0
+  }
+ },
+ {
+  "key": "T11-05#18",
+  "role": "relations",
+  "haiku": {
+   "status": "ok",
+   "facts": 4,
+   "dropped": 0,
+   "sec": 50.2,
+   "calls": 2
+  },
+  "local": {
+   "status": "ok",
+   "facts": 1,
+   "dropped": 0,
+   "sec": 76.5,
+   "calls": 2,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": []
+  },
+  "numbers": {
+   "haiku": 9,
+   "local": 1,
+   "local_in_haiku": 1
+  }
+ },
+ {
+  "key": "T13-08#19",
+  "role": "relations",
+  "haiku": {
+   "status": "ok",
+   "facts": 2,
+   "dropped": 0,
+   "sec": 40.1,
+   "calls": 1
+  },
+  "local": {
+   "status": "failed",
+   "facts": 0,
+   "dropped": 0,
+   "sec": 139.3,
+   "calls": 1,
+   "tool_errors": 0,
+   "off_role": 0,
+   "problems": [
+    "결과가 JSON 이 아님"
+   ]
+  },
+  "numbers": {
+   "haiku": 0,
+   "local": 0,
+   "local_in_haiku": 0
+  }
+ }
+]

@@ -33,7 +33,18 @@ RUN_KEY = re.compile(r"[0-9a-f]{24}")
 
 
 def roles() -> dict:
-    return yaml.safe_load(ROLES_FILE.read_text(encoding="utf-8"))
+    """역할 등록부. HARNESS_CHILD_MODEL 이 있으면 총괄을 뺀 역할(조회 자식)의 모델을 모두 그것으로 바꾼다(3단계)."""
+    spec = yaml.safe_load(ROLES_FILE.read_text(encoding="utf-8"))
+    child = os.environ.get("HARNESS_CHILD_MODEL", "").strip()
+    if child:
+        for name, role in spec["roles"].items():
+            if name != "lead":
+                role["model"] = child
+    return spec
+
+
+def child_model() -> str | None:
+    return os.environ.get("HARNESS_CHILD_MODEL", "").strip() or None
 
 
 def allowed_tools(role: str) -> set[str] | None:

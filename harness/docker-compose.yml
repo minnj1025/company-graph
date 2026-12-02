@@ -19,12 +19,14 @@ services:
     build: {context: .., dockerfile: harness/Dockerfile.manager}
     environment:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}   # 비어 있으면 모델을 부르지 못한다(무료 확인). 유료 실행 때만 넘긴다
+      HARNESS_CHILD_MODEL: ${HARNESS_CHILD_MODEL:-}   # 3단계: 조회 자식의 모델(예: llama3.1:8b). 비어 있으면 등록부 그대로
       HARNESS_RUNTIME: /app/harness/runtime
       HARNESS_GATE_URL: http://gate:8100/mcp
       HARNESS_MANAGER_URL: http://manager:8200/mcp
     volumes:
       - ./runtime:/app/harness/runtime
     networks: [harness, internet]
+    extra_hosts: ["host.docker.internal:host-gateway"]   # 3단계: 로컬 모델(ssh 터널)로 가는 길
     init: true                         # PID 1 이 끝낸 Hermes 프로세스를 거둔다 (Dockerfile.manager 의 [결정 11-25])
     mem_limit: 2g
     pids_limit: 256

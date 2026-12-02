@@ -62,6 +62,28 @@ def test_lead_config_has_manager_tools():
     assert config["mcp_servers"]["manager"]["tools"]["include"] == ["dispatch", "dispatch_many"]
 
 
+# 3단계: 조회 자식만 로컬 모델로 바꾸고, 총괄은 그대로 Anthropic 이다
+def test_child_model_override_keeps_lead_on_anthropic(monkeypatch):
+    monkeypatch.setenv("HARNESS_CHILD_MODEL", "llama3.1-8b-64k")
+    run_id = new_run()
+    child, _ = manager.prepare_child(run_id, "relations")
+    lead, _ = manager.prepare_child(run_id, "lead")
+    child_model = yaml.safe_load((child / "config.yaml").read_text(encoding="utf-8"))["model"]
+    lead_model = yaml.safe_load((lead / "config.yaml").read_text(encoding="utf-8"))["model"]
+    assert child_model["default"] == "llama3.1-8b-64k" and child_model["provider"] == "custom"
+    assert child_model["ollama_num_ctx"] >= 64000 and child_model["base_url"].endswith("/v1")
+    assert lead_model == {"provider": "anthropic", "default": "claude-haiku-5-5"}
+    assert manager.cost_from_tokens("llama3.1-8b-64k", {"input_tokens": 50000, "output_tokens": 900}) == 0
+    assert runs.child_model() == "llama3.1-8b-64k"
+
+
+def test_no_override_keeps_registry_models(monkeypatch):
+    monkeypatch.delenv("HARNESS_CHILD_MODEL", raising=False)
+    folder, _ = manager.prepare_child(new_run(), "business")
+    assert yaml.safe_load((folder / "config.yaml").read_text(encoding="utf-8"))["model"] == {"provider": "anthropic", "default": "claude-haiku-5-5"}
+    assert runs.child_model() is None
+
+
 # ⑪ ②: 형식이 맞고 접수번호가 이번 실행의 결과에 있는 사실만 돌려준다
 def test_good_child_returns_facts_and_records_cost():
     run_id = new_run("ok")

@@ -36,6 +36,17 @@ approval: []
 # 100만 토큰당 달러. Hermes 의 usage 파일에 비용이 없을 때 토큰 수로 계산한다 (company_graph/news_agent.py 와 같은 값, 2026-10 기준)
 prices:
   claude-haiku-5-5: {input: 0.10, output: 0.50, cache_read: 0.01, cache_write: 0.125}
+  llama3.1-8b-64k: {input: 0, output: 0, cache_read: 0, cache_write: 0}
+  qwen2.5-14b-64k: {input: 0, output: 0, cache_read: 0, cache_write: 0}   # 로컬(민준서버 GPU). API 비용이 없다. 전기·GPU 시간은 세지 않는다
+
+# 모델마다 Hermes 의 model 설정에 더할 값. 여기에 없는 모델은 provider: anthropic 이다 (3단계, docs/harness/PLAN.md)
+# 로컬 모델은 민준서버의 Ollama(127.0.0.1:11434)를 이 PC 의 ssh 터널(-L 11434)로 받아, 컨테이너에서 host.docker.internal 로 부른다.
+# Hermes 는 문맥이 64K 보다 작으면 실행을 거부하고, Ollama 는 num_ctx 를 주지 않으면 짧은 기본값으로 자른다 [확인 11-29, agent/agent_init.py, agent_init_ollama.py]
+# Hermes 는 num_ctx 를 요청에 실어 보내지만 Ollama 의 /v1 주소는 그것을 무시하고 4,096 으로 돌았다(11-29 확인, /api/ps). 그래서 Modelfile 로 num_ctx 65536 을 고정한 이름을 쓴다:
+#   민준서버에서 FROM llama3.1:8b + PARAMETER num_ctx 65536 → ollama create llama3.1-8b-64k
+models:
+  llama3.1-8b-64k: {provider: custom, base_url: "http://host.docker.internal:11434/v1", api_key: ollama, ollama_num_ctx: 65536}
+  qwen2.5-14b-64k: {provider: custom, base_url: "http://host.docker.internal:11434/v1", api_key: ollama, ollama_num_ctx: 65536}
 
 run:
   gate_calls: 60        # 한 실행에서 관문 호출 수 상한

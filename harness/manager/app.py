@@ -77,8 +77,9 @@ def hermes_config(run_id: str, role: str) -> dict:
         # [확인 11-25, tools/mcp_tool_registration.py] Hermes 가 서버마다 만들어 붙이는 도움 도구(list_resources 등 4개)를 끈다
         server["tools"].update({"resources": False, "prompts": False})
     return {
-        # [확인 11-25, hermes_cli/model_switch.py] model.default 와 model.provider
-        "model": {"provider": "anthropic", "default": found["model"]},
+        # [확인 11-25, hermes_cli/model_switch.py] model.default 와 model.provider.
+        # 등록부 models 에 없는 모델은 Anthropic. 로컬 모델은 base_url·ollama_num_ctx 를 함께 적는다 [확인 11-29, agent/agent_init_ollama.py]
+        "model": {"provider": "anthropic", **((spec.get("models") or {}).get(found["model"]) or {}), "default": found["model"]},
         "mcp_servers": servers,                                                             # [확인] url, headers, timeout, tools.include
         # [확인 11-25, hermes_cli/tools_config.py] platform_toolsets.cli 에 적은 목록이 그 화면의 도구 전부다.
         # MCP 서버 이름만 적어 기본 도구(터미널, 파일, 웹, 위임 등)를 하나도 켜지 않는다. 빈 목록은 도구가 없다는 뜻
@@ -348,7 +349,7 @@ async def run_child(run_id: str, role: str, goal: str, targets: list, as_of: str
         checked["problems"].append("지시 파일이 바뀜(이 자식의 결과를 버림)")
         checked["facts"], checked["ok"] = [], False
     status = "ok" if checked["ok"] else ("partial" if checked["facts"] else "failed")
-    log({"run": run_id, "event": "end", "child": folder.name, "role": role, "status": status, "exit": exit_reason,
+    log({"run": run_id, "event": "end", "child": folder.name, "role": role, "model": spec["model"], "status": status, "exit": exit_reason,
          "code": returncode, "seconds": seconds, "usd": used["usd"], "cost_source": used["cost_source"], "tokens": used["tokens"],
          "facts": len(checked["facts"]), "dropped": checked["dropped"], "problems": checked["problems"], "rules_changed": rules_after != rules_hash})
     return {"role": role, "status": status, "facts": checked["facts"], "gaps": checked["gaps"], "notes": checked["notes"],

@@ -61,14 +61,14 @@ def record(item: dict, run_id: str, answer: str, lead: dict) -> dict:
     approvals = len(list((runs.gate_dir(run_id) / "approvals").glob("*.json")))
     return {
         "id": item.get("id"), "question": item["question"], "as_of": item["as_of"], "arm": "desk",
-        "model": runs.roles()["roles"]["lead"]["model"], "answer": answer,
+        "model": runs.roles()["roles"]["lead"]["model"], "child_model": runs.child_model(), "answer": answer,
         "tool_calls": [{"role": c.get("role"), "tool": c["tool"], "input": c.get("input"), "decision": c.get("decision"),
                         "reason": c.get("reason"), "error": c.get("error"), "chars": c.get("chars")} for c in calls],
         "cited": cited, "cited_not_in_results": [r for r in cited if r not in seen],
         "split": {"decided": len(ends) > 1, "expected": item.get("split")},
         "agents": [{"role": "lead", "seconds": lead["seconds"], "exit_reason": lead["exit"], "usd": lead["usd"],
                     "cost_source": lead["cost_source"], "tokens": lead["tokens"]}]
-                  + [{"role": e["role"], "child": e["child"], "status": e["status"], "exit_reason": e["exit"], "seconds": e["seconds"],
+                  + [{"role": e["role"], "model": e.get("model"), "child": e["child"], "status": e["status"], "exit_reason": e["exit"], "seconds": e["seconds"],
                       "usd": e["usd"], "cost_source": e.get("cost_source"), "tokens": e["tokens"], "facts": e["facts"], "dropped": len(e["dropped"]), "problems": e["problems"],
                       "calls": sum(1 for c in calls if c.get("role") == e["role"] and c.get("decision") == "allowed"),
                       "off_role_calls": sum(1 for c in calls if c.get("role") == e["role"] and c.get("reason") == "off role")} for e in ends],
